@@ -159,6 +159,12 @@ td:first-child{font-weight:600;color:#fff}
 .tln{border-color:var(--sand)}
 .floc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14.5px;color:#d5e2de;margin:0 0 10px}
 .floc .cmp{width:72px;height:72px}
+.msr{align-items:start;cursor:default}
+.msr .msub{grid-column:1/-1;margin-top:4px}
+.msk{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;margin-top:3px;font-weight:700}
+.msk.ok{background:var(--coral);border-color:var(--coral);color:#fff}
+.msl{cursor:pointer}
+.msr.done>span{opacity:.6}
 .pbg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .tl:focus-within{outline:3px solid var(--coral);outline-offset:2px}
 .whs{grid-template-columns:28px minmax(0,1fr) 84px;align-items:center}
@@ -534,8 +540,8 @@ const r=W.structures.filter(w=>hit(w,q));n=r.length;all=W.structures.length;
 h=`<p>PCC (Portable Chiral Construction) จะปลดล็อกหลัง Order 003 สิ่งก่อสร้างที่สร้างได้ขึ้นกับเลเวลของ PCC และแต่ละชิ้นกิน Chiral Bandwidth ของพื้นที่นั้น สิ่งก่อสร้างของผู้เล่นคนอื่นจะโผล่มาในโลกของเราด้วย กดไลก์ให้กันได้</p>`+tbl(["สิ่งก่อสร้าง","ใช้ทำอะไร"],r.map(x=>x.map(esc)));
 }else if(tab==="apas"){
 h=`<p>APAS Enhancements คือแผงสกิลเสริมของแซม ปลดล็อกระหว่าง Main Order 009 (ส่ง Chiral Decontaminator ไปที่ The Government's Base) ใส่สกิลด้วยแต้ม Memory ถอดคืนแต้มได้เต็มจำนวน และรีเซ็ตทั้งแผงได้ตลอด จึงสลับบิลด์ตามภารกิจได้</p><p>สกิลที่ใช้ได้ขึ้นกับ <b>Porter Grade</b> ซึ่งแยกเป็น 5 สาย แต่ละสายเลเวลขึ้นจากสไตล์การเล่นต่างกัน สาย Combat กับ Stealth มักโตสวนทางกัน</p>
-<div class="grids">${W.grids.map(([g,d])=>{const p=W.picks.filter(x=>x[0]===g);return `<div><b>${esc(g)}</b>${esc(d)}${p.length?`<ul>${p.map(x=>`<li>${esc(x[1])}</li>`).join("")}</ul>`:""}</div>`}).join("")}</div>
-<p class="mute">รายชื่อในแต่ละสายคือสกิลที่ Game8 แนะนำให้เลือกก่อน ไม่ใช่รายการทั้งหมด</p>`;
+<div class="grids">${W.grids.map(([g,d])=>{const all=(W.apasAll||{})[g]||[],pk=W.picks.filter(x=>x[0]===g).map(x=>x[1]);return `<div><b>${esc(g)}</b>${esc(d)}<ul>${all.map(x=>`<li>${pk.includes(x)?"★ ":""}${esc(x)}${(W.apasFrom||{})[x]?`<small class="mute"> · ${esc(W.apasFrom[x])}</small>`:""}</li>`).join("")}</ul></div>`}).join("")}</div>
+<p class="mute">APAS Enhancement ทั้งหมด 48 อย่าง (ตามคู่มือ Steam) ★ คือสกิลที่ Game8 แนะนำให้เลือกก่อน สกิลที่มีชื่อสถานที่กำกับได้จากระดับการเชื่อมต่อของสถานที่นั้น ชื่อที่ซ้ำในกริด Bridge Link คือคนละระดับของสกิลเดียวกัน</p>`;
 }else{
 h=`<div class="stats"><div><strong>17</strong>ตอน (Episode)</div><div><strong>49</strong>ภารกิจหลัก</div><div><strong>2</strong>ภูมิภาค: เม็กซิโก และออสเตรเลีย</div><div><strong>35–40</strong>ชั่วโมงสำหรับเนื้อเรื่อง (ประมาณ)</div></div>
 <h3>ประเภทภารกิจ</h3>`+tbl(["ประเภท","คำอธิบาย"],W.orders.map(x=>x.map(esc)))+`

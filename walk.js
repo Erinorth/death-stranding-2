@@ -257,6 +257,30 @@ const CR = [
   [88, "Safe House", "สร้างบ้านพักริมถนน", "พอร์เตอร์ในพื้นที่", "ตะวันออกของเทอร์มินัล The Data Scientist", "The Data Scientist", "E"]
 ];
 const AID = window.AID || [];
+// Completion Milestones 18 ข้อ — แหล่ง: คู่มือ Steam "100% Completion Milestones Guide"
+const ANIMALS = [["Wombat", "วอมแบต"], ["Koala", "โคอาลา"], ["Emu", "อีมู"], ["Lyrebird", "นกไลเออร์เบิร์ด"], ["Platypus", "ตุ่นปากเป็ด"], ["Tasmanian Devil", "แทสเมเนียนเดวิล"], ["Kangaroo", "จิงโจ้"], ["Echidna", "อีคิดนา"], ["Quokka", "ควอกกา"], ["Bilby", "บิลบี้"], ["Dog Mech", "หุ่นหมา Mech (ได้จาก SO 108)"]];
+const BIOTES = ["Cryptobiote", "Electrobiote", "Chlorobiote", "Chronobiote", "Necrobiote"];
+// [ชื่อในเกม, คำอธิบาย, ตัวนับ (ฟังก์ชันคืน [ทำแล้ว, ทั้งหมด]) หรือ null ถ้าติ๊กเอง]
+const MS = [
+  ["Max Level Connections", "ระดับการเชื่อมต่อ 5 ดาวกับสถานที่ทั้ง 42 แห่ง ได้พร้อมถ้วย Connecting Hearts and Minds", () => [FAC.filter((f, i) => stars(i) === 5).length, FAC.length]],
+  ["Areas Connected to the Chiral Network", "เชื่อมสถานที่ทั้ง 42 แห่งด้วย Q-pid ได้พร้อมถ้วย Keep on Connecting", () => [FAC.filter((f, i) => stars(i) > 0).length, FAC.length]],
+  ["Species of Animal Rescued", "ช่วยสัตว์ครบทุกสายพันธุ์แล้วส่ง Animal Shelter: สัตว์ป่า 10 ชนิดกับหุ่นหมา Mech ใส่ Quokka (Animal Shelter ระดับ 4) หรือชุด Rescue Suit (The Adventurer ระดับ 4) แล้วสัตว์จะไม่หนี", () => [st.an.filter(i => i < ANIMALS.length).length, ANIMALS.length], "an"],
+  ["Biote Species Eaten", "กิน Biote ครบทุกชนิดอย่างน้อยชนิดละครั้ง", () => [st.bi.filter(i => i < BIOTES.length).length, BIOTES.length], "bi"],
+  ["APAS Enhancements Developed", "ได้ APAS Enhancement ครบ 48 อย่าง จากการเพิ่ม Porter Grade ทุกสายและระดับการเชื่อมต่อ รายชื่อทั้งหมดอยู่ในคลังข้อมูล แท็บ APAS", null],
+  ["Number of Max Rank Evaluations", "ทำ Standard Order ทั้ง 400 งานให้ได้แรงก์สูงสุด (Story: S, Casual: Legend, Normal: Legend of Legends, Brutal: Legend of Legends of Legends) ระวัง: ถ้าเพิ่มระดับความยากกลางเกมแล้วทำงานในระดับใหม่ ต้องทำทุกงานใหม่ที่ระดับนั้น", null],
+  ["Offline Aid Requests Completed", "ทำ Aid Request จาก NPC ครบ 88 รายการ", () => [st.ar.filter(n => n >= 1 && n <= AID.length).length, AID.length]],
+  ["Drills Completed at the Firing Range", "เล่น VR Training ครบ 22 โปรแกรมอย่างน้อยครั้งละหนึ่ง (ไม่ต้องได้ S) เข้าได้บน DHV Magellan หรือจากห้องส่วนตัวตอนดูอาวุธ", null],
+  ["Nightmares Completed", "เล่น Trapped in a Strange Realm ครบ 3 ด่าน (ฉากของนีลในตอน Conflagration, Deluge และ Quake) ผ่าน VR Training หลังเชื่อม Heartman's Lab", null],
+  ["Roads Restored", "สร้างถนนครบทุกช่วงด้วย Auto-Paver", () => [st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length]],
+  ["Roads Fully Upgraded", "อัปเกรดถนนทุกช่วงเป็น Lv2 (ปลดล็อกที่ East Fort Knot ระดับ 2) ถนน Lv2 มีหลังคากัน Timefall และรถวิ่งเร็วขึ้น ใช้ Chiral Crystal, Chemicals และ Ceramics", null],
+  ["Tracks Restored", "ซ่อมโมโนเรลครบทั้ง 3 สาย", () => [st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length]],
+  ["Mines Restored", "ซ่อมเหมืองครบ 9 แห่ง", () => [st.mn.filter(i => i < MINES.length).length, MINES.length]],
+  ["Mines Fully Upgraded", "อัปเกรดเหมืองทุกแห่งจนสุด ยิ่งอัปเกรดยิ่งแลกวัสดุได้คุ้ม โดยเฉพาะ Twin Valley Mine เหมือง Chemicals แห่งเดียว ที่อัปเกรดสุดแล้วได้อัตรา 1:1", null],
+  ["Hot Springs Dug", "ขุดบ่อน้ำร้อนครบ 9 บ่อ", () => [st.hs.filter(i => i < HS.length).length, HS.length]],
+  ["Types of Equipment Unlocked", "ปลดล็อกอุปกรณ์ที่สร้างได้ครบ 95 แบบ ได้พร้อมถ้วย Connecting Hearts and Minds", null],
+  ["Types of Vehicle Customizations Fabricated", "สร้างชิ้นส่วนเสริมรถครบ 17 แบบลงบนรถอย่างน้อยครั้งละหนึ่ง", null],
+  ["Types of Backpack Customizations Fabricated", "สร้างชิ้นส่วนเสริมเป้ครบ 21 แบบลงบนเป้อย่างน้อยครั้งละหนึ่ง", null]
+];
 const SUBS = window.SUBS || [];
 const ATY = { R: "ตามหาของ", S: "สร้าง", E: "กำจัดศัตรู" };
 // ตอนของภารกิจหลัก — จากชื่อหมุดภารกิจในเช็กลิสต์ Order ของ Wand (ฝั่งออสเตรเลีย)
@@ -295,13 +319,13 @@ const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน",
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [], cr: Array.isArray(s.cr) ? s.cr : [], ar: Array.isArray(s.ar) ? s.ar : [], so: Array.isArray(s.so) ? s.so : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [] } } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [], cr: Array.isArray(s.cr) ? s.cr : [], ar: Array.isArray(s.ar) ? s.ar : [], so: Array.isArray(s.so) ? s.so : [], an: Array.isArray(s.an) ? s.an : [], bi: Array.isArray(s.bi) ? s.bi : [], ms: Array.isArray(s.ms) ? s.ms : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [], an: [], bi: [], ms: [] } } };
 let st = load(), view = "road", flt = "all";
 // ย้ายติ๊กงานก่อสร้างแบบเดิม (เก็บเป็นลำดับใน CR) ไปเก็บเป็นเลข Aid Request
 if (st.cr.length && !st.ar.length) st = { ...st, ar: st.cr.map(i => CR[i] && CR[i][0]).filter(Boolean) };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
 const stars = i => +(st.fac[i] || 0);
-const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"], ["ar", "Aid Request 88"], ["so", "Sub Order 25"]];
+const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"], ["ar", "Aid Request 88"], ["so", "Sub Order 25"], ["ms", "Milestones 18"]];
 const sum = () => {
   const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
   const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N], ["Dock", st.dk.filter(n => n >= 1 && n <= DK_N).length, DK_N], ["Aid Request", st.ar.filter(n => n >= 1 && n <= AID.length).length, AID.length], ["งานก่อสร้าง", CR.filter(c => st.ar.includes(c[0])).length, CR.length], ["Sub Order", st.so.filter(n => SUBS.some(x => x[0] === n)).length, SUBS.length]];
@@ -431,9 +455,22 @@ const soView = () => {
     chipBar([["all", "ทั้งหมด"], ["left", "ยังไม่ทำ"], ["3", "ตอนที่ 3"], ["7", "ตอนที่ 7"], ["8", "ตอนที่ 8"], ["9", "ตอนที่ 9"]]) +
     `<div class="wlist">${list || `<p class="empty">ทำครบทุกรายการแล้ว</p>`}</div>`;
 };
+const msView = () => {
+  const done = MS.filter((m, i) => m[2] ? (([a, b]) => a >= b)(m[2]()) : st.ms.includes(i)).length;
+  return `<p class="mute">Completion Milestones ทั้ง 18 ข้อ ดูได้ในเกมจาก Social Strand Service บนเทอร์มินัล ไม่มีข้อไหนพลาดแล้วพลาดเลย แนะนำให้เก็บถ้วยรางวัลให้ครบก่อน เพราะหลายข้อจะสำเร็จไปพร้อมกัน ข้อที่มีตัวนับจะนับจากที่ติ๊กไว้ในแท็บอื่นอัตโนมัติ ข้อที่เหลือติ๊กเองเมื่อทำครบ</p>
+<div class="wfacts"><div><b>${done}/18</b>Milestone ที่ครบแล้ว</div><div><b>100–140 ชม.</b>เวลาเก็บ 100% โดยประมาณ</div></div>
+<div class="wlist">${MS.map(([en, desc, fn, sub], i) => {
+    const pr = fn ? fn() : null, ok = pr ? pr[0] >= pr[1] : st.ms.includes(i);
+    const head = `<span><b>${i + 1}. ${esc(en)}</b>${pr ? ` <b class="ton">${pr[0]}/${pr[1]}</b>` : ""}<small>${esc(desc)}</small></span>`;
+    const box = pr ? `<span class="msk${ok ? " ok" : ""}" aria-hidden="true">${ok ? "✓" : ""}</span>` : `<input type="checkbox" id="ms${i}" data-k="ms" data-i="${i}" ${ok ? "checked" : ""}>`;
+    const subs = sub === "an" ? ANIMALS.map(([e, t], k) => `<label class="tl" for="an-${k}"><input type="checkbox" id="an-${k}" data-k="an" data-i="${k}" ${st.an.includes(k) ? "checked" : ""}><span>${esc(t)}<small>${esc(e)}</small></span></label>`).join("")
+      : sub === "bi" ? BIOTES.map((b, k) => `<label class="tl" for="bi-${k}"><input type="checkbox" id="bi-${k}" data-k="bi" data-i="${k}" ${st.bi.includes(k) ? "checked" : ""}><span>${esc(b)}</span></label>`).join("") : "";
+    return `<div class="wrow msr${ok ? " done" : ""}">${pr ? box : `<label for="ms${i}" class="msl">${box}</label>`}${head}${subs ? `<div class="pbg msub">${subs}</div>` : ""}</div>`;
+  }).join("")}</div>`;
+};
 const draw = () => {
   $("wtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
-  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : view === "ar" ? arView() : view === "so" ? soView() : trView();
+  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : view === "ar" ? arView() : view === "so" ? soView() : view === "ms" ? msView() : trView();
   sum();
 };
 $("wtabs").innerHTML = VIEWS.map(([k, l]) => `<button type="button" role="tab" data-v="${k}" aria-selected="false">${l}</button>`).join("");
@@ -465,6 +502,7 @@ $("wpane").addEventListener("change", e => {
   if (t.dataset.k) { const k = t.dataset.k, n = +t.dataset.i; st = { ...st, [k]: t.checked ? [...st[k], n] : st[k].filter(x => x !== n) } }
   if (t.dataset.hs) { const n = +t.dataset.hs; st = { ...st, hs: t.checked ? [...st.hs, n] : st.hs.filter(x => x !== n) } }
   save(); sum();
+  if (view === "ms" && (t.dataset.k === "an" || t.dataset.k === "bi" || t.dataset.k === "ms")) { const y = scrollY; draw(); scrollTo(0, y); }
 });
 $("wpane").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -475,7 +513,7 @@ $("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p 
 let armed = false;
 $("wreset").addEventListener("click", () => {
   if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
-  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [], an: [], bi: [], ms: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
 });
 draw();
 }

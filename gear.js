@@ -131,15 +131,36 @@ window.GEAR = {
   picks: [
     ["Porter", "Augmented Terrain Scanner"], ["Porter", "Skeleton Auto-Assist"],
     ["Combat", "Improved MP Bullets"], ["Combat", "Aim Assistance"],
-    ["Stealth", "Augmented Motion Scanner"], ["Stealth", "Simple Noise Canceller"],
+    ["Stealth", "Augmented Motion Scanner"], ["Stealth", "Simpler Noise Canceler"],
     ["Servicemanship", "Timefall Generator"]
   ],
+  // APAS Enhancement ทั้ง 48 อย่าง แยกตามกริด — แหล่ง: คู่มือ Steam "100% Completion Milestones Guide"
+  // ชื่อที่ซ้ำในกริด Bridge Link คือคนละระดับของสกิลเดียวกัน
+  apasAll: {
+    "Porter": ["Augmented Terrain Scanner", "Sensor Mode Change", "Skeleton Auto-Assist", "Self-Driving Support", "Battery Efficiency Boost", "Improved Floating Carriers", "Super Balance Assistance", "Instant Cargo Binding", "Carrier Handling Boost"],
+    "Combat": ["Improved MP Bullets", "Projectile Predictor", "Battery Discharger", "Improved Cannon Cooldown", "Increased MP Firing Rate", "Aim Assistance", "Cargo Grenades", "Improved MP Shells", "Super Aim Assistance", "Super EM Plasma"],
+    "Stealth": ["Simpler Noise Canceler", "Odradek Auto-Defense", "Optimized Transfusions", "Proximity Alarm", "Augmented Motion Scanner", "Faster Scanner Recharging", "Enemy Vitals Indicator", "Proximity Scanner", "Improved Electrical Attacks"],
+    "Servicemanship": ["Faster Order Preparation", "Weather Analysis Display", "PCC Flood Warnings", "Timefall Generator", "Emergency Vehicle Charger", "Improved Water Filtration", "Swift MULE Postbox Hacking", "Improved Coffin Board", "Construction Speed Boost", "Super Chiralium Extraction", "Chiral Crystal Yield Boost"],
+    "Bridge Link": ["Strand Contract Cap Boost", "Auto-Aid Request", "Super Enhancement Switch", "Strand Contract Cap Boost", "Sharing Boost", "Extended Like Window", "Extended Like Window", "Extended Like Window", "Sharing Boost"]
+  },
+  // สกิลที่ได้จากระดับการเชื่อมต่อของสถานที่ — แหล่ง: PowerPyx (สถานที่ทั้ง 42 แห่ง)
+  apasFrom: {
+    "Improved Cannon Cooldown": "C1 South Distribution Center ระดับ 5",
+    "Odradek Auto-Defense": "The Artist ระดับ 4",
+    "Construction Speed Boost": "The Architect ระดับ 3",
+    "Chiral Crystal Yield Boost": "The Metagenomicist ระดับ 3",
+    "Super Chiralium Extraction": "BPAS ระดับ 1",
+    "Super Balance Assistance": "BPAS ระดับ 2",
+    "Super Enhancement Switch": "BPAS ระดับ 3",
+    "Super Aim Assistance": "BPAS ระดับ 4",
+    "Super EM Plasma": "BPAS ระดับ 5"
+  },
   episodes: ["Sam", "Lou", "Drawbridge", "Raindrops", "Conflagration", "Chrysalis", "Pod", "Deluge", "Puppets", "Isolation", "Quake", "Fragile", "Die Hard", "Last Stranding", "On the Beach", "Tomorrow", "One Day"],
   // [ประเภท, คำอธิบาย]
   orders: [
     ["Main Order", "ภารกิจหลักที่ขับเคลื่อนเนื้อเรื่อง มีทั้งหมด 49 ภารกิจ (ภาคแรกมี 70)"],
     ["Sub Order", "ภารกิจรองจากสถานที่และ Prepper ต่าง ๆ ช่วยเพิ่มระดับการเชื่อมต่อ"],
-    ["Standard Order", "งานส่งของทั่วไปที่รับได้ตามสถานที่"],
+    ["Standard Order", "งานส่งของทั่วไปที่รับได้ตามสถานที่ มีทั้งหมด 400 งาน ทำทุกงานให้ได้แรงก์สูงสุดเป็นหนึ่งใน Milestone"],
     ["Aid Request", "คำขอความช่วยเหลือในพื้นที่"]
   ]
 };
