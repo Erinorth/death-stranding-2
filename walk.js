@@ -200,6 +200,7 @@ const PNOTE = { "01-09": "ช่วงตะวันตกของ F5 ปล�
 const apCodes = ([h, n]) => Array.from({ length: n }, (_, k) => `${h}-${String(k + 1).padStart(2, "0")}`);
 const AP_ALL = ROADS.flatMap(apCodes);
 const PB_N = 20; // จำนวน Post Box ตามเช็กลิสต์ของ Wand
+const DK_N = 29; // จำนวน Dock ของ DHV Magellan ในออสเตรเลีย ตามเช็กลิสต์ของ Wand
 // โมโนเรล: [ชื่อสาย, ชื่อไทย, สถานี [ชื่อ, รหัสช่วงถัดไป, จำนวน Tracklayer], หมายเหตุ]
 // แหล่ง: คู่มือ Steam "100% Completion Milestones Guide" — Tracklayer เรียงตามช่วงระหว่างสถานี
 const RAILS = [
@@ -224,14 +225,14 @@ const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน",
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [] } } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [] } } };
 let st = load(), view = "road", flt = "all";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
 const stars = i => +(st.fac[i] || 0);
 const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"]];
 const sum = () => {
   const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
-  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N]];
+  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N], ["Dock", st.dk.filter(n => n >= 1 && n <= DK_N).length, DK_N]];
   $("wsum").innerHTML = items.map(([l, n, t]) => `<div><small>${l}</small><strong>${n}<span>/${t}</span></strong><span class="wb"><i style="width:${n / t * 100}%"></i></span></div>`).join("");
 };
 const chipBar = list => `<div class="wchips">${list.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === flt}">${l}</button>`).join("")}</div>`;
@@ -317,7 +318,16 @@ const infView = () => `
 <p class="mute">ทั้ง 3 สายรวมกันมี Tracklayer ${TL_ALL.length} ต้น ซ่อมครบทุกสายเป็นหนึ่งใน Milestone ของการเก็บ 100%</p>
 <h3>MULE Post Box 20 ตู้</h3>
 <p class="mute">ตู้ไปรษณีย์ของ MULE ที่กระจายอยู่ทั่วออสเตรเลีย เป็นแหล่งวัสดุเสริมอีกทาง ยังไม่มีคู่มือที่บรรยายตำแหน่งรายตู้เป็นข้อความ ใช้ตัวติดตามนี้นับว่าเจอแล้วกี่ตู้ ส่วนตำแหน่งดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Post Box หรือ <a href="https://mapmaster.io/games/death-stranding-2-on-the-beach/guides/Postbox">MapMaster</a> หมายเลขตู้ด้านล่างเป็นแค่ลำดับสำหรับติ๊กนับ ไม่ได้ตรงกับในเกม</p>
-<article class="rail${st.pb.length >= PB_N ? " full" : ""}" id="pbx"><div class="wh"><h3>Post Box</h3><span class="wreg">เจอแล้ว <b data-rc>${st.pb.filter(n => n >= 1 && n <= PB_N).length}</b>/${PB_N}</span></div><div class="pbg">${Array.from({ length: PB_N }, (_, k) => k + 1).map(n => `<label class="tl" for="pb-${n}"><input type="checkbox" id="pb-${n}" data-pb="${n}" ${st.pb.includes(n) ? "checked" : ""}><span>ตู้ ${n}</span></label>`).join("")}</div></article>`;
+<article class="rail${st.pb.length >= PB_N ? " full" : ""}" id="pbx"><div class="wh"><h3>Post Box</h3><span class="wreg">เจอแล้ว <b data-rc>${st.pb.filter(n => n >= 1 && n <= PB_N).length}</b>/${PB_N}</span></div><div class="pbg">${Array.from({ length: PB_N }, (_, k) => k + 1).map(n => `<label class="tl" for="pb-${n}"><input type="checkbox" id="pb-${n}" data-pb="${n}" ${st.pb.includes(n) ? "checked" : ""}><span>ตู้ ${n}</span></label>`).join("")}</div></article>
+<h3>ท่าจอดยาน DHV Magellan (Dock) 29 จุด</h3>
+<p class="mute">Dock คือจุดที่ยาน DHV Magellan แล่นไปจอดได้ตามกระแสทาร์ ใช้เป็นการเดินทางเร็ว ปลดล็อกหลัง Main Order 012 ที่ West Fort Knot (หลังบอส Mech ยักษ์) ไปได้เฉพาะสถานที่ที่ค้นพบแล้วและเชื่อมเข้าเครือข่ายไครัล บนแผนที่ใช้ไอคอนรูปยาน ต้องยืนอยู่บนยานหรือในโรงจอดข้างเทอร์มินัลตอนกดยืนยัน ไม่อย่างนั้นยานจะออกไปโดยไม่มีคุณ หรือจะเรียกยานมารับที่จุดที่ยืนอยู่ก็ได้</p>
+<ul class="wtips">
+<li>พกสินค้าของภารกิจขึ้นยานได้ แต่เกมจะเตือนก่อนออกเดินทางว่าจะไม่ได้คะแนนส่งของระดับสูง</li>
+<li>บางช่วงของเนื้อเรื่องจะใช้ยานเดินทางไม่ได้ จนกว่าจะเล่นต่อไปถึงจุดหนึ่ง</li>
+<li>ไม่ใช่ทุกสถานที่ที่มีบ่อทาร์ให้ยานจอด แต่ส่วนใหญ่มี</li>
+</ul>
+<p class="mute">ยังไม่มีคู่มือที่บอกชื่อหรือตำแหน่ง Dock รายจุด เช็กลิสต์ของ Wand ตั้งชื่อทุกจุดว่า "Dock" เหมือนกันหมด หมายเลขด้านล่างเป็นแค่ลำดับสำหรับติ๊กนับ ตำแหน่งดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Dock</p>
+<article class="rail${st.dk.length >= DK_N ? " full" : ""}" id="dkx"><div class="wh"><h3>Dock</h3><span class="wreg">เจอแล้ว <b data-rc>${st.dk.filter(n => n >= 1 && n <= DK_N).length}</b>/${DK_N}</span></div><div class="pbg">${Array.from({ length: DK_N }, (_, k) => k + 1).map(n => `<label class="tl" for="dk-${n}"><input type="checkbox" id="dk-${n}" data-dk="${n}" ${st.dk.includes(n) ? "checked" : ""}><span>จุด ${n}</span></label>`).join("")}</div></article>`;
 const draw = () => {
   $("wtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
   $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : trView();
@@ -333,6 +343,11 @@ $("wpane").addEventListener("change", e => {
     const c = t.dataset.tl; st = { ...st, tl: t.checked ? [...st.tl, c] : st.tl.filter(x => x !== c) };
     const r = RAILS.find(x => tlCodes(x).includes(c)), codes = tlCodes(r), done = codes.filter(x => st.tl.includes(x)).length, art = t.closest(".rail");
     art.querySelector("[data-rc]").textContent = done; art.classList.toggle("full", done === codes.length);
+  }
+  if (t.dataset.dk) {
+    const n = +t.dataset.dk; st = { ...st, dk: t.checked ? [...st.dk, n] : st.dk.filter(x => x !== n) };
+    const done = st.dk.filter(x => x >= 1 && x <= DK_N).length, art = $("dkx");
+    art.querySelector("[data-rc]").textContent = done; art.classList.toggle("full", done === DK_N);
   }
   if (t.dataset.pb) {
     const n = +t.dataset.pb; st = { ...st, pb: t.checked ? [...st.pb, n] : st.pb.filter(x => x !== n) };
@@ -357,7 +372,7 @@ $("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p 
 let armed = false;
 $("wreset").addEventListener("click", () => {
   if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
-  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
 });
 draw();
 }
