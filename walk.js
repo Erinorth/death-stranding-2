@@ -1,0 +1,244 @@
+// Walkthrough 100% — ข้อมูลและตัวติดตามความคืบหน้า
+// แหล่ง: Beebom (ภารกิจหลัก 49), PowerPyx (สถานที่ 42 แห่ง, ถ้วยรางวัล 55, โรดแมป)
+{
+// [เลข, ชื่อไทย, ชื่อในเกม, เคล็ดลับ]
+const MO = [
+  [1, "กลับบ้านพร้อมลู", "Return Home with Lou", ""],
+  [2, "ส่ง Chiral Network Gateway ไปที่ C1", "Deliver the Chiral Network Gateway to C1", "เชื่อม Ciudad Nudo del Norte (C1) แห่งแรก"],
+  [3, "ส่ง Remote Medical Unit ไปที่ Villa Libre", "Deliver One or More Remote Medical Units to Villa Libre", "ได้ PCC Lv1 เริ่มสร้างสิ่งก่อสร้างได้ · ระหว่างทางมีรถกระบะฟรีในเต็นท์ใหญ่ท้ายแคมป์ศัตรู"],
+  [4, "ชิงเครื่องวัด Chiral Density คืนจากโจร", "Recover All Chiral Density Gauges Stolen by Bandits", "เชื่อม C1 South Distribution Center ได้ Blood Grenade และ Timefall Shelter"],
+  [5, "ปราบ BT ใกล้ห้องแล็บ แล้วส่งกระสุน MP ต้นแบบ", "Defeat the BTs Near the Former Geophysics Research Lab and Deliver the Prototype MP Bullets", "ได้กระสุน MP ใช้ยิง BT ได้"],
+  [6, "ปราบ BT ยักษ์", "Defeat the Giant BT", "บอสแรก · หลังจบสร้าง Tri-Cruiser ได้ที่ Former Geophysics Research Lab"],
+  [7, "ส่งของขวัญให้ลู", "Deliver the Present for Lou", ""],
+  [8, "เชื่อม Plate Gate ฝั่งออสเตรเลียเข้าเครือข่าย", "Connect the Australian Plate Gate Terminal to the Chiral Network", "ข้ามสู่ออสเตรเลีย"],
+  [9, "ส่ง Chiral Decontaminator ไปที่ The Government's Base", "Deliver the Chiral Decontaminator to the Government's Base", "ปลดล็อก APAS Enhancements และ Bola Gun"],
+  [10, "ปลดปล่อย Western Environmental Observatory จากโจร", "Liberate the Western Environmental Observatory from the Brigands", "ภารกิจบุกฐาน ได้ Battle Skeleton และ Grenade Pistol"],
+  [11, "ทำลายเครื่องรบกวนสัญญาณ แล้วส่งบันทึกปริศนาให้ The Musician", "Destroy the Communications Disruptor and Deliver Mysterious Recording to the Musician", ""],
+  [12, "สำรวจกระแสทาร์ผิดปกติใกล้ F1", "Investigate the Unusual Tar Currents near F1", "เชื่อม West Fort Knot (F1) · หลังจากนี้จะเริ่มเจอพอร์เตอร์ NPC ให้แลกของ (ถ้วย Porters Make the World Go Round)"],
+  [13, "ซ่อมโมโนเรล แล้วส่งโลหะพิเศษ 4,800 ไปที่ F1", "Restore Monorail and Deliver Special Alloys [4800] to F1", "ปลดล็อกการสร้างรถกระบะ · ถ้วย Rail Restorer"],
+  [14, "ส่งอุปกรณ์ปรับสภาพพื้นที่ไปที่ Rainbow Valley", "Deliver All Terraforming Equipment to Rainbow Valley", ""],
+  [15, "ส่งจิงโจ้ทดลองไปที่ Animal Shelter", "Deliver Test Subject Kangaroo to Animal Shelter", "เริ่มจับสัตว์ป่าส่งศูนย์ได้ · เชื่อม Rainy's Shelter อัตโนมัติ"],
+  [16, "ส่งถุงยังชีพไปที่ Northern Environmental Observatory", "Deliver All Aid Packages to Northern Environmental Observatory", ""],
+  [17, "หนีออกจากดินแดนประหลาด", "Escape the Strange Realm", "ฉากต่อสู้ในโลกของนีล"],
+  [18, "ชิงอาวุธและระเบิดขุดดินคืนจากโจร", "Recover All Weapon Sets and Burrowing Bombs Stolen by the Brigands", ""],
+  [19, "ส่ง Necrobiote ไปที่ F2 South Distribution Center", "Deliver Necrobiotes to the F2 South Distribution Center", ""],
+  [20, "ส่งถุงยังชีพและชิ้นส่วนเครื่องพิมพ์ไครัลไปที่ F1", "Deliver All Aid Packages and Chiral Printer Parts to F1", ""],
+  [21, "ช่วยเพื่อนของ The Dowser จากกลุ่มติดอาวุธ", "Rescue the Dowser's Friend from the Armed Survivalists", "ได้ PCC Lv2 (สร้าง Zip-Line ได้) และ Boost Skeleton"],
+  [22, "ตามหาทูมอร์โรว์", "Search for Tomorrow", ""],
+  [23, "ส่ง Tar Magnetite ไปที่ Heartman's Lab", "Deliver Tar Magnetite to Heartman's Lab", "ได้ Jump Ramp, Safe House และ Extra Battery"],
+  [24, "ส่งยีสต์ชายหาดให้ The Pizza Chef", "Deliver the Beach Yeast to the Pizza Chef", "Sub Order 105 ของ Pizza Chef จะพาไปหา The Architect (ทางเลือก)"],
+  [25, "ส่งพิซซ่าร้อน ๆ ให้ The Data Scientist", "Deliver a Piping Hot Pizza to the Data Scientist", "ต้องส่งให้ทันก่อนพิซซ่าเย็น"],
+  [26, "ชิงฝัก BB เก่าคืนจากฐานกลุ่มติดอาวุธ", "Recover Old BB Pod from the Armed Survivalists' Base", "ประตู The Motherhood ถามวันเกิดที่กรอกตอนเริ่มเกม (ดูได้ใน Corpus)"],
+  [27, "ส่งน้ำยาละลายทาร์ไปที่ DHV Magellan", "Deliver All Tar Dissolvent to the DHV Magellan", ""],
+  [28, "ดึงข้อมูลจากโรงผลิตอาวุธ ทำลายทิ้ง แล้วนำข้อมูลกลับยาน", "Extract Data from the Weapons Fabricators and Destroy Them…", "หลังจบจะมีข้อความ SSS พาไปหา The Pioneer (ทางเลือก)"],
+  [29, "ชิงโลงศพคืนจากฐานกลุ่มติดอาวุธ", "Recover the Coffin From the Armed Survivalists' Base", "ได้ Coffin Board และกล้อง Instant Camera"],
+  [30, "ส่งระบบช่วยชีวิตต้นแบบไปที่ F4", "Deliver All Prototype Life Support Systems to F4", "East Fort Knot ทำให้อัปเกรดถนนเป็น Lv2 ได้"],
+  [31, "หนีออกจากดินแดนประหลาด (ครั้งที่ 2)", "Escape from the Strange Realm", "Sub Order 109 ของ The Chronobiologist พาไปหา The Ghost Hunter"],
+  [32, "ส่ง Cryptobiote สายพันธุ์ต่าง ๆ ให้ The Chronobiologist", "Deliver the Cryptobiote Variants to the Chronobiologist", ""],
+  [33, "ส่งนกอีมูทนฝนให้ The Metagenomicist", "Deliver Timefall-Resistant Emu to the Metagenomicist", "ได้ EX Capture Grenade ใช้จับ BT ใหญ่ (ถ้วย BT's Best Friend)"],
+  [34, "ส่งจุลชีพไครัลไปที่ F5 East Distribution Center", "Deliver All Chiral Microbes to the F5 East Distribution Center", "ได้ Cargo Catapult และ Grenade Launcher · Sub Order 116 พาไปหา The Fisherman"],
+  [35, "ดึงข้อมูลจากโรงผลิต Ghost Mech ทำลายทิ้ง แล้วนำข้อมูลกลับยาน", "Extract Data from the Ghost Mech Fabricators and Destroy Them…", ""],
+  [36, "ข้ามยอดเขาหิมะไปส่งอุกกาบาตให้ The Adventurer", "Cross Treacherous Snowy Peaks to Deliver a Meteorite to the Adventurer", "พกเชือกปีน บันได และ Thermal Pad"],
+  [37, "ช่วย The Adventurer จากภูเขาหิมะ", "Rescue the Adventurer from the Snowy Mountains", ""],
+  [38, "ส่ง Decontaminator และยาระงับประสาทไปที่ Eastern Environmental Observatory", "Deliver the Chiral Decontaminators and Sedatives to the Eastern Environmental Observatory", "ได้ Oxygen Mask · Sub Order 122 พาไปหา The Aeronautical Engineer"],
+  [39, "ทำลาย Ghost Mech ยักษ์", "Destroy the Giant Ghost Mech", "บอส ใช้จรวดและระเบิดได้ผล"],
+  [40, "เก็บสินค้าตกหล่นทั้งหมด", "Recover all Stranded Cargo", "เชื่อม The Phantom Smith"],
+  [41, "ส่งต้นแบบ Chiral Field Controller ไปที่ F6", "Deliver the Chiral Field Controller Prototypes to F6", ""],
+  [42, "ส่งชิ้นส่วน Chiral Cyclotron และวัสดุพิเศษไปที่ DHV Magellan", "Deliver Chiral Cyclotron Parts and All Special Materials to the DHV Magellan", ""],
+  [43, "ทำลาย Chiral Jammer ทั้งหมด ปกป้อง Southern Environmental Observatory", "Destroy All Chiral Jammers and Eliminate the Threat to the Southern Environmental Observatory", ""],
+  [44, "ส่ง Network Stabilizer ไปที่ F7 North Distribution Center", "Deliver the Network Stabilizer to the F7 North Distribution Center", ""],
+  [45, "กลับจากดินแดนประหลาด", "Return from the Strange Realm", ""],
+  [46, "ส่ง Drawbridge Terminal Unit ไปที่ F8", "Deliver the Drawbridge Terminal Unit to F8", "ระวัง Voidout ที่ Terminal Fort Knot (ถ้วย Savior of Terminal Fort Knot)"],
+  [47, "ตามหาสิ่งของที่ผูกพันกับฮิกส์", "Find an Item with a Deep Connection to Higgs", ""],
+  [48, "ปราบฮิกส์และช่วยทูมอร์โรว์", "Defeat Higgs and Save Tomorrow", "บอสสุดท้าย"],
+  [49, "กลับบ้านพร้อมลู", "Return Home with Lou", "จบเนื้อเรื่อง เข้าสู่ตอนที่ 17 เล่นต่ออิสระเพื่อเก็บ 100%"]
+];
+const PHASES = [[1, "เม็กซิโก"], [8, "ข้ามสู่ออสเตรเลีย"], [12, "ออสเตรเลียตะวันตก รอบ F1"], [21, "ใจกลางทวีป"], [30, "ตะวันออกและภูเขาหิมะ"], [40, "ช่วงสุดท้าย"]];
+// [ชื่อ, ภูมิภาค, วิธีเชื่อม, รางวัล Lv1–5, ทางเลือก]
+const FAC = [
+  ["Ciudad Nudo del Norte (C1)", "เม็กซิโก", "เนื้อเรื่อง MO 002", ["–", "Machine Pistol [MP]", "SL Machine Pistol [MP]", "Big-Bore Handgun [MP]", "Hologram Norberto Puente, Patch 31"], 0],
+  ["Villa Libre", "เม็กซิโก", "เนื้อเรื่อง MO 003", ["PCC Lv1", "Custom Electric Rod", "Custom High-Voltage Rod", "Custom Twin Rod", "Hologram La Madre, Patch 54"], 0],
+  ["C1 South Distribution Center", "เม็กซิโก", "เนื้อเรื่อง MO 004", ["Blood Grenade Lv1, Timefall Shelter", "EX Grenade", "Blood Grenade Lv2", "Assault Rifle [MP] Lv2", "Hologram, Patch 25, APAS: Improved Cannon Cooldown"], 0],
+  ["Former Geophysics Research Lab", "เม็กซิโก", "เนื้อเรื่อง MO 005", ["MP Bullets", "Armor สำหรับ Tri-Cruiser", "LW Assault Rifle [MP] Lv1", "LW Assault Rifle [MP] Lv2", "Hologram Deadman, Patch 57"], 0],
+  ["The Artist", "เม็กซิโก", "ส่งสินค้าตกหล่นรอบภูเขาใกล้ ๆ", ["สี Coyote Brown, Bright Yellow", "สี Navy Blue, Volcano Orange", "สี Desert Pink, Ghost Green", "สี Express Purple, Signal Green, APAS: Odarek Auto-Defense", "สี Sandy Tan, Rose Pink, Hologram, Patch 49"], 1],
+  ["The Bokka", "เม็กซิโก", "ส่งสินค้าตกหล่นในทะเลทรายและป่าใกล้ ๆ", ["Trekking Boots", "Sticky Gun", "Patch 9: Porter", "Backpack Accessory: Porter", "Hologram, Patch 42"], 1],
+  ["The Government's Base", "ออสเตรเลีย", "เนื้อเรื่อง MO 009", ["Bola Gun", "Chiral Antigravity Device", "Large Spare Ammo Container Lv1", "Large Spare Ammo Container Lv2", "Hologram Old Oz, Patch 32"], 0],
+  ["Western Environmental Observatory", "ออสเตรเลีย", "เนื้อเรื่อง MO 010", ["Battle Skeleton Lv1, Grenade Pistol, MP Grenade", "Electric Shock Absorber", "Battle Skeleton Lv2", "Battle Skeleton Lv3", "Hologram, Patch 58"], 0],
+  ["The Lone Commander", "ออสเตรเลีย", "Sub Order 100 และ 101", ["Tranq Sniper Rifle", "Smoke Grenade", "SL Tranq Handgun", "LW Tranq Sniper Rifle", "SL-LW Tranq Sniper Rifle, Hologram"], 1],
+  ["The Musician", "ออสเตรเลีย", "เนื้อเรื่อง MO 011", ["Shotgun [MP] Lv1", "LW Shotgun [MP] Lv1", "Shotgun [MP] Lv2", "LW Shotgun [MP] Lv2, Licky Stick", "Hologram Gen Hoshino, Patch 37"], 0],
+  ["West Fort Knot (F1)", "ออสเตรเลีย", "เนื้อเรื่อง MO 012", ["Floating Carrier Lv1", "Battery Unit Lv1", "Floating Carrier Lv2", "Battery Unit Lv2", "Hologram, Patch 61"], 0],
+  ["Rainbow Valley", "ออสเตรเลีย", "เนื้อเรื่อง MO 014", ["Tar Cannon", "Solar Generator", "Mini Extra Battery", "Electrobiote", "Hologram, Patch 33"], 0],
+  ["Animal Shelter", "ออสเตรเลีย", "เนื้อเรื่อง MO 015", ["Decoy Hologrenade", "Stealth Hologrenade", "BT Hologrenade", "Quokka", "Hologram, Patch 28"], 0],
+  ["Rainy's Shelter", "ออสเตรเลีย", "เชื่อมพร้อม Animal Shelter (MO 015)", ["–", "–", "–", "–", "Hologram Rainy, Patch 68"], 0],
+  ["Northern Environmental Observatory", "ออสเตรเลีย", "เนื้อเรื่อง MO 016", ["Porter Suit: Squares, Blood Boomerang", "Guidepost", "Utility Pouch", "Bell", "Hologram, Patch 65"], 0],
+  ["F2 South Distribution Center", "ออสเตรเลีย", "เนื้อเรื่อง MO 019", ["Combat Boots, Sticky Cannon, Heavy Machine Gun", "Combat Power Gloves Lv1", "Combat Power Gloves Lv2", "Boxing Kangaroos", "Hologram, Patch 69"], 0],
+  ["The Inventor", "ออสเตรเลีย", "ส่งสินค้าตกหล่นริมฝั่งใกล้เกาะ (เดินผ่านทาร์สีเหลือง หรือกระโดดลงจากโมโนเรล)", ["Otter Hood", "Stun Bomb", "Remote Stun Bomb", "Bola Stun Gun", "Hologram, Patch 63"], 1],
+  ["The Dowser", "ออสเตรเลีย", "เนื้อเรื่อง MO 021", ["PCC Lv2, Zip-Line, Boost Skeleton Lv1", "Porter Suit: Desert Green", "Boost Skeleton Lv2", "Boost Skeleton Lv3", "Hologram, Patch 34"], 0],
+  ["Heartman's Lab", "ออสเตรเลีย", "เนื้อเรื่อง MO 023", ["Extra Battery Lv1, Jump Ramp, Safe House", "Extra Battery Lv2", "Extra Battery Lv3", "Extra Battery Lv4", "Hologram Heartman, Patch 29"], 0],
+  ["The Pizza Chef", "ออสเตรเลีย", "เนื้อเรื่อง MO 024", ["Machine Gun [MP] Lv1", "Rubber Pizza, ท่าคาราเต้ Striking", "Machine Gun [MP] Lv2, ท่า Kicking", "Knitted Cap, ท่า Slamming", "Pizza Chef's Suit และ Boots, Hologram"], 0],
+  ["The Architect", "ออสเตรเลีย", "Sub Order 105 (จาก Pizza Chef)", ["Chiral Bridge", "Electric Trap", "APAS: Construction Speed Boost", "ช่วยซ่อมสิ่งก่อสร้างให้เรื่อย ๆ", "Hologram, Patch 40"], 1],
+  ["The Data Scientist", "ออสเตรเลีย", "เนื้อเรื่อง MO 025", ["Porter Suit: AI Camo, Sneaking Boots, SL-LW Assault Rifle Lv1", "Nousagi Hat", "เพลง", "SL-LW Assault Rifle Lv2", "Hologram, Patch 27"], 0],
+  ["The Motherhood", "ออสเตรเลีย", "เนื้อเรื่อง MO 026 (ประตูถามวันเกิดที่กรอกตอนเริ่มเกม)", ["–", "ลายฝัก BB", "High-Capacity Blood Bag", "Auto-Resuscitation Device", "Hologram The Doctor, Patch 38"], 0],
+  ["The Pioneer", "ออสเตรเลีย", "หลัง MO 028 ดูของในซากทางเหนือของทางเข้า Motherhood", ["Deployable Shield", "Camel Hood", "ดอกไม้ไฟ (สนับสนุนจาก Magellan)", "Porter Suit: Desert Red", "Hologram, Patch 64"], 1],
+  ["The Mechanic", "ออสเตรเลีย", "เนื้อเรื่อง MO 029", ["Coffin Board, Instant Camera", "Antigravity Unit, Additional Armor", "Mortar", "Rocket Launcher", "Hologram, Patch 59"], 0],
+  ["East Fort Knot (F4)", "ออสเตรเลีย", "เนื้อเรื่อง MO 030", ["Bokka Skeleton Lv1", "Porter Suit: Snow, ถนน Lv2", "Bokka Skeleton Lv2", "Bokka Skeleton Lv3", "Hologram, Patch 39"], 0],
+  ["The Chronobiologist", "ออสเตรเลีย", "เนื้อเรื่อง MO 031", ["Cryptobiote", "Chiral Tea", "Love Knot", "ป้าย Cryptobiote Roulette", "Hologram, Patch 36"], 0],
+  ["The Ghost Hunter", "ออสเตรเลีย", "Sub Order 109 แล้ว 110 (รอกลางคืน ขับ Tri-Cruiser) · Lv2–5 ใช้ SO 111–114", ["Porter Suit: Woodland, Rocket Box [MP]", "–", "Phantom Gas Grenade", "Large Grenade Pouch", "Hologram, Patch 47 (ต้องเชื่อมสถานที่อื่นครบก่อน)"], 1],
+  ["The Metagenomicist", "ออสเตรเลีย", "เนื้อเรื่อง MO 033", ["EX Capture Grenade", "Chiral Rodent Hat", "APAS: Chiral Crystal Yield Boost", "Chiral Spider Hat", "Hologram, Patch 55"], 0],
+  ["F5 East Distribution Center", "ออสเตรเลีย", "เนื้อเรื่อง MO 034", ["Porter Suit: Junji Ito, Grenade Launcher, Cargo Catapult", "Absolute Boots", "LW Grenade Launcher", "Hologram Ludens Duck", "Hologram, Patch 1"], 0],
+  ["The Fisherman", "ออสเตรเลีย", "Sub Order 116 · Lv5 ใช้ SO 117", ["RD Grenade Launcher", "Backpack Cover Lv1", "LW-RD Grenade Launcher", "Backpack Cover Lv2", "Hologram, Patch 48"], 1],
+  ["The Adventurer", "ออสเตรเลีย", "เนื้อเรื่อง MO 036–037 · Lv2–5 ใช้ SO 118–121", ["Climbing Power Gloves Lv1", "Thermal Pad", "Climbing Power Gloves Lv2", "Porter Suit: Rescue", "Hologram, Patch 35 และ 46"], 0],
+  ["Eastern Environmental Observatory", "ออสเตรเลีย", "เนื้อเรื่อง MO 038", ["Oxygen Mask", "Stabilizer Lv1", "Stabilizer Lv2", "Stabilizer Lv3", "Hologram, Patch 43"], 0],
+  ["The Aeronautical Engineer", "ออสเตรเลีย", "Sub Order 122", ["Floating Sentry Gun, Cargo Catapult ดีขึ้น", "Blood Boomerang Lv2", "Goggles", "Jump Ramp ดีขึ้น", "Hologram, Patch 62"], 1],
+  ["The Phantom Smith", "ออสเตรเลีย", "เนื้อเรื่อง MO 040", ["Chiral Shock Cannon", "Multirocket Launcher", "Santa Hat", "LW Multirocket Launcher", "Hologram, Patch 51"], 0],
+  ["The Tar Therapist", "ออสเตรเลีย", "ส่งสินค้าตกหล่นรอบภูเขาใกล้ ๆ", ["Golden Hunters (อาวุธของ Magellan)", "Canteen Lv2", "ป้าย To Another World", "สี Emergency Yellow", "Hologram, Patch 44"], 1],
+  ["South Fort Knot (F6)", "ออสเตรเลีย", "เนื้อเรื่อง MO 041", ["Chiral Cannon, Spiked Tires", "Active Defense System", "Electrical Defense Unit", "สี Grass Green", "Hologram, Patch 56"], 0],
+  ["Southern Environmental Observatory", "ออสเตรเลีย", "เนื้อเรื่อง MO 043", ["–", "LW Machine Gun Lv1", "สี Blood Red", "LW Machine Gun Lv2", "Hologram, Patch 66"], 0],
+  ["F7 North Distribution Center", "ออสเตรเลีย", "เนื้อเรื่อง MO 044", ["Quadruple Rocket Launcher", "Patch 5: Fragile Express", "LW Seven-Rocket Launcher", "สี Rainbow Purple", "Hologram, Patch 60"], 0],
+  ["F8 Terminal Fort Knot", "ออสเตรเลีย", "เนื้อเรื่อง MO 046", ["–", "Patch 53", "สี Lightning Blue", "Patch 45", "Hologram, Patch 52"], 0],
+  ["BPAS", "ออสเตรเลีย", "ส่งสินค้าตกหล่นรอบภูเขาใกล้ ๆ แล้วจะมีงานส่งโพสต์ขึ้นมา", ["APAS: Super Chiralium Extraction", "Super Balance Assistance", "Super Enhancement Switch", "Super Aim Assistance", "APAS: Super EM Plasma, Hologram"], 1],
+  ["Mr. Impossible", "ออสเตรเลีย", "สินค้าตกหล่นในที่เข้าถึงยาก (หน้าผารอบ Tar Lake, ยอดเขาของ Aeronautical Engineer, เกาะเล็กทางตะวันตกของสะพานใกล้ F8) · Lv5 ใช้ SO 124 หลังจบเกม", ["สี Omnireflector", "สี Chiral Gold", "Red Mask Lv2", "Golden Mask Lv2", "Chiral Sculpture, Hologram"], 1]
+];
+// [ชื่อ, ระดับ P/G/S/B, วิธีได้, ออนไลน์]
+const TR = [
+  ["Homo Liberans: The Savior of Humanity", "P", "ได้ถ้วยรางวัลอื่นครบทั้งหมด", 1],
+  ["\"Lou? Can you hear me? Can you see me?\"", "B", "เนื้อเรื่อง ตอนที่ 1", 0],
+  ["\"Time to Start a New Journey\"", "B", "เนื้อเรื่อง ตอนที่ 2", 0],
+  ["\"Help us Bring Australia into the Network\"", "B", "เนื้อเรื่อง ตอนที่ 3", 0],
+  ["\"We'll Show the World the Hope in Your Rain\"", "B", "เนื้อเรื่อง ตอนที่ 4", 0],
+  ["\"Did He Say Nirvana?\"", "B", "เนื้อเรื่อง ตอนที่ 5", 0],
+  ["\"To Our Little Family\"", "B", "เนื้อเรื่อง ตอนที่ 6", 0],
+  ["\"Sam the Man—In the Dark About Everything\"", "B", "เนื้อเรื่อง ตอนที่ 7", 0],
+  ["\"His Name is Neil. Neil Vana\"", "B", "เนื้อเรื่อง ตอนที่ 8", 0],
+  ["\"I Don't Break That Easily\"", "B", "เนื้อเรื่อง ตอนที่ 9", 0],
+  ["\"You Will Never, Ever Be Alone\"", "B", "เนื้อเรื่อง ตอนที่ 10", 0],
+  ["\"Keep Lou Safe…\"", "B", "เนื้อเรื่อง ตอนที่ 11", 0],
+  ["\"To Help You Find the Strength to Carry On\"", "B", "เนื้อเรื่อง ตอนที่ 12", 0],
+  ["\"To Forsake Our Flesh and Our Freedom\"", "B", "เนื้อเรื่อง ตอนที่ 13", 0],
+  ["\"We Have to Get Tomorrow Back\"", "B", "เนื้อเรื่อง ตอนที่ 14", 0],
+  ["\"I'll Always Be With You\"", "B", "เนื้อเรื่อง ตอนที่ 15", 0],
+  ["\"Death Can't Tear Us Apart\"", "S", "เนื้อเรื่อง ตอนที่ 16 (จบเกม)", 0],
+  ["Standard Porter", "B", "ทำ Standard Order สำเร็จ 1 ครั้ง", 0],
+  ["Seasoned Porter", "G", "ได้แรงก์ S ใน Standard Order 30 ครั้ง (ส่งของ 10, กู้ของ 10, กำจัด/ทำลาย 10) ต้องเล่นระดับ Casual ขึ้นไป", 0],
+  ["Helping People to Connect", "B", "ทำ Aid Request สำเร็จ 1 ครั้ง (NPC หรือผู้เล่น)", 0],
+  ["Promising Signs", "B", "ปักป้ายขอความช่วยเหลือแบบออนไลน์", 1],
+  ["My First Structure", "B", "สร้างสิ่งก่อสร้างชิ้นแรก", 0],
+  ["Master Builder", "B", "สร้างครบทั้ง 18 แบบ (PCC 12, เครื่องมือ 3, อาวุธ 2, ป้ายอะไรก็ได้)", 0],
+  ["Starting Point", "B", "เชื่อมสถานที่ด้วย Q-pid ครั้งแรก", 0],
+  ["Keep on Connecting", "S", "เชื่อมสถานที่ครบทั้ง 42 แห่ง", 0],
+  ["Connecting Hearts and Minds", "G", "ระดับการเชื่อมต่อ 5 ดาวครบทั้ง 42 แห่ง", 0],
+  ["Self-Improvement", "B", "เปิดใช้ APAS Enhancement", 0],
+  ["It's Like That", "B", "กดไลก์สิ่งก่อสร้าง (แตะทัชแพดฝั่งขวาใกล้สิ่งก่อสร้าง)", 0],
+  ["A Life Well Liked", "B", "ได้ไลก์จากการทำภารกิจรวม 2,400 ขึ้นไป", 0],
+  ["A Porter at Peak Popularity", "B", "ได้ไลก์จากการทำภารกิจรวม 50,000 ขึ้นไป", 0],
+  ["My First Training Session", "B", "เล่น VR Training จบ 1 โปรแกรม", 0],
+  ["A First Glimpse of the SSS", "B", "เปิดเมนู Social Strand Service ครั้งแรก", 0],
+  ["Making It Your Own", "B", "ตั้งผนังห้องส่วนตัวเป็นภาพจาก Photo Mode (ห้องที่ไม่ใช่ใน Magellan)", 0],
+  ["Creature Comforter", "B", "ส่งสัตว์ป่าที่ไม่ได้อยู่ในภารกิจไปที่ Animal Shelter (หลัง MO 015)", 0],
+  ["Rare Specimen Rescuer", "B", "ส่งสัตว์เผือกไปที่ Animal Shelter (จิงโจ้เผือกอยู่ทางเหนือของ The Data Scientist)", 0],
+  ["Road Restorer", "B", "ซ่อมถนน 1 ช่วงด้วย Auto-Paver", 0],
+  ["Dig, Dig, Dig!", "B", "ฟื้นฟูเหมือง 3 แห่ง", 0],
+  ["Rail Restorer", "B", "ซ่อมโมโนเรลครบ 1 สาย", 0],
+  ["Emergency Worker", "B", "ซ่อมสิ่งก่อสร้างฉุกเฉิน 1 ครั้ง (ไอคอนค้อนสีเหลือง)", 0],
+  ["Spring into Life", "B", "ขุดบ่อน้ำร้อนด้วย Hot Spring Digger (หลังเชื่อม The Motherhood ตอนที่ 7)", 0],
+  ["Written in the Stars", "B", "แช่บ่อน้ำร้อนตอนกลางคืนท้องฟ้าโปร่ง แล้วเลือก \"Look at the Stars\"", 0],
+  ["Porters Make the World Go Round", "B", "แลกของกับพอร์เตอร์ NPC (เจอได้หลัง MO 012)", 0],
+  ["A Private Show!", "B", "เปิดเพลง \"Horizon Dreamer\" ในห้องบน Magellan แล้วรับชมการแสดงของดอลล์แมน", 0],
+  ["So YOU'RE the Pizza Chef!", "B", "รู้ความจริงของ The Pizza Chef (ตอนที่ 7)", 0],
+  ["Showdown at the Tar Lake", "S", "ปราบ Lord of the Tar Lake (บอส BT ทางเลือก)", 0],
+  ["The Headless Riders Unmasked", "B", "ไขปริศนาอัศวินไร้หัว (บอสทางเลือก)", 0],
+  ["Savior of Terminal Fort Knot", "S", "ป้องกัน Voidout ที่ Terminal Fort Knot", 0],
+  ["The Scars Left by the Giants", "S", "ไปถึงหลุม F3 Crater (ใช้ Coffin Board หรือ Sub Order 121)", 0],
+  ["The Real Story of the Ghost Hunter", "B", "หลังจบเกม เปิด Drawbridge Q-pid แล้วลองส่งของให้ The Ghost Hunter", 0],
+  ["BT's Best Friend", "B", "จับ BT ใหญ่ด้วย EX Capture Grenade (หลัง MO 033)", 0],
+  ["Conqueror of the Golden CC", "B", "ปราบสิ่งมีชีวิตไครัลสีทอง", 0],
+  ["A Premier Porter", "S", "Porter Grade 40 ขึ้นไปครบทั้ง 5 สาย", 1],
+  ["Compulsive Cargo Carrier", "B", "ส่งสินค้าสะสม 500 ชิ้น", 0],
+  ["Heavy Lifter", "B", "ส่งสินค้าสะสม 2 ตัน (2,000 กก.)", 0],
+  ["Long-Distance Lugger", "B", "เดินทางสะสม 80 กม.", 0]
+];
+const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน", B: "ทองแดง" };
+const KEY = "ds2-walk-v1";
+const $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [] } } catch (e) { return { mo: [], fac: {}, tr: [] } } };
+let st = load(), view = "road", flt = "all";
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
+const stars = i => +(st.fac[i] || 0);
+const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"]];
+const sum = () => {
+  const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
+  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length]];
+  $("wsum").innerHTML = items.map(([l, n, t]) => `<div><small>${l}</small><strong>${n}<span>/${t}</span></strong><span class="wb"><i style="width:${n / t * 100}%"></i></span></div>`).join("");
+};
+const chipBar = list => `<div class="wchips">${list.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === flt}">${l}</button>`).join("")}</div>`;
+const road = () => `
+<ol class="acts wroad">
+<li><i>1</i><div><h3>เล่นเนื้อเรื่องให้จบ พร้อมเชื่อมทุกสถานที่ที่เจอ</h3>เชื่อมสถานที่ทางเลือกไปด้วยระหว่างทาง เพื่อขยายเครือข่าย ทำให้กลับมาเก็บตกง่ายขึ้นและใช้รถได้ไกลขึ้น แต่ยังไม่ต้องดันทุกที่ให้ถึง 5 ดาว สร้าง Tri-Cruiser กับรถกระบะไว้ใช้ ใช้ DHV Magellan เป็นฐานเคลื่อนที่ และใช้ Coffin Board หลังเชื่อม The Mechanic</div></li>
+<li><i>2</i><div><h3>หลังจบเกม (ตอนที่ 17) ดันทุกสถานที่ให้ถึง 5 ดาว</h3>เป็นส่วนที่กินเวลามากที่สุด ไลก์ได้มาจากการส่งของตามภารกิจและสินค้าตกหล่น พอแถบระดับใกล้เต็มราว 80% สถานที่ทางเลือกมักมี Sub Order ใหม่ และจะมีข้อความ SSS แจ้ง ถ้าไม่มีข้อความมา แปลว่าต้องเล่นเนื้อเรื่องต่ออีก</div></li>
+<li><i>3</i><div><h3>เก็บถ้วยรางวัลที่เหลือ</h3>บอสทางเลือก, Standard Order แรงก์ S 30 ครั้ง, สัตว์เผือก, ถนน เหมือง โมโนเรล, บ่อน้ำร้อน และยอดสะสมต่าง ๆ ดูได้ในแท็บถ้วยรางวัล</div></li>
+</ol>
+<div class="wfacts">
+<div><b>70–100 ชม.</b>เวลาเก็บแพลทินัมโดยประมาณ</div>
+<div><b>3/10</b>ความยาก</div>
+<div><b>0</b>ถ้วยที่พลาดแล้วพลาดเลย</div>
+<div><b>1 รอบ</b>เล่นรอบเดียวพอ ไม่มี New Game+</div>
+</div>
+<h3>ข้อควรรู้</h3>
+<ul class="wtips">
+<li>ระดับความยากมีผลกับถ้วย Seasoned Porter เท่านั้น ต้องเล่นระดับ Casual ขึ้นไป แรงก์ S ที่ได้ในระดับ Story ไม่นับ และภารกิจจะถูกนับตามระดับต่ำสุดที่ตั้งไว้ระหว่างทำภารกิจนั้น</li>
+<li>ถ้วยออนไลน์มีแค่ Promising Signs และ A Premier Porter (สาย Bridge Link ต้องเล่นออนไลน์) ไม่ต้องสมัคร PS Plus</li>
+<li>ไลก์ไม่ได้ขึ้นกับระดับความยาก</li>
+<li>Mr. Impossible ระดับ 5 ใช้ Sub Order 124 หลังจบเกม: เคลียร์แคมป์ศัตรูก่อน ใช้รถบนถนนที่อัปเกรดแล้ว และวนทวนเข็มนาฬิกา (Coffin Board ก่อน แล้วค่อยใช้รถกระบะทางเหนือ) ใช้เวลาราว 35 จาก 50 นาที และไม่จำเป็นต้องทันเวลาก็ได้ระดับ</li>
+<li>ภารกิจสุดท้ายของ The Ghost Hunter ต้องเชื่อมสถานที่อื่นให้ครบก่อน</li>
+<li>ประตู The Motherhood จะถามวันเกิดที่กรอกตอนเริ่มเกม ลืมก็ดูได้ใน Corpus</li>
+</ul>`;
+const moView = () => {
+  let h = `<p class="mute">ชื่อภารกิจบางข้อบอกใบ้เนื้อเรื่อง ชื่อภาษาอังกฤษตรงกับในเกม</p><div class="wlist">`;
+  MO.forEach(([n, th, en, tip]) => {
+    const ph = PHASES.find(p => p[0] === n);
+    if (ph) h += `<h3 class="wph">${esc(ph[1])}</h3>`;
+    h += `<label class="wrow" for="mo${n}"><input type="checkbox" id="mo${n}" data-mo="${n}" ${st.mo.includes(n) ? "checked" : ""}><span><b>MO ${String(n).padStart(2, "0")}</b> ${esc(th)}<small>${esc(en)}</small>${tip ? `<em>${esc(tip)}</em>` : ""}</span></label>`;
+  });
+  return h + `</div>`;
+};
+const facView = () => {
+  const q = ($("wq") || {}).value || "";
+  const rows = FAC.map((f, i) => [f, i]).filter(([f, i]) => (flt === "all" || (flt === "opt" && f[4]) || (flt === "left" && stars(i) < 5) || f[1] === flt) && (!q || f.join(" ").toLowerCase().includes(q.toLowerCase())));
+  return chipBar([["all", "ทั้งหมด"], ["เม็กซิโก", "เม็กซิโก"], ["ออสเตรเลีย", "ออสเตรเลีย"], ["opt", "ทางเลือก"], ["left", "ยังไม่ถึง 5 ดาว"]]) +
+    `<input type="search" id="wq" value="${esc(q)}" placeholder="ค้นหาสถานที่หรือรางวัล" aria-label="ค้นหาสถานที่">` +
+    `<div class="wfac">${rows.length ? rows.map(([[name, reg, how, rw, opt], i]) => `<article><div class="wh"><h3>${esc(name)}</h3><span class="wreg">${esc(reg)}${opt ? " · ทางเลือก" : ""}</span></div><p>${esc(how)}</p>
+<div class="wstar" role="group" aria-label="ระดับการเชื่อมต่อ ${esc(name)}">${[0, 1, 2, 3, 4, 5].map(s => `<button type="button" data-fac="${i}" data-s="${s}" aria-pressed="${stars(i) === s}" aria-label="${s === 0 ? "ยังไม่เชื่อม" : s + " ดาว"}">${s === 0 ? "–" : s}</button>`).join("")}</div>
+<details><summary>รางวัลแต่ละระดับ</summary><ol>${rw.map((r, k) => `<li class="${stars(i) > k ? "got" : ""}">${esc(r)}</li>`).join("")}</ol></details></article>`).join("") : `<p class="empty">ไม่พบสถานที่ที่ตรงกับเงื่อนไข</p>`}</div>`;
+};
+const trView = () => {
+  const rows = TR.map((t, i) => [t, i]).filter(([t, i]) => flt === "all" || (flt === "left" && !st.tr.includes(i)) || t[1] === flt);
+  return chipBar([["all", "ทั้งหมด"], ["left", "ยังไม่ได้"], ["G", "ทอง"], ["S", "เงิน"], ["B", "ทองแดง"]]) +
+    `<div class="wlist">${rows.map(([[name, tier, how, on], i]) => `<label class="wrow" for="tr${i}"><input type="checkbox" id="tr${i}" data-tr="${i}" ${st.tr.includes(i) ? "checked" : ""}><span><b class="t${tier}">${TIER[tier]}</b> ${esc(name)}${on ? ` <b class="ton">ออนไลน์</b>` : ""}<small>${esc(how)}</small></span></label>`).join("")}</div>`;
+};
+const draw = () => {
+  $("wtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
+  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : trView();
+  sum();
+};
+$("wtabs").innerHTML = VIEWS.map(([k, l]) => `<button type="button" role="tab" data-v="${k}" aria-selected="false">${l}</button>`).join("");
+$("wtabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; view = b.dataset.v; flt = "all"; draw() });
+$("wpane").addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.mo) { const n = +t.dataset.mo; st = { ...st, mo: t.checked ? [...st.mo, n] : st.mo.filter(x => x !== n) } }
+  if (t.dataset.tr) { const n = +t.dataset.tr; st = { ...st, tr: t.checked ? [...st.tr, n] : st.tr.filter(x => x !== n) } }
+  save(); sum();
+});
+$("wpane").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.fac) { st = { ...st, fac: { ...st.fac, [b.dataset.fac]: +b.dataset.s } }; save(); const y = scrollY; draw(); scrollTo(0, y); return }
+  if (b.dataset.f) { flt = b.dataset.f; draw() }
+});
+$("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p = e.target.selectionStart; draw(); const w = $("wq"); w.focus(); w.setSelectionRange(p, p) } });
+let armed = false;
+$("wreset").addEventListener("click", () => {
+  if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
+  armed = false; st = { mo: [], fac: {}, tr: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+});
+draw();
+}

@@ -1,0 +1,145 @@
+// คลังข้อมูลการเล่น Death Stranding 2 (ข้อความคงที่)
+// แหล่งหลัก: คู่มือ GamingBolt (อาวุธ อุปกรณ์ ยานพาหนะ APAS), Beebom (ตอนและภารกิจ), Game8 (สิ่งก่อสร้าง)
+// แท็กอาวุธ: B = ต่อต้าน BT, H = ต่อต้านมนุษย์, M = ต่อต้านหุ่นกล, N = ไม่ถึงตาย, S = เสียงเงียบ
+window.GEAR = {
+  // [ชื่อ, ประเภท, แท็ก, ปลดล็อกจาก, ใช้ทำอะไร]
+  weapons: [
+    ["Maser Handgun", "ปืนพก", "HMS", "ติดตัวตั้งแต่เริ่ม", "ปืนพกเสียงเงียบ ใช้ได้ทั้งกับคนและหุ่นกล"],
+    ["Assault Rifle [MP] Lv1–2", "ไรเฟิล", "H", "Lv1 ติดตัวตั้งแต่เริ่ม · Lv2 C1 South Distribution Center ระดับ 4", "Lv2 มีเครื่องยิงลูกระเบิดติดมาด้วย"],
+    ["Machine Pistol [MP] / SL Machine Pistol", "ปืนพก", "BHS", "Ciudad Nudo del Norte ระดับ 2 / ระดับ 3", "ยิงรัว ใช้กับ BT ได้ รุ่น SL เสียงเงียบ"],
+    ["Big-Bore Handgun [MP]", "ปืนพก", "BH", "Ciudad Nudo del Norte ระดับ 4", "ปืนพกลำกล้องใหญ่ แรงต่อนัดสูง"],
+    ["SL Tranq Handgun", "ปืนพก", "HNS", "The Lone Commander ระดับ 3", "ปืนพกยาสลบเสียงเงียบ สำหรับสายลอบเร้น"],
+    ["Grenade Pistol", "ปืนพก", "BHM", "Western Environmental Observatory ระดับ 1", "ยิงลูกระเบิดขนาดเล็กจากปืนพก"],
+    ["Shotgun [MP] / LW Shotgun Lv1–2", "ลูกซอง", "BHM", "The Musician ระดับ 1–4", "แรงในระยะใกล้ รุ่น Lv2 มีเครื่องยิงลูกระเบิด"],
+    ["LW Assault Rifle [MP] Lv1–2", "ไรเฟิล", "H", "Former Geophysics Research Lab ระดับ 3 / 4", "รุ่นน้ำหนักเบา แบกของได้มากขึ้น"],
+    ["SL-LW Assault Rifle [MP] Lv1–2", "ไรเฟิล", "HS", "The Data Scientist ระดับ 1 / 4", "รุ่นเบาและเสียงเงียบ"],
+    ["Machine Gun [MP] Lv1–2", "ปืนกล", "H", "The Pizza Chef ระดับ 1 / 3", "ยิงกดดันศัตรูจำนวนมาก"],
+    ["LW Machine Gun [MP] Lv1–2", "ปืนกล", "H", "Southern Environmental Observatory ระดับ 2 / 4", "ปืนกลรุ่นน้ำหนักเบา"],
+    ["Heavy Machine Gun", "ปืนกล", "BHM", "เก็บได้ในพื้นที่", "ปืนกลหนักที่หยิบใช้ได้ในแผนที่"],
+    ["Tranq Sniper Rifle / LW / SL-LW", "ซุ่มยิง", "HNS", "The Lone Commander ระดับ 1 / 4 / 5", "ยิงยาสลบจากระยะไกล ตัวเลือกยอดนิยมของสายลอบเร้น"],
+    ["MP Grenade", "ระเบิดมือ", "BHM", "Western Environmental Observatory ระดับ 1", "ระเบิดมืออเนกประสงค์"],
+    ["Blood Grenade Lv1–2", "ระเบิดมือ", "B", "C1 South Distribution Center ระดับ 1 / 3", "ระเบิดเลือดสำหรับจัดการ BT"],
+    ["EX Grenade", "ระเบิดมือ", "B", "C1 South Distribution Center ระดับ 2", "ใช้ไล่หรือจัดการ BT"],
+    ["EX Capture Grenade", "ระเบิดมือ", "B", "The Metagenomicist ระดับ 1", "ระเบิดสำหรับรับมือ BT"],
+    ["Phantom Gas Grenade", "ระเบิดมือ", "HN", "The Ghost Hunter ระดับ 3", "ระเบิดแก๊ส ทำให้ศัตรูหมดสภาพโดยไม่ถึงตาย"],
+    ["Stun Bomb / Remote Stun Bomb", "ระเบิดมือ", "HMN", "The Inventor ระดับ 2 / 3", "ระเบิดช็อต รุ่น Remote จุดระเบิดเองได้"],
+    ["Smoke Grenade", "ระเบิดมือ", "N", "The Lone Commander ระดับ 2", "ม่านควันพรางตัว"],
+    ["Hologrenade (Decoy / Stealth / BT)", "ระเบิดมือ", "N", "Animal Shelter ระดับ 1 / 2 / 3", "โฮโลแกรมหลอกล่อศัตรูหรือพรางตัว"],
+    ["Grenade Launcher [MP] / LW", "เครื่องยิง", "BHM", "F5 East Distribution Center ระดับ 1 / 3", "ยิงลูกระเบิดเป็นวงกว้าง"],
+    ["RD Grenade Launcher [MP] / LW-RD", "เครื่องยิง", "BHM", "The Fisherman ระดับ 1 / 3", "เครื่องยิงลูกระเบิดอีกสาย"],
+    ["Quadruple Rocket Launcher / LW Seven-Rocket", "จรวด", "BHM", "F7 North Distribution Center ระดับ 1 / 3", "ยิงจรวดหลายลูกต่อครั้ง เหมาะกับบอส"],
+    ["Multirocket Launcher / LW", "จรวด", "BHM", "The Phantom Smith ระดับ 2 / 4", "เครื่องยิงจรวดหลายนัด"],
+    ["Rocket Box [MP]", "จรวด", "BHM", "The Ghost Hunter ระดับ 2", "กล่องจรวด"],
+    ["Custom Electric Rod", "ระยะประชิด", "HM", "Villa Libre ระดับ 2", "ไม้ช็อตไฟฟ้า"],
+    ["Custom High-Voltage Rod", "ระยะประชิด", "HM", "Villa Libre ระดับ 3", "ไม้ช็อตรุ่นไฟแรงขึ้น"],
+    ["Custom Twin Rod", "ระยะประชิด", "HM", "Villa Libre ระดับ 4", "ไม้คู่ รุ่นสูงสุดของสายนี้"],
+    ["Combat Power Gloves Lv1–2", "ระยะประชิด", "HM", "F2 South Distribution Center ระดับ 2 / 3", "ถุงมือเพิ่มพลังหมัด"],
+    ["Battle Guitar", "ระยะประชิด", "BHM", "เนื้อเรื่อง ต้นตอนที่ 14", "ต้องใช้ Chiral Crystal ในการสร้าง"],
+    ["Blood Boomerang Lv1–2", "อื่น ๆ", "B", "Northern Environmental Observatory ระดับ 1 · The Aeronautical Engineer ระดับ 2", "บูมเมอแรงสำหรับจัดการ BT"],
+    ["Bola Gun / Bola Stun Gun", "อื่น ๆ", "HMNS", "The Government's Base ระดับ 1 · The Inventor ระดับ 4", "ยิงเชือกโบลารัดศัตรูแบบไม่ถึงตาย"],
+    ["Sticky Gun", "อื่น ๆ", "N", "The Bokka ระดับ 2", "ยิงตรึงเป้าหมาย"],
+    ["Rubber Pizza", "อื่น ๆ", "HS", "The Pizza Chef ระดับ 2", "พิซซ่ายางขว้างใส่ศัตรู"],
+    ["Deployable Shield", "อื่น ๆ", "N", "The Pioneer ระดับ 1", "โล่กางกันกระสุน"],
+    ["Chiral Shock Cannon", "ป้อมปืน", "BHM", "The Phantom Smith ระดับ 1", "ป้อมปืน ต้องใช้ Chiral Crystal"],
+    ["Floating Sentry Gun", "ป้อมปืน", "HM", "The Aeronautical Engineer ระดับ 1", "ป้อมปืนลอยได้"],
+    ["Tar Cannon", "ป้อมปืน", "N", "Rainbow Valley ระดับ 1", "ยิงทาร์"],
+    ["Dog Mine", "กับดัก", "HM", "The Data Scientist (Sub Order 106)", "กับดักทุ่นระเบิด"],
+    ["Electric Trap", "กับดัก", "HM", "The Architect ระดับ 2", "กับดักไฟฟ้า"]
+  ],
+  // [ชื่อ, ประเภท, ปลดล็อกจาก, ใช้ทำอะไร]
+  equip: [
+    ["Ladder", "เครื่องมือ", "ติดตัวตั้งแต่เริ่ม", "พาดข้ามช่องว่าง ลำธาร หรือปีนผาเตี้ย"],
+    ["Climbing Anchor", "เครื่องมือ", "ติดตัวตั้งแต่เริ่ม", "ปักเชือกโรยตัวลงหรือปีนขึ้นหน้าผา"],
+    ["PCC Lv1 / Lv2 / Lv3", "เครื่องมือ", "Villa Libre ระดับ 1 · The Dowser ระดับ 1 · Mr. Impossible", "เครื่องสร้างสิ่งก่อสร้าง ยิ่งเลเวลสูงยิ่งสร้างได้หลายแบบ"],
+    ["Guidepost", "เครื่องมือ", "Northern Environmental Observatory ระดับ 2", ""],
+    ["Floating Carrier Lv1–2", "อุปกรณ์ขนส่ง", "West Fort Knot (F1) ระดับ 1 / 2", "แท่นลอยสำหรับลากสินค้าตามตัว"],
+    ["Container Repair Spray", "ไอเทม", "Main Order 002", "ซ่อมกล่องสินค้าที่เสียหาย"],
+    ["Canteen Lv2", "ไอเทม", "The Tar Therapist ระดับ 2", "กระติกน้ำ ใช้ฟื้นสแตมินา"],
+    ["Blood Bag / High-Capacity Blood Bag", "ไอเทม", "ติดตัวตั้งแต่เริ่ม · The Motherhood ระดับ 3", "ถุงเลือดสำรองของแซม"],
+    ["Oxygen Mask", "ไอเทม", "Eastern Environmental Observatory ระดับ 1", "ใช้ในพื้นที่ที่หายใจลำบาก"],
+    ["Thermal Pad", "ไอเทม", "The Adventurer ระดับ 2", "ช่วยรับมือพื้นที่หนาวเย็น"],
+    ["Transporter Boots", "รองเท้า", "ติดตัวตั้งแต่เริ่ม", "รองเท้าพื้นฐาน"],
+    ["Trekking Boots", "รองเท้า", "The Bokka ระดับ 1", ""],
+    ["Combat Boots", "รองเท้า", "F2 South Distribution Center ระดับ 1", ""],
+    ["Sneaking Boots", "รองเท้า", "The Data Scientist ระดับ 1", "เหมาะกับสายลอบเร้น"],
+    ["Absolute Boots", "รองเท้า", "F5 East Distribution Center ระดับ 2", ""],
+    ["Pizza Chef's Boots", "รองเท้า", "The Pizza Chef ระดับ 5", ""],
+    ["Battle Skeleton Lv1–3", "โครงเสริม", "Western Environmental Observatory ระดับ 1 / 3 / 4", "โครงเสริมสายต่อสู้"],
+    ["Boost Skeleton Lv1–3", "โครงเสริม", "The Dowser ระดับ 1 / 3 / 4", ""],
+    ["Bokka Skeleton Lv1–3", "โครงเสริม", "East Fort Knot (F4) ระดับ 1 / 2 / 3", ""],
+    ["Climbing Power Gloves", "ถุงมือ", "The Adventurer ระดับ 1 / 3", "ช่วยเรื่องการปีนป่าย"],
+    ["Backpack Cover Lv1–2", "ส่วนเสริมเป้", "The Fisherman ระดับ 2 / 4", "คลุมเป้กันสินค้าจากฝน Timefall"],
+    ["Grenade Pouch / Large Grenade Pouch", "ส่วนเสริมเป้", "Main Order 009 · The Ghost Hunter ระดับ 4", "เพิ่มช่องพกระเบิด"],
+    ["Spare Ammo Container (Large v1–v2)", "ส่วนเสริมเป้", "Main Order 009 · The Government's Base ระดับ 3 / 4", "พกกระสุนสำรองได้มากขึ้น"],
+    ["Back Protector", "ส่วนเสริมเป้", "Main Order 009", ""],
+    ["Utility Pouch", "ส่วนเสริมเป้", "Northern Environmental Observatory ระดับ 3", ""],
+    ["Chiral Antigravity Device", "ส่วนเสริมเป้", "The Government's Base ระดับ 2", ""],
+    ["Electric Shock Absorber", "ส่วนเสริมเป้", "Western Environmental Observatory ระดับ 2", ""],
+    ["Auto-Resuscitation Device", "ส่วนเสริมเป้", "The Motherhood ระดับ 4", ""],
+    ["Solar Generator", "ส่วนเสริมเป้", "Rainbow Valley ระดับ 2", ""],
+    ["Extra Battery Lv1–4 / Mini Extra Battery", "ส่วนเสริมเป้", "Heartman's Lab ระดับ 1–4 · Rainbow Valley ระดับ 3", "เพิ่มความจุแบตเตอรี่"],
+    ["Stabiliser Lv1–3", "ส่วนเสริมเป้", "Eastern Environmental Observatory ระดับ 2–4", ""],
+    ["Camel Hood", "หมวก", "The Pioneer ระดับ 2", "ลดการเสียสแตมินาในที่ร้อน เพิ่มที่บรรทุก และเติมน้ำเมื่อสแตมินาต่ำ"],
+    ["Rescue Suit", "ชุด", "The Adventurer ระดับ 4", "ได้เปรียบตอนช่วยสัตว์ แบกของไซซ์ S ที่ไหล่และสะโพกได้"],
+    ["Red Mask Lv1–2", "หน้ากาก", "จบเนื้อเรื่อง · Mr. Impossible", "ช่วยหลบเลี่ยง BT"],
+    ["Golden Mask Lv2", "หน้ากาก", "Mr. Impossible", "เสริมพลังเรียก BT ของแซม"]
+  ],
+  // [ชื่อ, ปลดล็อก, วัสดุ, จุดเด่น]
+  vehicles: [
+    ["Tri-Cruiser", "หลัง Main Order 006 ที่ Former Geophysics Research Lab ระดับ 1", "Metals 220 · Ceramics 160 · Chemicals 10", "รถสามล้อ (สองล้อหน้า) ใส่ชิ้นส่วนเสริมได้ มีคันฟรีจอดอยู่ตามแผนที่"],
+    ["Pickup Off-Roader", "ได้คันฟรีจากแคมป์ศัตรูใน Main Order 003 · สร้างเองได้หลัง Main Order 013 และ West Fort Knot (F1) ระดับ 1", "Metals 320 · Ceramics 230 · Chemicals 20", "กระบะบรรทุกหนัก ติดอาวุธได้ (คันฟรีติดอาวุธไม่ได้)"],
+    ["Coffin Board", "ส่งมอบให้ The Mechanic ใน Main Order 029", "Metals 260 · Ceramics 200 · Chemicals 30", "เซิร์ฟข้ามน้ำและทาร์ได้ ใช้แบตเตอรี่ในเขตเครือข่าย นอกเขตใช้ Chiral Crystal"],
+    ["Floating Carrier", "West Fort Knot (F1) ระดับ 1", "–", "ขี่ได้ แต่ช่วยเรื่องความเร็วได้ไม่มาก"]
+  ],
+  // [ชื่อ, ใช้กับ, ปลดล็อก, วัสดุ]
+  parts: [
+    ["Additional Armour", "Tri-Cruiser / Pickup", "Former Geophysics Research Lab ระดับ 2 · The Mechanic ระดับ 2", "Resins 100 · Metals 130"],
+    ["Antigravity Unit", "Tri-Cruiser / Pickup", "The Mechanic ระดับ 2", "Resins 130 · Metals 170"],
+    ["Battery Unit Lv1 / Lv2", "Tri-Cruiser / Pickup", "West Fort Knot (F1) ระดับ 2 / 4", "Resins 100–150 · Metals 130–180"],
+    ["Electrical Defence Unit", "Tri-Cruiser / Pickup", "F6 South Fort Knot ระดับ 3", "Resins 130 · Metals 170"],
+    ["Spiked Tyres for Slopes", "Pickup", "F6 South Fort Knot ระดับ 1", "Resins 130 · Metals 170"],
+    ["Heavy Machine Gun", "Pickup", "F2 South Distribution Center ระดับ 1", "Resins 130 · Metals 170"],
+    ["Sticky Cannon", "Pickup", "F2 South Distribution Center ระดับ 1", "Resins 130 · Metals 170"],
+    ["Mortar", "Pickup", "The Mechanic ระดับ 3", "Resins 130 · Metals 170"],
+    ["Rocket Launcher", "Pickup", "The Mechanic ระดับ 4", "Resins 130 · Metals 170"],
+    ["Chiral Cannon", "Pickup", "F6 South Fort Knot ระดับ 1", "Chiral Crystals 300 · Resins 200 · Metals 250"],
+    ["Active Defense System", "Pickup", "F6 South Fort Knot ระดับ 2", "Resins 150 · Metals 180 · Chemicals 20"]
+  ],
+  // [ชื่อ, ใช้ทำอะไร]
+  structures: [
+    ["Postbox", "ตู้ฝากสินค้า ใช้เก็บและแบ่งปันของกับผู้เล่นอื่น"],
+    ["Watchtower", "หอสังเกตการณ์ ส่องหาศัตรูและสินค้าในพื้นที่ (ใช้ Chiral Bandwidth 250)"],
+    ["Timefall Shelter", "ที่หลบฝน Timefall"],
+    ["Generator", "จุดชาร์จแบตเตอรี่ของรถและอุปกรณ์"],
+    ["Bridge", "สะพานข้ามแม่น้ำหรือหุบเหว"],
+    ["Zip-Line", "รอกสลิง เชื่อมต่อกันเป็นเครือข่ายเดินทางเร็วข้ามภูเขา"],
+    ["Jump Ramp", "ทางลาดให้รถกระโดดข้ามสิ่งกีดขวาง"],
+    ["Safe House", "บ้านพักส่วนตัว ใช้พักผ่อนและเก็บของ"],
+    ["Transponder", "สิ่งก่อสร้างใหม่ในภาค 2"],
+    ["Hot Spring Digger", "สิ่งก่อสร้างใหม่สำหรับขุดบ่อน้ำร้อน"],
+    ["Cargo Catapult", "ยิงสินค้าข้ามระยะไกล"]
+  ],
+  // APAS: [ชื่อกริด, วิธีเพิ่มเกรด]
+  grids: [
+    ["Porter", "ส่งของสำเร็จ ยิ่งแบกหนักยิ่งได้มาก"],
+    ["Combat", "ปราบศัตรูและทำภารกิจสายต่อสู้"],
+    ["Stealth", "ส่งของแบบลอบเร้นและเล่นเงียบโดยรวม"],
+    ["Servicemanship", "บริการลูกค้าดี มีปฏิสัมพันธ์ และคืนสินค้าที่หาย"],
+    ["Bridge Link", "ช่วยผู้เล่นอื่น สร้างและใช้สิ่งก่อสร้างร่วมกัน (ต้องเล่นออนไลน์)"]
+  ],
+  // [กริด, ชื่อสกิล]
+  picks: [
+    ["Porter", "Augmented Terrain Scanner"], ["Porter", "Skeleton Auto-Assist"],
+    ["Combat", "Improved MP Bullets"], ["Combat", "Aim Assistance"],
+    ["Stealth", "Augmented Motion Scanner"], ["Stealth", "Simple Noise Canceller"],
+    ["Servicemanship", "Timefall Generator"]
+  ],
+  episodes: ["Sam", "Lou", "Drawbridge", "Raindrops", "Conflagration", "Chrysalis", "Pod", "Deluge", "Puppets", "Isolation", "Quake", "Fragile", "Die Hard", "Last Stranding", "On the Beach", "Tomorrow", "One Day"],
+  // [ประเภท, คำอธิบาย]
+  orders: [
+    ["Main Order", "ภารกิจหลักที่ขับเคลื่อนเนื้อเรื่อง มีทั้งหมด 49 ภารกิจ (ภาคแรกมี 70)"],
+    ["Sub Order", "ภารกิจรองจากสถานที่และ Prepper ต่าง ๆ ช่วยเพิ่มระดับการเชื่อมต่อ"],
+    ["Standard Order", "งานส่งของทั่วไปที่รับได้ตามสถานที่"],
+    ["Aid Request", "คำขอความช่วยเหลือในพื้นที่"]
+  ]
+};

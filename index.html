@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>คู่มือ Death Stranding 2</title>
-<meta name="claude:search" content="เว็บแอปข้อมูลภาษาไทยเกี่ยวกับเกม Death Stranding 2: On the Beach บน PS5 รวมภาพรวมเกม เนื้อเรื่องแบบไม่สปอยล์ สรุปเรื่องภาค 1 ทีละบท เรื่องเต็มภาค 2 ที่ซ่อนสปอยล์ไว้ อภิธานศัพท์ค้นหาได้ เบื้องหลังการสร้าง ตัวละครและนักแสดง ระบบการเล่น ไทม์ไลน์การวางจำหน่าย คะแนนรีวิว และเช็กลิสต์เคล็ดลับมือใหม่ หน้าตาเป็นโปสเตอร์โทนทะเลยามค่ำกับทรายทะเลทราย มีภาพวาดคนส่งของแบกสัมภาระเดินบนชายหาด คล้ายวิกิหรือไกด์เกม">
+<meta name="claude:search" content="เว็บแอปข้อมูลภาษาไทยเกี่ยวกับเกม Death Stranding 2: On the Beach บน PS5 รวมภาพรวมเกม เนื้อเรื่องแบบไม่สปอยล์ สรุปเรื่องภาค 1 ทีละบท เรื่องเต็มภาค 2 ที่ซ่อนสปอยล์ไว้ อภิธานศัพท์ค้นหาได้ walkthrough 100% ติ๊กภารกิจหลัก 49 ข้อ ให้ดาวสถานที่ 42 แห่ง และเช็กลิสต์ถ้วยรางวัล 55 ใบ คลังข้อมูลอาวุธ อุปกรณ์ ยานพาหนะ สิ่งก่อสร้าง APAS และภารกิจพร้อมวิธีปลดล็อก เบื้องหลังการสร้าง ตัวละครและนักแสดง ระบบการเล่น ไทม์ไลน์การวางจำหน่าย คะแนนรีวิว และเช็กลิสต์เคล็ดลับมือใหม่ หน้าตาเป็นโปสเตอร์โทนทะเลยามค่ำกับทรายทะเลทราย มีภาพวาดคนส่งของแบกสัมภาระเดินบนชายหาด คล้ายวิกิหรือไกด์เกม">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230c2427%22/%3E%3Crect x=%229%22 y=%226%22 width=%2214%22 height=%2220%22 rx=%222%22 fill=%22%23e3b47c%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,17 +100,76 @@ details p{margin:0 0 14px}
 @media(max-width:600px){.bts div{grid-template-columns:minmax(0,1fr)}}
 #spoilbody[hidden]{display:none}
 .reveal{background:#20201c;color:var(--sand2);border-color:#20201c}
+.db{background:var(--deep)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-top:20px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;border:0;border-radius:8px 8px 0 0;border-bottom:3px solid transparent;padding:10px 16px;font-family:Kanit;font-size:17px}
+.tabs button[aria-selected=true]{color:var(--sand);border-bottom-color:var(--coral);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:14px}
+td:first-child{font-weight:600;color:#fff}
+.tg{display:inline-block;font-size:13px;font-weight:600;padding:0 7px;border-radius:4px;margin:5px 4px 0 0;background:#1f4448;color:#cfe;white-space:nowrap}
+.tg.B{background:#3d2a52;color:#e7d6ff}.tg.N{background:#4a3a20;color:var(--sand2)}.tg.S{background:#24323a;color:#bfe3ff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border-radius:12px;overflow:hidden;margin:8px 0 26px}
+.stats div{background:var(--card);padding:16px 18px}
+.stats strong{display:block;font-family:Kanit;font-size:clamp(32px,4vw,44px);line-height:1.1;color:var(--coral)}
+.eps{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.eps li{background:var(--card);border-radius:8px;padding:10px 14px}
+.eps b{color:var(--sand);font-family:Kanit;margin-right:8px}
+.pane h3{margin-top:26px}
+.grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-bottom:24px}
+.grids div{background:var(--card);border-radius:10px;padding:16px}
+.grids b{display:block;font-family:Kanit;color:var(--sand);font-size:18px}
+.grids ul{margin:8px 0 0;padding-left:18px;color:var(--ink)}
+.wsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--line);border-radius:12px;overflow:hidden;margin:18px 0 6px}
+.wsum div{background:var(--card);padding:14px 18px}
+.wsum small{display:block;color:var(--mute);font-size:14px}
+.wsum strong{font-family:Kanit;font-size:clamp(30px,4vw,42px);line-height:1.1;color:var(--sand)}
+.wsum strong span{font-size:18px;color:var(--mute)}
+.wb{display:block;height:6px;background:var(--deep);border-radius:4px;margin-top:8px;overflow:hidden}
+.wb i{display:block;height:100%;background:var(--coral)}
+.wroad .i,.wroad i{background:var(--coral);color:#fff}
+.wfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.wfacts div{border-left:3px solid var(--coral);padding:4px 14px;color:var(--mute)}
+.wfacts b{display:block;font-family:Kanit;font-size:28px;color:var(--ink)}
+.wtips li{margin-bottom:8px;max-width:75ch}
+.wchips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+#wq{width:100%;max-width:420px;margin-bottom:16px}
+.wlist{display:grid;gap:6px;margin-top:12px}
+.wph{color:var(--coral);margin:22px 0 4px}
+.wrow{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 16px;background:var(--card);border-radius:10px;cursor:pointer}
+.wrow input{width:22px;height:22px;accent-color:var(--coral);margin-top:3px}
+.wrow small{display:block;color:var(--mute);font-size:14px}
+.wrow em{display:block;font-style:normal;color:var(--sand);font-size:14.5px;margin-top:4px}
+.wrow input:checked+span{opacity:.55}
+.wrow b{font-family:Kanit;font-weight:600;color:var(--sand);margin-right:4px}
+.wrow b.tG{color:#f5c84c}.wrow b.tS{color:#cfd8dc}.wrow b.tB{color:#d79a6a}.wrow b.tP{color:#a9e4ff}
+.wrow b.ton{font-size:13px;background:#24323a;color:#bfe3ff;border-radius:4px;padding:0 6px}
+.wfac{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.wfac article{background:var(--card);border-radius:12px;padding:16px 18px}
+.wh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline}
+.wfac h3{margin:0;font-size:18px}
+.wreg{color:var(--mute);font-size:13.5px}
+.wfac p{font-size:15px;color:#d5e2de;margin:6px 0 10px}
+.wstar{display:flex;gap:4px;flex-wrap:wrap}
+.wstar button{min-width:44px;padding:6px 0;border-radius:8px;font-family:Kanit}
+.wstar button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.wfac details{border:0}.wfac summary{font-size:15px;padding:8px 0;min-height:44px}
+.wfac ol{margin:0;padding-left:22px;font-size:14.5px;color:#d5e2de}
+.wfac li.got{color:var(--sand)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font-weight:400;font-size:13px}.stack td:empty{display:none}}
 footer{background:var(--deep);font-size:15px;color:var(--mute)}
 footer ul{padding-left:18px;margin:8px 0 16px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.prog i{transition:none}.drift{animation:none!important}}
 .drift{animation:drift 9s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateY(-10px)}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <nav aria-label="เมนูหลัก"><div class="wrap">
 <b>DS2 ไกด์</b>
-<a href="#overview">ภาพรวม</a><a href="#story">เนื้อเรื่อง</a><a href="#ds1">ย้อนภาค 1</a><a href="#spoil">เรื่องเต็มภาค 2</a><a href="#cast">ตัวละคร</a><a href="#gameplay">ระบบเกม</a><a href="#lore">คำศัพท์</a><a href="#bts">เบื้องหลัง</a><a href="#timeline">ไทม์ไลน์</a><a href="#reception">รีวิวและยอดขาย</a><a href="#tips">เคล็ดลับ</a><a href="#faq">คำถามพบบ่อย</a>
+<a href="#overview">ภาพรวม</a><a href="#story">เนื้อเรื่อง</a><a href="#ds1">ย้อนภาค 1</a><a href="#spoil">เรื่องเต็มภาค 2</a><a href="#cast">ตัวละคร</a><a href="#gameplay">ระบบเกม</a><a href="#walk">Walkthrough 100%</a><a href="#db">คลังข้อมูล</a><a href="#lore">คำศัพท์</a><a href="#bts">เบื้องหลัง</a><a href="#timeline">ไทม์ไลน์</a><a href="#reception">รีวิวและยอดขาย</a><a href="#tips">เคล็ดลับ</a><a href="#faq">คำถามพบบ่อย</a>
 </div></nav>
 
 <header id="overview">
@@ -216,6 +275,27 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 <div class="sys" id="sys"></div>
 </div></section>
 
+<section class="band" id="walk"><div class="wrap">
+<h2>Walkthrough 100%: 49 ภารกิจ 42 สถานที่ 55 ถ้วยรางวัล</h2>
+<p>เก็บแพลทินัมได้ในการเล่นรอบเดียว ไม่มีอะไรพลาดแล้วพลาดเลย ติ๊กภารกิจ ให้ดาวสถานที่ และเช็กถ้วยรางวัลได้ที่นี่ ความคืบหน้าจะบันทึกไว้ในเบราว์เซอร์นี้</p>
+<div class="wsum" id="wsum"></div>
+<div class="tabs" role="tablist" id="wtabs" aria-label="หมวด Walkthrough"></div>
+<div id="wpane" class="pane" role="tabpanel"></div>
+<p><button type="button" id="wreset">ล้างความคืบหน้า</button></p>
+</div></section>
+
+<section class="band db" id="db"><div class="wrap">
+<h2>คลังข้อมูลการเล่น: อาวุธ อุปกรณ์ ยานพาหนะ และภารกิจ</h2>
+<p class="mute">ของส่วนใหญ่ปลดล็อกด้วยการเพิ่ม “ระดับการเชื่อมต่อ” (Lv1–5) กับสถานที่หรือ Prepper ผ่านการส่งของให้ ปลดล็อกแล้วสร้างได้ที่ Terminal ในเมนู Fabrication</p>
+<div class="tabs" role="tablist" id="tabs" aria-label="หมวดข้อมูล"></div>
+<div class="tools" id="tools3">
+<input type="search" id="q3" placeholder="ค้นหาชื่อ หรือสถานที่ปลดล็อก" aria-label="ค้นหาในคลังข้อมูล">
+<div id="fl3" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+</div>
+<p class="mute" id="cnt"></p>
+<div id="pane" role="tabpanel"></div>
+</div></section>
+
 <section class="band" id="lore"><div class="wrap">
 <h2>คำศัพท์ที่ต้องรู้ก่อนเข้าโลก Death Stranding</h2>
 <p class="mute">โลกของเกมนี้มีศัพท์เฉพาะเยอะ ค้นหาหรือกรองตามภาคที่คำนั้นปรากฏครั้งแรกได้</p>
@@ -279,12 +359,21 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 <li><a href="https://beebom.com/death-stranding-2-ending-explained/">Beebom: อธิบายตอนจบภาค 2</a></li>
 <li><a href="https://gamingbolt.com/how-death-stranding-2-on-the-beach-ends-and-potentially-sets-up-death-stranding-3">GamingBolt: ตอนจบภาค 2</a></li>
 <li><a href="https://www.gameinformer.com/preview/2025/05/08/how-death-stranding-2s-interactive-encyclopedia-helps-players-make-sense-of-the">Game Informer: สารานุกรม Corpus</a></li>
+<li><a href="https://gamingbolt.com/death-stranding-2-on-the-beach-guide-how-to-unlock-all-63-weapons">GamingBolt: อาวุธทั้งหมด</a></li>
+<li><a href="https://gamingbolt.com/death-stranding-2-on-the-beach-guide-how-to-unlock-all-equipment-and-cosmetics">GamingBolt: อุปกรณ์ทั้งหมด</a></li>
+<li><a href="https://gamingbolt.com/death-stranding-2-on-the-beach-guide-how-to-unlock-all-vehicles-and-all-component-parts">GamingBolt: ยานพาหนะและชิ้นส่วน</a></li>
+<li><a href="https://gamingbolt.com/death-stranding-2-on-the-beach-guide-how-to-unlock-apas-enhancements-and-increase-porter-grade">GamingBolt: APAS และ Porter Grade</a></li>
+<li><a href="https://game8.co/games/Death-Stranding-2-On-the-Beach/archives/532874">Game8: สิ่งก่อสร้าง และ APAS ที่แนะนำ</a></li>
+<li><a href="https://beebom.com/death-stranding-2-episodes-and-orders-list/">Beebom: รายชื่อตอนและภารกิจ</a></li>
+<li><a href="https://www.powerpyx.com/death-stranding-2-on-the-beach-trophy-guide-roadmap/">PowerPyx: ถ้วยรางวัลและโรดแมป</a></li>
+<li><a href="https://www.powerpyx.com/death-stranding-2-facility-locations-and-unlocks/">PowerPyx: สถานที่ทั้ง 42 แห่ง</a></li>
 <li><a href="https://www.nme.com/news/gaming-news/woodkid-death-stranding-2-trailer-to-the-wilder-3845011">NME: Woodkid กับเพลง To the Wilder</a></li>
 </ul>
 <p>ข้อมูล ณ ธันวาคม 2026</p>
 </div></footer>
 
 <script src="data.js"></script>
+<script src="gear.js"></script>
 <script>
 {
 const C=[
@@ -332,7 +421,7 @@ const Q=[
 ["ต้องเล่นภาคแรกก่อนไหม","ไม่จำเป็น เกมเล่าพื้นหลังให้พอเข้าใจ และในเกมยังมีสารานุกรม Corpus ให้อ่าน แต่ถ้ารู้เรื่องภาคแรกจะอินกับความสัมพันธ์ของแซม ลู และตัวละครเดิมมากกว่า อ่านสรุปได้ในหัวข้อ “ย้อนภาค 1” ด้านบน"],
 ["เล่นบนเครื่องอะไรได้บ้าง","เริ่มต้นเป็นเกม PS5 (วางขาย 26 มิ.ย. 2025) และต่อมาวางขายบน PC เมื่อ 19 มี.ค. 2026"],
 ["เล่นออนไลน์กับเพื่อนได้ไหม","ไม่มีโหมดเล่นร่วมกันแบบเรียลไทม์ แต่มีระบบออนไลน์แบบไม่พร้อมกัน ที่สิ่งก่อสร้างและของที่ผู้เล่นอื่นทิ้งไว้จะช่วยคุณได้"],
-["เกมยาวแค่ไหน","เนื้อเรื่องหลักใช้เวลาราว 40–50 ชั่วโมงโดยประมาณ ขึ้นกับว่าทำภารกิจเสริมและสร้างเครือข่ายมากแค่ไหน"],
+["เกมยาวแค่ไหน","เนื้อเรื่องมี 17 ตอน 49 ภารกิจหลัก Sportskeeda ประเมินว่าใช้เวลาราว 35–40 ชั่วโมง ถ้าทำภารกิจเสริมและสร้างเครือข่ายด้วยจะนานกว่านั้นมาก"],
 ["เหมาะกับคนชอบเกมแอ็กชันไหม","มีการต่อสู้มากกว่าภาคแรกและเลือกเล่นแบบบุกได้ แต่จังหวะเกมยังเน้นการเดินทาง วางแผน และบรรยากาศเป็นหลัก"]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -377,8 +466,63 @@ $("q2").addEventListener("input",glo);
 glo();
 $("btsl").innerHTML=D.bts.map(([k,h,t])=>`<div><strong>${esc(k)}</strong><div style="display:block;padding:0;border:0"><h3>${esc(h)}</h3><p>${esc(t)}</p></div></div>`).join("");
 }
+const W=window.GEAR;
+if(W){
+const TABS=[["weapons","อาวุธ"],["equip","อุปกรณ์"],["vehicles","ยานพาหนะ"],["structures","สิ่งก่อสร้าง"],["apas","APAS และเกรด"],["missions","ภารกิจ"]];
+const TAG={B:"ต่อต้าน BT",H:"ต่อต้านมนุษย์",M:"ต่อต้านหุ่นกล",N:"ไม่ถึงตาย",S:"เสียงเงียบ"};
+const TK="ds2-tab-v1";
+let tab="weapons",chip="all";
+try{const t=localStorage.getItem(TK);if(TABS.some(x=>x[0]===t))tab=t}catch(e){}
+const tbl=(h,rows)=>`<div class="scroll"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const hit=(r,q)=>!q||r.join(" ").toLowerCase().includes(q);
+const chips=list=>$("fl3").innerHTML=list.map(([k,l])=>`<button type="button" data-f="${esc(k)}" aria-pressed="${k===chip}">${esc(l)}</button>`).join("");
+const pane=()=>{
+const q=$("q3").value.trim().toLowerCase();
+const tools=!["apas","missions"].includes(tab);
+$("tools3").hidden=!tools;$("cnt").hidden=!tools;
+let h="",n=0,all=0;
+if(tab==="weapons"){
+const r=W.weapons.filter(w=>(chip==="all"||w[2].includes(chip))&&hit(w,q));n=r.length;all=W.weapons.length;
+h=tbl(["อาวุธ","ประเภท","ปลดล็อกจาก","ใช้ทำอะไร"],r.map(([a,b,t,u,d])=>[`${esc(a)}<br>${[...t].map(k=>`<span class="tg ${k}">${TAG[k]}</span>`).join("")}`,esc(b),esc(u),esc(d)]));
+}else if(tab==="equip"){
+const r=W.equip.filter(w=>(chip==="all"||w[1]===chip)&&hit(w,q));n=r.length;all=W.equip.length;
+h=tbl(["อุปกรณ์","ประเภท","ปลดล็อกจาก","ใช้ทำอะไร"],r.map(x=>x.map(esc)));
+}else if(tab==="vehicles"){
+const v=W.vehicles.filter(w=>hit(w,q)),p=W.parts.filter(w=>hit(w,q));n=v.length+p.length;all=W.vehicles.length+W.parts.length;
+h=`<p>ยานพาหนะจะปลดล็อกช่วงท้ายตอนที่ 1 สร้างได้ที่โรงรถ (Garage) ของสถานที่ แล้วซ่อมหรือชาร์จได้ที่นั่น</p>`+tbl(["ยานพาหนะ","ปลดล็อก","วัสดุที่ใช้สร้าง","จุดเด่น"],v.map(x=>x.map(esc)))+`<h3>ชิ้นส่วนเสริมของรถ</h3>`+tbl(["ชิ้นส่วน","ใช้กับ","ปลดล็อกจาก","วัสดุ"],p.map(x=>x.map(esc)));
+}else if(tab==="structures"){
+const r=W.structures.filter(w=>hit(w,q));n=r.length;all=W.structures.length;
+h=`<p>PCC (Portable Chiral Construction) จะปลดล็อกหลัง Order 003 สิ่งก่อสร้างที่สร้างได้ขึ้นกับเลเวลของ PCC และแต่ละชิ้นกิน Chiral Bandwidth ของพื้นที่นั้น สิ่งก่อสร้างของผู้เล่นคนอื่นจะโผล่มาในโลกของเราด้วย กดไลก์ให้กันได้</p>`+tbl(["สิ่งก่อสร้าง","ใช้ทำอะไร"],r.map(x=>x.map(esc)));
+}else if(tab==="apas"){
+h=`<p>APAS Enhancements คือแผงสกิลเสริมของแซม ปลดล็อกระหว่าง Main Order 009 (ส่ง Chiral Decontaminator ไปที่ The Government's Base) ใส่สกิลด้วยแต้ม Memory ถอดคืนแต้มได้เต็มจำนวน และรีเซ็ตทั้งแผงได้ตลอด จึงสลับบิลด์ตามภารกิจได้</p><p>สกิลที่ใช้ได้ขึ้นกับ <b>Porter Grade</b> ซึ่งแยกเป็น 5 สาย แต่ละสายเลเวลขึ้นจากสไตล์การเล่นต่างกัน สาย Combat กับ Stealth มักโตสวนทางกัน</p>
+<div class="grids">${W.grids.map(([g,d])=>{const p=W.picks.filter(x=>x[0]===g);return `<div><b>${esc(g)}</b>${esc(d)}${p.length?`<ul>${p.map(x=>`<li>${esc(x[1])}</li>`).join("")}</ul>`:""}</div>`}).join("")}</div>
+<p class="mute">รายชื่อในแต่ละสายคือสกิลที่ Game8 แนะนำให้เลือกก่อน ไม่ใช่รายการทั้งหมด</p>`;
+}else{
+h=`<div class="stats"><div><strong>17</strong>ตอน (Episode)</div><div><strong>49</strong>ภารกิจหลัก</div><div><strong>2</strong>ภูมิภาค: เม็กซิโก และออสเตรเลีย</div><div><strong>35–40</strong>ชั่วโมงสำหรับเนื้อเรื่อง (ประมาณ)</div></div>
+<h3>ประเภทภารกิจ</h3>`+tbl(["ประเภท","คำอธิบาย"],W.orders.map(x=>x.map(esc)))+`
+<h3>ระดับการเชื่อมต่อ</h3><p>ทุกสถานที่และ Prepper มีระดับการเชื่อมต่อ 5 ขั้น ส่งของให้เร็ว ครบ และสภาพดีจะได้แต้มมาก แต่ละขั้นปลดล็อกอาวุธ อุปกรณ์ หรือชิ้นส่วนรถใหม่ ดูได้จากคอลัมน์ “ปลดล็อกจาก” ในแท็บอื่น</p>
+<h3>รายชื่อตอน</h3><p class="mute">ชื่อตอนท้าย ๆ อาจบอกใบ้เนื้อเรื่อง</p><ol class="eps">${W.episodes.map((e,i)=>`<li><b>${i+1}</b>${esc(e)}</li>`).join("")}</ol>`;
+}
+$("cnt").textContent=`แสดง ${n} จาก ${all} รายการ`;
+$("pane").innerHTML=h||`<p class="empty">ไม่พบรายการที่ตรงกับคำค้นหา</p>`;
+if(tools&&!n)$("pane").innerHTML=`<p class="empty">ไม่พบรายการที่ตรงกับคำค้นหา</p>`;
+};
+const setTab=t=>{tab=t;chip="all";$("q3").value="";try{localStorage.setItem(TK,t)}catch(e){}
+$("tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
+if(t==="weapons")chips([["all","ทั้งหมด"],...Object.entries(TAG)]);
+else if(t==="equip")chips([["all","ทั้งหมด"],...[...new Set(W.equip.map(x=>x[1]))].map(x=>[x,x])]);
+else $("fl3").innerHTML="";
+pane()};
+$("tabs").innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" data-t="${k}" aria-selected="false">${l}</button>`).join("");
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setTab(b.dataset.t)});
+$("fl3").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;chip=b.dataset.f;$("fl3").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));pane()});
+$("q3").addEventListener("input",pane);
+setTab(tab);
+addEventListener("claude:export",e=>e.detail.setRows("#pane",W.weapons.map(([a,b,t,u,d])=>({"อาวุธ":a,"ประเภท":b,"คุณสมบัติ":[...t].map(k=>TAG[k]).join(", "),"ปลดล็อกจาก":u,"ใช้ทำอะไร":d}))));
+}
 addEventListener("claude:export",e=>e.detail.setRows("#list",C.map(x=>({"ตัวละคร":x.th+" ("+x.n+")","นักแสดง":x.a,"ฝ่าย":x.g==="foe"?"ฝ่ายตรงข้าม":"ฝ่ายแซม","รายละเอียด":x.d}))));
 }
 </script>
+<script src="walk.js"></script>
 </body>
 </html>
