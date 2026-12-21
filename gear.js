@@ -105,19 +105,26 @@ window.GEAR = {
     ["Chiral Cannon", "Pickup", "F6 South Fort Knot ระดับ 1", "Chiral Crystals 300 · Resins 200 · Metals 250"],
     ["Active Defense System", "Pickup", "F6 South Fort Knot ระดับ 2", "Resins 150 · Metals 180 · Chemicals 20"]
   ],
-  // [ชื่อ, ใช้ทำอะไร]
+  // [ชื่อ, ใช้ทำอะไร, วิธีสร้าง, ปลดล็อก] — แหล่ง: Game8 และคู่มือ Steam "100% Achievements Guide" (Master Builder)
   structures: [
-    ["Postbox", "ตู้ฝากสินค้า ใช้เก็บและแบ่งปันของกับผู้เล่นอื่น"],
-    ["Watchtower", "หอสังเกตการณ์ ส่องหาศัตรูและสินค้าในพื้นที่ (ใช้ Chiral Bandwidth 250)"],
-    ["Timefall Shelter", "ที่หลบฝน Timefall"],
-    ["Generator", "จุดชาร์จแบตเตอรี่ของรถและอุปกรณ์"],
-    ["Bridge", "สะพานข้ามแม่น้ำหรือหุบเหว"],
-    ["Zip-Line", "รอกสลิง เชื่อมต่อกันเป็นเครือข่ายเดินทางเร็วข้ามภูเขา"],
-    ["Jump Ramp", "ทางลาดให้รถกระโดดข้ามสิ่งกีดขวาง"],
-    ["Safe House", "บ้านพักส่วนตัว ใช้พักผ่อนและเก็บของ"],
-    ["Transponder", "สิ่งก่อสร้างใหม่ในภาค 2"],
-    ["Hot Spring Digger", "สิ่งก่อสร้างใหม่สำหรับขุดบ่อน้ำร้อน"],
-    ["Cargo Catapult", "ยิงสินค้าข้ามระยะไกล"]
+    ["Postbox", "ตู้ฝากสินค้า ใช้เก็บและแบ่งปันของกับผู้เล่นอื่น", "PCC Lv1", "–"],
+    ["Watchtower", "หอสังเกตการณ์ ส่องหาศัตรูและสินค้าในพื้นที่ (ใช้ Chiral Bandwidth 250)", "PCC Lv1", "–"],
+    ["Timefall Shelter", "ที่หลบฝน Timefall", "PCC Lv1", "–"],
+    ["Generator", "จุดชาร์จแบตเตอรี่ของรถและอุปกรณ์", "PCC Lv1", "–"],
+    ["Bridge", "สะพานข้ามแม่น้ำหรือหุบเหว", "PCC Lv1 (สร้างให้ถึงระดับ 1 ใช้ Metals 600)", "–"],
+    ["Deployable Shield", "โล่กางกันกระสุน", "PCC Lv1", "The Pioneer ระดับ 2"],
+    ["Chiral Bridge", "สะพานไครัล สร้างข้ามภูมิประเทศซับซ้อน", "PCC Lv2", "SO 105 (The Architect)"],
+    ["Safe House", "บ้านพักส่วนตัว ใช้พักผ่อนและเก็บของ", "PCC Lv2 (สร้างให้ถึงระดับ 1 ใช้ Chiral Crystal 300, Resins 960, Special Alloys 960)", "Heartman's Lab ระดับ 1"],
+    ["Jump Ramp", "ทางลาดให้รถกระโดดข้ามสิ่งกีดขวาง", "PCC Lv2", "Heartman's Lab ระดับ 1"],
+    ["Zip-Line", "รอกสลิง เชื่อมต่อกันเป็นเครือข่ายเดินทางเร็วข้ามภูเขา", "PCC Lv2", "The Dowser ระดับ 1"],
+    ["Transponder", "จุดสำหรับ Beach Jump", "PCC Lv2", "–"],
+    ["Cargo Catapult", "ยิงสินค้าข้ามระยะไกล", "PCC Lv2", "MO 034"],
+    ["Hot Spring Digger", "ขุดบ่อน้ำร้อน", "PCC Lv2", "Hydrologist ที่ Heartman's Lab"],
+    ["Ladder", "บันได (สร้างที่เทอร์มินัลแล้วนำไปวาง)", "เทอร์มินัล · Metals 20", "Ciudad Nudo del Norte ระดับ 2"],
+    ["Climbing Anchor", "เสาสมอปีนเขา (สร้างที่เทอร์มินัลแล้วนำไปวาง)", "เทอร์มินัล · Resins 15", "Ciudad Nudo del Norte ระดับ 2"],
+    ["Guidepost", "ป้ายนำทาง", "เทอร์มินัล · Chiral Crystal 20, Metals 20, Resins 20", "Northern Environmental Observatory ระดับ 2"],
+    ["Electric Trap", "กับดักไฟฟ้า", "เทอร์มินัล · Metals 40, Special Alloys 40", "The Architect ระดับ 2"],
+    ["ป้าย (Sign)", "ป้ายข้อความหรือ Aid Request ให้ผู้เล่นอื่น", "เมนู Interact", "–"]
   ],
   // APAS: [ชื่อกริด, วิธีเพิ่มเกรด]
   grids: [

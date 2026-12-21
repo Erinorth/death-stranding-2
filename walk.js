@@ -119,11 +119,11 @@ const TR = [
   ["\"I'll Always Be With You\"", "B", "เนื้อเรื่อง ตอนที่ 15", 0],
   ["\"Death Can't Tear Us Apart\"", "S", "เนื้อเรื่อง ตอนที่ 16 (จบเกม)", 0],
   ["Standard Porter", "B", "ทำ Standard Order สำเร็จ 1 ครั้ง", 0],
-  ["Seasoned Porter", "G", "ได้แรงก์ S ใน Standard Order 30 ครั้ง (ส่งของ 10, กู้ของ 10, กำจัด/ทำลาย 10) ต้องเล่นระดับ Casual ขึ้นไป", 0],
+  ["Seasoned Porter", "G", "ได้แรงก์ S ใน Standard Order ต่างงานกัน 30 งาน (ส่งของ 10, กู้ของ 10, กำจัดหรือทำลาย 10) ต้องตั้งระดับ Casual ขึ้นไปก่อนรับงาน เซฟทันทีหลังรับงานเผื่อต้องโหลดใหม่ งานกำจัดหรือทำลายใช้ฟิลเตอร์ “Seasoned Porter” ในแท็บ Standard Order", 0],
   ["Helping People to Connect", "B", "ทำ Aid Request สำเร็จ 1 ครั้ง (NPC หรือผู้เล่น)", 0],
-  ["Promising Signs", "B", "ปักป้ายขอความช่วยเหลือแบบออนไลน์", 1],
+  ["Promising Signs", "B", "ปักป้าย Online Aid Request (เมนูป้าย กดลูกศรลง) ถ้าเล่นออฟไลน์ให้ปักใกล้สิ่งก่อสร้างที่อัปเกรดได้", 1],
   ["My First Structure", "B", "สร้างสิ่งก่อสร้างชิ้นแรก", 0],
-  ["Master Builder", "B", "สร้างครบทั้ง 18 แบบ (PCC 12, เครื่องมือ 3, อาวุธ 2, ป้ายอะไรก็ได้)", 0],
+  ["Master Builder", "B", "สร้างครบ 18 แบบ (ดูตารางในคลังข้อมูล แท็บสิ่งก่อสร้าง) ของที่สร้างจากเทอร์มินัล (บันได เสาสมอ Guidepost กับดักไฟฟ้า) ต้องนำไปวางในโลกด้วยจึงจะนับ เช็กได้ใน Structure Records", 0],
   ["Starting Point", "B", "เชื่อมสถานที่ด้วย Q-pid ครั้งแรก", 0],
   ["Keep on Connecting", "S", "เชื่อมสถานที่ครบทั้ง 42 แห่ง", 0],
   ["Connecting Hearts and Minds", "G", "ระดับการเชื่อมต่อ 5 ดาวครบทั้ง 42 แห่ง", 0],
@@ -135,23 +135,23 @@ const TR = [
   ["A First Glimpse of the SSS", "B", "เปิดเมนู Social Strand Service ครั้งแรก", 0],
   ["Making It Your Own", "B", "ตั้งผนังห้องส่วนตัวเป็นภาพจาก Photo Mode (ห้องที่ไม่ใช่ใน Magellan)", 0],
   ["Creature Comforter", "B", "ส่งสัตว์ป่าที่ไม่ได้อยู่ในภารกิจไปที่ Animal Shelter (หลัง MO 015)", 0],
-  ["Rare Specimen Rescuer", "B", "ส่งสัตว์เผือกไปที่ Animal Shelter (จิงโจ้เผือกอยู่ทางเหนือของ The Data Scientist)", 0],
+  ["Rare Specimen Rescuer", "B", "ส่งสัตว์เผือกไปที่ Animal Shelter ง่ายสุดคือจิงโจ้เผือกที่มุมตะวันตกเฉียงใต้ของทะเลทรายแดง (ตะวันตกเฉียงเหนือของ The Data Scientist) เป็นสินค้าไซซ์ XXL ตำแหน่งสัตว์เผือกอื่นดูในแท็บ Milestones", 0],
   ["Road Restorer", "B", "ซ่อมถนน 1 ช่วงด้วย Auto-Paver", 0],
   ["Dig, Dig, Dig!", "B", "ฟื้นฟูเหมือง 3 แห่ง", 0],
   ["Rail Restorer", "B", "ซ่อมโมโนเรลครบ 1 สาย", 0],
-  ["Emergency Worker", "B", "ซ่อมสิ่งก่อสร้างฉุกเฉิน 1 ครั้ง (ไอคอนค้อนสีเหลือง)", 0],
+  ["Emergency Worker", "B", "ซ่อมสิ่งก่อสร้างที่มีไอคอนค้อนสีเหลือง (มักต้องใช้ Chiral Crystal) แผ่นดินไหวจาก Gate Quake ทำให้สิ่งก่อสร้างเสียหายบ่อยที่สุด", 0],
   ["Spring into Life", "B", "ขุดบ่อน้ำร้อนบ่อแรกด้วย Hot Spring Digger (ได้จาก Hydrologist ที่ Heartman's Lab) ดูแท็บของสะสม", 0],
   ["Written in the Stars", "B", "แช่บ่อน้ำร้อนตอนกลางคืนท้องฟ้าโปร่ง แล้วเลือก \"Look at the Stars\" (กด L1 ค้างแล้วมองฟ้า)", 0],
-  ["Porters Make the World Go Round", "B", "แลกของกับพอร์เตอร์ NPC (เจอได้หลัง MO 012)", 0],
+  ["Porters Make the World Go Round", "B", "หยิบของจากพอร์เตอร์ NPC (เริ่มเจอหลัง MO 012 มักอยู่หน้าศูนย์กระจายสินค้า) แล้ววางของให้เขา ต้องเป็นอุปกรณ์หรืออาวุธ ไม่รับสินค้าส่งทั่วไป", 0],
   ["A Private Show!", "B", "เปิดเพลง \"Horizon Dreamer\" ในห้องบน Magellan แล้วรับชมการแสดงของดอลล์แมน", 0],
-  ["So YOU'RE the Pizza Chef!", "B", "รู้ความจริงของ The Pizza Chef (ตอนที่ 7)", 0],
-  ["Showdown at the Tar Lake", "S", "ปราบ Lord of the Tar Lake (บอส BT ทางเลือก)", 0],
-  ["The Headless Riders Unmasked", "B", "ไขปริศนาอัศวินไร้หัว (บอสทางเลือก)", 0],
+  ["So YOU'RE the Pizza Chef!", "B", "ทำ SO 105 ให้จบ แล้วหลัง MO 028 ไปเก็บสินค้าตกหล่น “Pizza Chef's Misanga” ที่แคมป์ศัตรูตะวันออกเฉียงเหนือของ The Pizza Chef หรือทางตะวันออกของ The Data Scientist แล้วนำไปส่ง พกอาวุธไปด้วย", 0],
+  ["Showdown at the Tar Lake", "S", "SO 117 ของ The Fisherman (ระดับ 4) ไปเขต BT ในทะเลทรายตะวันออกเฉียงเหนือ จับ Catcher รูปโลมา Delphis ด้วย EX Capture Grenade ตอน HP แดง แล้วใช้ Coffin Board ไปกลาง Tar Lake เรียก Delphis ออกมาเพื่อล่อ Lord of the Tar Lake", 0],
+  ["The Headless Riders Unmasked", "B", "SO 109 แล้ว SO 110 ของ The Ghost Hunter ต้องขับ Tri-Cruiser ไปจุดที่กำหนดตอนกลางคืน แล้วเข้าใกล้ Auto-Paver สีแดง จะเข้ามินิเกม ปราบหัวหน้าอัศวินไร้หัวที่เรืองแสงสีฟ้าและลูกสมุน", 0],
   ["Savior of Terminal Fort Knot", "S", "ป้องกัน Voidout ที่ Terminal Fort Knot", 0],
   ["The Scars Left by the Giants", "S", "ไปถึงหลุม F3 Crater (ใช้ Coffin Board หรือ Sub Order 121)", 0],
   ["The Real Story of the Ghost Hunter", "B", "หลังจบเกม เปิด Drawbridge Q-pid แล้วลองส่งของให้ The Ghost Hunter", 0],
   ["BT's Best Friend", "B", "จับ BT ใหญ่ด้วย EX Capture Grenade (หลัง MO 033)", 0],
-  ["Conqueror of the Golden CC", "B", "ปราบสิ่งมีชีวิตไครัลสีทอง", 0],
+  ["Conqueror of the Golden CC", "B", "ปราบหนูไครัลสีทองที่ปนอยู่ในฝูง เข้าใกล้แล้วมันจะหายไป ต้องยิงจากระยะไกล ลองหาฝูงใกล้ Animal Shelter หรือ South Edge Mine (สุ่มเกิด)", 0],
   ["A Premier Porter", "S", "Porter Grade 40 ขึ้นไปครบทั้ง 5 สาย", 1],
   ["Compulsive Cargo Carrier", "B", "ส่งสินค้าสะสม 500 ชิ้น", 0],
   ["Heavy Lifter", "B", "ส่งสินค้าสะสม 2 ตัน (2,000 กก.)", 0],
@@ -217,21 +217,24 @@ const LOC = {
   "F8 Terminal Fort Knot": ["ปลายทางของถนน AUS-07 ที่เลียบชายฝั่งตะวันตกเฉียงใต้ และสถานีต้นทางโมโนเรลสาย Trans-Crater", null, null],
   // Prepper (รายชื่อจาก Wand 23 แห่ง) — ใส่เฉพาะแห่งที่คู่มือบรรยายความสัมพันธ์กับจุดอื่นไว้
   "The Government's Base": ["ทางใต้ของ Smoke Hill Mine เป็นสถานที่แรกที่เชื่อมหลังข้ามมาออสเตรเลีย (MO 009)", "Smoke Hill Mine", "S"],
-  "The Lone Commander": ["ใกล้ Tar Lake ทางตะวันตกเฉียงใต้ของ Digestive Spring ที่อยู่บนหน้าผาเหนือทะเลสาบ", "Digestive Spring", "SW"],
+  "The Lone Commander": ["ตะวันออกเฉียงใต้ของ The Government's Base ใกล้ Tar Lake และทางตะวันตกเฉียงใต้ของ Digestive Spring ที่อยู่บนหน้าผาเหนือทะเลสาบ", "The Government's Base", "SE"],
   "Rainbow Valley": ["ถนน AUS-02 วิ่งจาก West Fort Knot ไปทางตะวันออกถึงที่นี่ ก่อนขึ้นเหนือผ่าน Animal Shelter", null, null],
   "Animal Shelter": ["ทางใต้ของ Healing Spring (Beebom ว่าบ่ออยู่ตะวันตกเฉียงเหนือ) ถนน AUS-02 ผ่านใกล้ ๆ", "Healing Spring", "S"],
-  "The Inventor": ["บนเกาะใกล้ชายฝั่ง เดินข้ามทาร์สีเหลือง หรือกระโดดลงจากโมโนเรลไปถึงได้", null, null],
+  "The Inventor": ["บนเกาะทางเหนือของ Mine North of F1 เดินข้ามทาร์สีเหลือง หรือกระโดดลงจากโมโนเรลไปถึงได้", "Mine North of F1", "N"],
   "The Dowser": ["ทางตะวันตกเฉียงใต้ของ Chiral Spring (ตาม GameRant)", "Chiral Spring", "SW"],
-  "The Architect": ["ใกล้ Twin Valley Mine ซึ่งอยู่ในแคมป์ศัตรูทางตะวันออกของ F2 South Distribution Center", null, null],
+  "The Architect": ["ทางตะวันออกของ Northern Environmental Observatory ใกล้ Twin Valley Mine", "Northern Environmental Observatory", "E"],
   "The Data Scientist": ["ริมถนน AUS-03 ใกล้ Paver 03-08 จุดแยกไป AUS-04 จิงโจ้เผือกอยู่ทางเหนือของที่นี่", null, null],
-  "The Pioneer": ["ริมถนน AUS-04 ระหว่าง The Data Scientist กับ Northeastern Mine", null, null],
+  "The Pioneer": ["ทางตะวันตกของ The Motherhood ริมถนน AUS-04 ระหว่าง The Data Scientist กับ Northeastern Mine", "The Motherhood", "W"],
   "The Chronobiologist": ["ทางตะวันออกเฉียงเหนือของ Metallic Spring (ตาม Beebom)", "Metallic Spring", "NE"],
-  "The Ghost Hunter": ["ทางตะวันตกเฉียงใต้ของ Savanna Mine", "Savanna Mine", "SW"],
+  "The Ghost Hunter": ["เชิงเขาทางตะวันออกเฉียงเหนือของ The Chronobiologist และทางตะวันตกเฉียงใต้ของ Savanna Mine", "The Chronobiologist", "NE"],
   "The Adventurer": ["เขตภูเขาหิมะ ทางตะวันตกเฉียงใต้ของ Recharging Spring", "Recharging Spring", "SW"],
-  "The Aeronautical Engineer": ["บนยอดเขา ทางใต้ของ Metallic Spring (ตาม GameRant)", "Metallic Spring", "S"],
+  "The Aeronautical Engineer": ["บนยอดเขา ตะวันตกเฉียงเหนือของ Eastern Environmental Observatory และทางใต้ของ Metallic Spring (ตาม GameRant)", "Eastern Environmental Observatory", "NW"],
   "The Tar Therapist": ["ทางเหนือของ Mine North of F6 (Beebom ว่า Tar Spring อยู่ทางใต้ของที่นี่)", "Mine North of F6", "N"],
-  "BPAS": ["ล้อมด้วยภูเขา ทางใต้ของ Recharging Spring", "Recharging Spring", "S"],
-  "Mr. Impossible": ["ทางใต้ของ Tar Lake ของที่ต้องส่งให้อยู่ตามหน้าผารอบทะเลสาบ", "Tar Lake", "S"]
+  "BPAS": ["ล้อมด้วยภูเขา ทางตะวันออกของ The Adventurer และทางใต้ของ Recharging Spring", "The Adventurer", "E"],
+  "Mr. Impossible": ["ทางตะวันออกของ The Lone Commander และทางใต้ของ Tar Lake ของที่ต้องส่งให้อยู่ตามหน้าผารอบทะเลสาบ", "The Lone Commander", "E"],
+  "The Fisherman": ["ทางตะวันออกของ Rainbow Valley บนขอบปล่องภูเขาไฟ", "Rainbow Valley", "E"],
+  "The Artist": ["เม็กซิโก ตะวันตกเฉียงเหนือของ C1 South Distribution Center", "C1 South Distribution Center", "NW"],
+  "The Bokka": ["เม็กซิโก ตะวันออกเฉียงใต้ของ Villa Libre และทางตะวันตกของ C1", "Villa Libre", "SE"]
 };
 // Construction Request ในออสเตรเลีย 19 จุด — แหล่ง: คู่มือ Steam "100% Completion Milestones Guide" (Aid Request ประเภท Structure)
 // [เลขในคู่มือ, สิ่งก่อสร้าง, คำขอ, ผู้ขอ, ที่ตั้ง, จุดสังเกต, ทิศจากจุดสังเกต]
@@ -300,15 +303,18 @@ const CAMPS = [
 const POI = [["MX", "Border Bridges"], ["MX", "Frontier River/Upstream"], ["MX", "Old Crater"], ["MX", "Spider Hill"], ["AU", "AR Base Southeast of the Phantom Smith: Northern Area"], ["AU", "Armed Survivalist Base East"], ["AU", "Austral Ridge"], ["AU", "Brigand Base Southeast of F1: Southern Area"], ["AU", "Brigand Base Southeast of F1: Western Area"], ["AU", "Chiral Soil"], ["AU", "Cloudsea Valley"], ["AU", "F3 Crater (Cather Island)"], ["AU", "Ghost Mech Factory"], ["AU", "Great Falls"], ["AU", "Kunbarra Rocks"], ["AU", "North Edge Ridge"], ["AU", "Orange Coast"], ["AU", "Rainbow Valley Entrance"], ["AU", "Red Mist Cliffs: Western Area"], ["AU", "Ruins of West River Bridge"], ["AU", "South Glacial Coast"], ["AU", "Twin Valley Tunnel"], ["AU", "Weapons Factory: Eastern Area"], ["AU", "Western Environmental Observatory: Garbage Dump"]].map((x, i) => [200 + i, ...x]);
 const WARN = [["MX", "Great Canyon Creek"], ["AU", "Brigand Base Southeast of F1: Southwest Area"], ["AU", "Causeway Clay"], ["AU", "Central Highlands: Eastern Area"], ["AU", "Central Highlands: Northern Area"], ["AU", "Central Highlands: Southern Area"], ["AU", "Central Highlands: Southwestern Area"], ["AU", "Central Highlands: Western Area"], ["AU", "Cliffside River"], ["AU", "Firehawk's Valley"], ["AU", "Giant Tar Lake"], ["AU", "Gumtree Terrace"], ["AU", "Icy Mountain Trail"], ["AU", "North Edge Ridge: Southern Area"], ["AU", "North Edge River"], ["AU", "Northern Desert"], ["AU", "Northern Desert: Southern Area"], ["AU", "Northwest Coast"], ["AU", "Pillar Rocks"], ["AU", "Pincer Rivers"], ["AU", "Remains of the Scarlet River"], ["AU", "Scarlet Canyon"], ["AU", "South Edge River"], ["AU", "White River"]].map((x, i) => [300 + i, ...x]);
 const MX = ["Ciudad Nudo del Norte (C1)", "Villa Libre", "C1 South Distribution Center", "Former Geophysics Research Lab", "The Bokka", "The Artist"];
+const SEASONED = [202, 214, 215, 227, 253, 287, 293, 340, 353, 360, 366, 403, 457, 471, 482, 494, 532]; // งานกำจัด/ทำลาย ตามคู่มือ Steam
 const TAGTH = { "Breakable Cargo": "ของแตกง่าย", "Express": "ส่งด่วน", "Hazardous": "อันตราย", "Extremely Hazardous": "อันตรายมาก", "Elimination": "กำจัดศัตรู", "Chilled": "แช่เย็น", "Extremely Chilled": "เย็นจัด", "Keep Flat": "ถือให้ตรง", "Do Not Submerge": "ห้ามจุ่มน้ำ", "Vog Warning": "หมอกควันภูเขาไฟ" };
 // Completion Milestones 18 ข้อ — แหล่ง: คู่มือ Steam "100% Completion Milestones Guide"
 const ANIMALS = [["Wombat", "วอมแบต"], ["Koala", "โคอาลา"], ["Emu", "อีมู"], ["Lyrebird", "นกไลเออร์เบิร์ด"], ["Platypus", "ตุ่นปากเป็ด"], ["Tasmanian Devil", "แทสเมเนียนเดวิล"], ["Kangaroo", "จิงโจ้"], ["Echidna", "อีคิดนา"], ["Quokka", "ควอกกา"], ["Bilby", "บิลบี้"], ["Dog Mech", "หุ่นหมา Mech (ได้จาก SO 108)"]];
+// ตำแหน่งสัตว์เผือก (Rare Specimen Rescuer) — แหล่ง: คู่มือ Steam "100% Achievements Guide"
+const ALBINO = { "Kangaroo": "มุมตะวันตกเฉียงใต้ของทะเลทรายแดง ตะวันตกเฉียงเหนือของ The Data Scientist (ไซซ์ XXL)", "Wombat": "ชายหาดหลัง South Fort Knot (F6)", "Emu": "ชายหาดใต้หน้าผาที่ Plate Gate", "Platypus": "ใต้สะพานพังบนถนนที่ลงใต้จาก F7 North Distribution Center", "Quokka": "ใกล้ชายหาดแถว Western Environmental Observatory", "Koala": "เกาะเล็กที่มีประตูโทริอิ ใต้หน้าผาที่ Plate Gate (ใกล้อีมูเผือก)", "Lyrebird": "ยอดเขาที่ Savanna Mine ตั้งอยู่ ผ่านประตูโทริอิหลายบาน", "Tasmanian Devil": "ชายหาดถัดจาก Mine Near F3 Crater", "Echidna": "กลางหน้าผาใกล้ Heartman's Lab", "Bilby": "ชายหาดใกล้ Mine North of F1" };
 const BIOTES = ["Cryptobiote", "Electrobiote", "Chlorobiote", "Chronobiote", "Necrobiote"];
 // [ชื่อในเกม, คำอธิบาย, ตัวนับ (ฟังก์ชันคืน [ทำแล้ว, ทั้งหมด]) หรือ null ถ้าติ๊กเอง]
 const MS = [
   ["Max Level Connections", "ระดับการเชื่อมต่อ 5 ดาวกับสถานที่ทั้ง 42 แห่ง ได้พร้อมถ้วย Connecting Hearts and Minds", () => [FAC.filter((f, i) => stars(i) === 5).length, FAC.length]],
   ["Areas Connected to the Chiral Network", "เชื่อมสถานที่ทั้ง 42 แห่งด้วย Q-pid ได้พร้อมถ้วย Keep on Connecting", () => [FAC.filter((f, i) => stars(i) > 0).length, FAC.length]],
-  ["Species of Animal Rescued", "ช่วยสัตว์ครบทุกสายพันธุ์แล้วส่ง Animal Shelter: สัตว์ป่า 10 ชนิดกับหุ่นหมา Mech ใส่ Quokka (Animal Shelter ระดับ 4) หรือชุด Rescue Suit (The Adventurer ระดับ 4) แล้วสัตว์จะไม่หนี", () => [st.an.filter(i => i < ANIMALS.length).length, ANIMALS.length], "an"],
+  ["Species of Animal Rescued", "ช่วยสัตว์ครบทุกสายพันธุ์แล้วส่ง Animal Shelter: สัตว์ป่า 10 ชนิดกับหุ่นหมา Mech ใส่ Quokka (Animal Shelter ระดับ 4) หรือชุด Rescue Suit (The Adventurer ระดับ 4) แล้วสัตว์จะไม่หนี สัตว์ขนส่งเป็นของแตกง่าย ตำแหน่งสัตว์เผือกด้านล่างเป็นจุดที่เจอได้แน่นอน (เกิดใหม่หลังจับไปไม่กี่วัน)", () => [st.an.filter(i => i < ANIMALS.length).length, ANIMALS.length], "an"],
   ["Biote Species Eaten", "กิน Biote ครบทุกชนิดอย่างน้อยชนิดละครั้ง", () => [st.bi.filter(i => i < BIOTES.length).length, BIOTES.length], "bi"],
   ["APAS Enhancements Developed", "ได้ APAS Enhancement ครบ 48 อย่าง จากการเพิ่ม Porter Grade ทุกสายและระดับการเชื่อมต่อ รายชื่อทั้งหมดอยู่ในคลังข้อมูล แท็บ APAS", null],
   ["Number of Max Rank Evaluations", "ทำ Standard Order ทั้ง 400 งานให้ได้แรงก์สูงสุด (Story: S, Casual: Legend, Normal: Legend of Legends, Brutal: Legend of Legends of Legends) ระวัง: ถ้าเพิ่มระดับความยากกลางเกมแล้วทำงานในระดับใหม่ ต้องทำทุกงานใหม่ที่ระดับนั้น ติ๊กได้ในแท็บ Standard Order", () => [st.sd.filter(n => STD.some(x => x[0] === n)).length, STD.length]],
@@ -396,6 +402,11 @@ const road = () => `
 <li>ไลก์ไม่ได้ขึ้นกับระดับความยาก</li>
 <li>Mr. Impossible ระดับ 5 ใช้ Sub Order 124 หลังจบเกม: เคลียร์แคมป์ศัตรูก่อน ใช้รถบนถนนที่อัปเกรดแล้ว และวนทวนเข็มนาฬิกา (Coffin Board ก่อน แล้วค่อยใช้รถกระบะทางเหนือ) ใช้เวลาราว 35 จาก 50 นาที และไม่จำเป็นต้องทันเวลาก็ได้ระดับ</li>
 <li>ภารกิจสุดท้ายของ The Ghost Hunter ต้องเชื่อมสถานที่อื่นให้ครบก่อน</li>
+<li><b>ระดับการเชื่อมต่อมีเพดาน:</b> บางสถานที่ดาวจะไม่ขึ้นจนกว่าจะทำ Main Order หรือ Sub Order ที่เกี่ยวข้อง ไลก์ที่ส่งไปไม่หาย จะถูกเก็บไว้และนับให้ทีหลัง จึงควรดันดาวหลังจบเนื้อเรื่องและ Sub Order แล้ว</li>
+<li>ส่งของจำนวนมากไปที่เดียว ให้แบ่งส่งหลายรอบ เพราะส่งครั้งเดียวมักขึ้นดาวได้ไม่เกินหนึ่งขั้น</li>
+<li><b>อย่าขนสินค้าด้วย DHV Magellan:</b> Main Order และ Sub Order ที่สินค้าเคยขึ้นยานจะไม่ได้แรงก์ S (ได้แรงก์ Magellan แทน) และสินค้าตกหล่นที่ขนด้วยยานจะได้ไลก์น้อยลงมาก ใช้ยานเดินทางตัวเปล่าเท่านั้น</li>
+<li>แรงก์สูงสุดตามระดับความยาก: Story = S, Casual = Legend, Normal = Legend of Legends, Brutal = Legend of Legends of Legends, to the wilder = TTW ถ้าเริ่มที่ to the wilder จะเปลี่ยนระดับความยากไม่ได้อีก</li>
+<li>สแกนหาสินค้าตกหล่นด้วย Odradek ตลอดทาง เพราะต้องส่งให้ทุกสถานที่เพื่อดันดาวให้เต็ม และคุยกับดอลล์แมนในห้องส่วนตัวเมื่อมีเครื่องหมายตกใจ</li>
 <li>ประตู The Motherhood จะถามวันเกิดที่กรอกตอนเริ่มเกม ลืมก็ดูได้ใน Corpus</li>
 </ul>`;
 const moView = () => {
@@ -413,7 +424,7 @@ const facView = () => {
   const rows = FAC.map((f, i) => [f, i]).filter(([f, i]) => (flt === "all" || (flt === "opt" && f[4]) || (flt === "left" && stars(i) < 5) || f[1] === flt) && (!q || f.join(" ").toLowerCase().includes(q.toLowerCase())));
   return chipBar([["all", "ทั้งหมด"], ["เม็กซิโก", "เม็กซิโก"], ["ออสเตรเลีย", "ออสเตรเลีย"], ["opt", "ทางเลือก"], ["left", "ยังไม่ถึง 5 ดาว"]]) +
     `<input type="search" id="wq" value="${esc(q)}" placeholder="ค้นหาสถานที่หรือรางวัล" aria-label="ค้นหาสถานที่">` +
-    `<p class="mute">สถานที่ในออสเตรเลีย 29 แห่ง (Facility หลัก 13 และ Prepper 16) มีข้อมูลที่ตั้งเทียบกับเหมือง บ่อน้ำร้อน ถนน และโมโนเรลรอบตัว รวบรวมจากคู่มือหลายแหล่ง เข็มทิศบอกทิศของสถานที่เทียบกับจุดสังเกต ไม่บอกระยะ Prepper อีก 7 แห่ง (Rainy’s Shelter, The Fisherman, The Mechanic, The Metagenomicist, The Musician, The Phantom Smith, The Pizza Chef) และ F8 Delivery Depot ยังไม่มีคู่มือที่บรรยายที่ตั้ง ดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a></p><div class="wfac">${rows.length ? rows.map(([[name, reg, how, rw, opt], i]) => `<article><div class="wh"><h3>${esc(name)}</h3><span class="wreg">${esc(reg)}${opt ? " · ทางเลือก" : ""}</span></div><p>${esc(how)}</p>${LOC[name] ? `<div class="floc"><span><b>ที่ตั้ง:</b> ${esc(LOC[name][0])}</span>${LOC[name][1] ? compass([LOC[name][1], LOC[name][2]]) : ""}</div>` : ""}
+    `<p class="mute">สถานที่ 32 แห่งมีข้อมูลที่ตั้งเทียบกับสถานที่ เหมือง บ่อน้ำร้อน ถนน และโมโนเรลรอบตัว รวบรวมจากคู่มือหลายแหล่ง เข็มทิศบอกทิศของสถานที่เทียบกับจุดสังเกต ไม่บอกระยะ อีก 6 แห่ง (Rainy’s Shelter, The Mechanic, The Metagenomicist, The Musician, The Phantom Smith, The Pizza Chef) และ F8 Delivery Depot ยังไม่มีคู่มือที่บรรยายที่ตั้ง ดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a></p><div class="wfac">${rows.length ? rows.map(([[name, reg, how, rw, opt], i]) => `<article><div class="wh"><h3>${esc(name)}</h3><span class="wreg">${esc(reg)}${opt ? " · ทางเลือก" : ""}</span></div><p>${esc(how)}</p>${LOC[name] ? `<div class="floc"><span><b>ที่ตั้ง:</b> ${esc(LOC[name][0])}</span>${LOC[name][1] ? compass([LOC[name][1], LOC[name][2]]) : ""}</div>` : ""}
 <div class="wstar" role="group" aria-label="ระดับการเชื่อมต่อ ${esc(name)}">${[0, 1, 2, 3, 4, 5].map(s => `<button type="button" data-fac="${i}" data-s="${s}" aria-pressed="${stars(i) === s}" aria-label="${s === 0 ? "ยังไม่เชื่อม" : s + " ดาว"}">${s === 0 ? "–" : s}</button>`).join("")}</div>
 <details><summary>รางวัลแต่ละระดับ</summary><ol>${rw.map((r, k) => `<li class="${stars(i) > k ? "got" : ""}">${esc(r)}</li>`).join("")}</ol></details></article>`).join("") : `<p class="empty">ไม่พบสถานที่ที่ตรงกับเงื่อนไข</p>`}</div>`;
 };
@@ -508,14 +519,14 @@ const msView = () => {
     const pr = fn ? fn() : null, ok = pr ? pr[0] >= pr[1] : st.ms.includes(i);
     const head = `<span><b>${i + 1}. ${esc(en)}</b>${pr ? ` <b class="ton">${pr[0]}/${pr[1]}</b>` : ""}<small>${esc(desc)}</small></span>`;
     const box = pr ? `<span class="msk${ok ? " ok" : ""}" aria-hidden="true">${ok ? "✓" : ""}</span>` : `<input type="checkbox" id="ms${i}" data-k="ms" data-i="${i}" ${ok ? "checked" : ""}>`;
-    const subs = sub === "an" ? ANIMALS.map(([e, t], k) => `<label class="tl" for="an-${k}"><input type="checkbox" id="an-${k}" data-k="an" data-i="${k}" ${st.an.includes(k) ? "checked" : ""}><span>${esc(t)}<small>${esc(e)}</small></span></label>`).join("")
+    const subs = sub === "an" ? ANIMALS.map(([e, t], k) => `<label class="tl" for="an-${k}"><input type="checkbox" id="an-${k}" data-k="an" data-i="${k}" ${st.an.includes(k) ? "checked" : ""}><span>${esc(t)}<small>${esc(e)}${ALBINO[e] ? ` · เผือก: ${esc(ALBINO[e])}` : ""}</small></span></label>`).join("")
       : sub === "bi" ? BIOTES.map((b, k) => `<label class="tl" for="bi-${k}"><input type="checkbox" id="bi-${k}" data-k="bi" data-i="${k}" ${st.bi.includes(k) ? "checked" : ""}><span>${esc(b)}</span></label>`).join("") : "";
     return `<div class="wrow msr${ok ? " done" : ""}">${pr ? box : `<label for="ms${i}" class="msl">${box}</label>`}${head}${subs ? `<div class="pbg msub">${subs}</div>` : ""}</div>`;
   }).join("")}</div>`;
 };
 const sdView = () => {
   const q = (($("wq") || {}).value || "").trim().toLowerCase();
-  const rows = STD.filter(([no, t, tags, from, to]) => (flt === "all" || (flt === "left" && !st.sd.includes(no)) || (flt === "mx" && MX.includes(from)) || (flt === "au" && !MX.includes(from)) || tags.includes(flt)) && (!q || [t, from, to].join(" ").toLowerCase().includes(q)));
+  const rows = STD.filter(([no, t, tags, from, to]) => (flt === "all" || (flt === "left" && !st.sd.includes(no)) || (flt === "mx" && MX.includes(from)) || (flt === "au" && !MX.includes(from)) || (flt === "sp" && SEASONED.includes(no)) || tags.includes(flt)) && (!q || [t, from, to].join(" ").toLowerCase().includes(q)));
   let last = "";
   const list = rows.map(([no, t, tags, from, to, cargo]) => {
     const head = from !== last ? `<h3 class="wph">${esc(from)}</h3>` : "";
@@ -524,7 +535,7 @@ const sdView = () => {
   }).join("");
   const done = st.sd.filter(n => STD.some(x => x[0] === n)).length;
   return `<p class="mute">Standard Order ทั้ง 400 งาน (เลข 200–599) เริ่มรับได้ตั้งแต่ตอนที่ 3 ทำซ้ำได้หลังพักสั้น ๆ ชื่องานคงเป็นภาษาอังกฤษตามในเกมเพื่อให้ค้นหาตรงกัน จัดกลุ่มตามผู้ขอ Milestone ต้องได้แรงก์สูงสุดทุกงาน ติ๊กเมื่อได้แรงก์สูงสุดแล้ว (ทำไปแล้ว ${done}/400)</p>` +
-    chipBar([["all", "ทั้งหมด"], ["left", "ยังไม่ทำ"], ["mx", "เม็กซิโก"], ["au", "ออสเตรเลีย"], ...Object.entries(TAGTH)]) +
+    chipBar([["all", "ทั้งหมด"], ["left", "ยังไม่ทำ"], ["mx", "เม็กซิโก"], ["au", "ออสเตรเลีย"], ["sp", "Seasoned Porter (กำจัด/ทำลาย 17 งาน)"], ...Object.entries(TAGTH)]) +
     `<input type="search" id="wq" value="${esc(q)}" placeholder="ค้นหาชื่องาน ผู้ขอ หรือปลายทาง" aria-label="ค้นหา Standard Order">` +
     `<p class="mute">แสดง ${rows.length} จาก ${STD.length} งาน</p><div class="wlist">${list || `<p class="empty">ไม่พบงานที่ตรงกับเงื่อนไข</p>`}</div>`;
 };

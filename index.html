@@ -409,6 +409,7 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 <li><a href="https://mapmaster.io/games/death-stranding-2-on-the-beach/guides/Postbox">MapMaster: Postbox</a></li>
 <li><a href="https://gamingbolt.com/death-stranding-2-on-the-beach-guide-how-to-fast-travel-all-methods">GamingBolt: การเดินทางเร็วทุกแบบ</a></li>
 <li><a href="https://www.gamepressure.com/death-stranding-2-on-the-beach/fast-travel/z611a1b">Gamepressure: การเดินทางเร็ว</a></li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3687882626">Steam: 100% Achievements Guide (ที่ตั้ง Prepper ทางเลือก สัตว์เผือก เคล็ดลับถ้วยรางวัล)</a></li>
 <li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3687975531">Steam: Full Order List (ภารกิจหลัก และ Standard Order 400 งาน)</a></li>
 <li><a href="https://gmtreks.com/death-stranding-2-on-the-beach/orders">GameTrek: รายละเอียด Sub Order ทั้ง 25 รายการ</a></li>
 <li><a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia/checklist">Wand: เช็กลิสต์ 100% (รหัส Auto-Paver ทั้ง 57 จุด)</a></li>
@@ -538,7 +539,7 @@ const v=W.vehicles.filter(w=>hit(w,q)),p=W.parts.filter(w=>hit(w,q));n=v.length+
 h=`<p>ยานพาหนะจะปลดล็อกช่วงท้ายตอนที่ 1 สร้างได้ที่โรงรถ (Garage) ของสถานที่ แล้วซ่อมหรือชาร์จได้ที่นั่น</p>`+tbl(["ยานพาหนะ","ปลดล็อก","วัสดุที่ใช้สร้าง","จุดเด่น"],v.map(x=>x.map(esc)))+`<h3>ชิ้นส่วนเสริมของรถ</h3>`+tbl(["ชิ้นส่วน","ใช้กับ","ปลดล็อกจาก","วัสดุ"],p.map(x=>x.map(esc)));
 }else if(tab==="structures"){
 const r=W.structures.filter(w=>hit(w,q));n=r.length;all=W.structures.length;
-h=`<p>PCC (Portable Chiral Construction) จะปลดล็อกหลัง Order 003 สิ่งก่อสร้างที่สร้างได้ขึ้นกับเลเวลของ PCC และแต่ละชิ้นกิน Chiral Bandwidth ของพื้นที่นั้น สิ่งก่อสร้างของผู้เล่นคนอื่นจะโผล่มาในโลกของเราด้วย กดไลก์ให้กันได้</p>`+tbl(["สิ่งก่อสร้าง","ใช้ทำอะไร"],r.map(x=>x.map(esc)));
+h=`<p>PCC (Portable Chiral Constructor) จะปลดล็อกหลัง Order 003 ต้องสร้างครบทั้ง 18 แบบเพื่อถ้วย Master Builder สิ่งก่อสร้างที่สร้างได้ขึ้นกับเลเวลของ PCC และแต่ละชิ้นกิน Chiral Bandwidth ของพื้นที่นั้น สิ่งก่อสร้างของผู้เล่นคนอื่นจะโผล่มาในโลกของเราด้วย กดไลก์ให้กันได้</p>`+tbl(["สิ่งก่อสร้าง","ใช้ทำอะไร","วิธีสร้าง","ปลดล็อก"],r.map(x=>x.map(esc)));
 }else if(tab==="apas"){
 h=`<p>APAS Enhancements คือแผงสกิลเสริมของแซม ปลดล็อกระหว่าง Main Order 009 (ส่ง Chiral Decontaminator ไปที่ The Government's Base) ใส่สกิลด้วยแต้ม Memory ถอดคืนแต้มได้เต็มจำนวน และรีเซ็ตทั้งแผงได้ตลอด จึงสลับบิลด์ตามภารกิจได้</p><p>สกิลที่ใช้ได้ขึ้นกับ <b>Porter Grade</b> ซึ่งแยกเป็น 5 สาย แต่ละสายเลเวลขึ้นจากสไตล์การเล่นต่างกัน สาย Combat กับ Stealth มักโตสวนทางกัน</p>
 <div class="grids">${W.grids.map(([g,d])=>{const all=(W.apasAll||{})[g]||[],pk=W.picks.filter(x=>x[0]===g).map(x=>x[1]);return `<div><b>${esc(g)}</b>${esc(d)}<ul>${all.map(x=>`<li>${pk.includes(x)?"★ ":""}${esc(x)}${(W.apasFrom||{})[x]?`<small class="mute"> · ${esc(W.apasFrom[x])}</small>`:""}</li>`).join("")}</ul></div>`}).join("")}</div>
