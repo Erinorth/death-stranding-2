@@ -199,6 +199,23 @@ const ROADS = [
 const PNOTE = { "01-09": "ช่วงตะวันตกของ F5 ปลดล็อกปลายตอนที่ 8", "01-10": "ช่วงตะวันตกของ F5 ปลดล็อกปลายตอนที่ 8", "03-04": "Twin Valley Mine อยู่ถัดจากจุดนี้", "03-08": "ใกล้ The Data Scientist จุดแยกไป AUS‑04" };
 const apCodes = ([h, n]) => Array.from({ length: n }, (_, k) => `${h}-${String(k + 1).padStart(2, "0")}`);
 const AP_ALL = ROADS.flatMap(apCodes);
+// ที่ตั้งของ Facility หลัก 14 แห่งในออสเตรเลีย (รายชื่อจาก Wand) เทียบกับจุดสังเกต รวบรวมจากคู่มือเหมือง บ่อน้ำร้อน ถนน และโมโนเรล
+// [คำบรรยาย, จุดสังเกตสำหรับเข็มทิศ, ทิศของสถานที่เทียบกับจุดสังเกต] — จุดสังเกตเป็น null เมื่อคู่มือไม่ได้ระบุทิศ
+const LOC = {
+  "West Fort Knot (F1)": ["ชายฝั่งตะวันตก ทางใต้ของ Mine North of F1 จุดเริ่มถนน AUS-01 และ AUS-02 และสถานีต้นทางโมโนเรลสาย Northwest", "Mine North of F1", "S"],
+  "Western Environmental Observatory": ["ตะวันตกเฉียงใต้ของทวีป ทางตะวันตกของ Smoke Hill Mine (เหมืองนี้อยู่ทางเหนือของ The Government's Base)", "Smoke Hill Mine", "W"],
+  "Northern Environmental Observatory": ["ทางตะวันตกของ Mine North of Tar Lake ถนน AUS-02 มีทางแยกมาที่นี่", "Mine North of Tar Lake", "W"],
+  "F2 South Distribution Center": ["ปลายทางของถนน AUS-02 ต้นทางของ AUS-03 และเป็นสถานีของโมโนเรลสาย Northwest", null, null],
+  "Heartman's Lab": ["มี Heartman's Spring อยู่ในอาคารสีขาว และเป็นที่อยู่ของ Hydrologist", "Heartman's Spring", "C"],
+  "The Motherhood": ["ทะเลทรายตะวันออกเฉียงเหนือ ทางตะวันออกเฉียงใต้ของ Northeastern Mine มี Miracle Spring อยู่ด้านนอกฝั่งตะวันตก", "Northeastern Mine", "SE"],
+  "East Fort Knot (F4)": ["ทางตะวันออกเฉียงใต้ของ Savanna Mine ปลายทางถนน AUS-03 ต้นทาง AUS-05 และเป็นสถานีโมโนเรลสาย East Coast", "Savanna Mine", "SE"],
+  "F5 East Distribution Center": ["ใต้เทือกเขาหิมะ ปลายทางของถนน AUS-01 และเป็นสถานีโมโนเรลสาย Trans-Crater", null, null],
+  "Eastern Environmental Observatory": ["เขตภูเขา ทางตะวันตกของ Clairvoyant Spring", "Clairvoyant Spring", "W"],
+  "South Fort Knot (F6)": ["ชายฝั่งตะวันออกเฉียงใต้ ทางใต้ของ Mine North of F6 ปลายทาง AUS-05 ต้นทาง AUS-06 และปลายทางโมโนเรลสาย East Coast", "Mine North of F6", "S"],
+  "Southern Environmental Observatory": ["ทางเหนือของ South Edge Mine ถนน AUS-06 มีทางแยกขึ้นมาที่นี่", "South Edge Mine", "N"],
+  "F7 North Distribution Center": ["ปลายทางของถนน AUS-06", null, null],
+  "F8 Terminal Fort Knot": ["ปลายทางของถนน AUS-07 ที่เลียบชายฝั่งตะวันตกเฉียงใต้ และสถานีต้นทางโมโนเรลสาย Trans-Crater", null, null]
+};
 const PB_N = 20; // จำนวน Post Box ตามเช็กลิสต์ของ Wand
 const DK_N = 29; // จำนวน Dock ของ DHV Magellan ในออสเตรเลีย ตามเช็กลิสต์ของ Wand
 // โมโนเรล: [ชื่อสาย, ชื่อไทย, สถานี [ชื่อ, รหัสช่วงถัดไป, จำนวน Tracklayer], หมายเหตุ]
@@ -271,7 +288,7 @@ const facView = () => {
   const rows = FAC.map((f, i) => [f, i]).filter(([f, i]) => (flt === "all" || (flt === "opt" && f[4]) || (flt === "left" && stars(i) < 5) || f[1] === flt) && (!q || f.join(" ").toLowerCase().includes(q.toLowerCase())));
   return chipBar([["all", "ทั้งหมด"], ["เม็กซิโก", "เม็กซิโก"], ["ออสเตรเลีย", "ออสเตรเลีย"], ["opt", "ทางเลือก"], ["left", "ยังไม่ถึง 5 ดาว"]]) +
     `<input type="search" id="wq" value="${esc(q)}" placeholder="ค้นหาสถานที่หรือรางวัล" aria-label="ค้นหาสถานที่">` +
-    `<div class="wfac">${rows.length ? rows.map(([[name, reg, how, rw, opt], i]) => `<article><div class="wh"><h3>${esc(name)}</h3><span class="wreg">${esc(reg)}${opt ? " · ทางเลือก" : ""}</span></div><p>${esc(how)}</p>
+    `<p class="mute">สถานที่หลัก 13 แห่งในออสเตรเลียมีข้อมูลที่ตั้งเทียบกับเหมือง บ่อน้ำร้อน ถนน และโมโนเรลรอบตัว เข็มทิศบอกทิศของสถานที่เทียบกับจุดสังเกต รายชื่อ Facility ของ Wand ยังมี F8 Delivery Depot อีกแห่งซึ่งไม่มีในรายการ 42 แห่งนี้ และยังไม่มีคู่มือบรรยายที่ตั้ง</p><div class="wfac">${rows.length ? rows.map(([[name, reg, how, rw, opt], i]) => `<article><div class="wh"><h3>${esc(name)}</h3><span class="wreg">${esc(reg)}${opt ? " · ทางเลือก" : ""}</span></div><p>${esc(how)}</p>${LOC[name] ? `<div class="floc"><span><b>ที่ตั้ง:</b> ${esc(LOC[name][0])}</span>${LOC[name][1] ? compass([LOC[name][1], LOC[name][2]]) : ""}</div>` : ""}
 <div class="wstar" role="group" aria-label="ระดับการเชื่อมต่อ ${esc(name)}">${[0, 1, 2, 3, 4, 5].map(s => `<button type="button" data-fac="${i}" data-s="${s}" aria-pressed="${stars(i) === s}" aria-label="${s === 0 ? "ยังไม่เชื่อม" : s + " ดาว"}">${s === 0 ? "–" : s}</button>`).join("")}</div>
 <details><summary>รางวัลแต่ละระดับ</summary><ol>${rw.map((r, k) => `<li class="${stars(i) > k ? "got" : ""}">${esc(r)}</li>`).join("")}</ol></details></article>`).join("") : `<p class="empty">ไม่พบสถานที่ที่ตรงกับเงื่อนไข</p>`}</div>`;
 };
