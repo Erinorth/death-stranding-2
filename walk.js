@@ -170,6 +170,20 @@ const HS = [
   ["Recharging Spring", "ทางเหนือของ BPAS (ตะวันออกเฉียงเหนือของ The Adventurer)", "ชาร์จแบตเตอรี่ของแซม", 1, "Eucalyptus Leaves (สแตมินาฟื้นเร็วขึ้น)", ""],
   ["Tar Spring", "ทางเหนือของ South Fort Knot (F6)", "BT ตรวจจับแซมได้ยากขึ้น", 1, "Sweet Flag Leaves", "Beebom: ทางใต้ของ The Tar Therapist"]
 ];
+// ทิศของบ่อเทียบกับจุดสังเกตที่ใกล้ที่สุด (ตามคำบรรยายของ GameRant) เรียงตาม HS — C = อยู่ภายในจุดสังเกต
+const POS = [["The Motherhood", "W"], ["Heartman's Lab", "C"], ["The Dowser", "NE"], ["Animal Shelter", "N"], ["The Lone Commander", "NE"], ["The Aeronautical Engineer", "N"], ["Eastern Environmental Observatory", "E"], ["BPAS", "N"], ["South Fort Knot (F6)", "N"]];
+const DIR = { N: ["เหนือ", -90], NE: ["ตะวันออกเฉียงเหนือ", -45], E: ["ตะวันออก", 0], W: ["ตะวันตก", 180], C: ["ภายใน", 0] };
+const compass = ([lm, d]) => {
+  const [th, deg] = DIR[d], r = d === "C" ? 0 : 25, a = deg * Math.PI / 180, x = 44 + r * Math.cos(a), y = 44 + r * Math.sin(a);
+  return `<svg class="cmp" viewBox="0 0 88 88" role="img" aria-label="${esc(d === "C" ? "อยู่ภายใน " + lm : "อยู่ทิศ" + th + "ของ " + lm)}">
+<circle cx="44" cy="44" r="36" fill="var(--deep)" stroke="var(--line)" stroke-width="2"/>
+<path d="M44 4 l4 9 h-8z" fill="var(--mute)"/><text x="44" y="24" text-anchor="middle" font-size="10" fill="var(--mute)">N</text>
+${r ? `<line x1="44" y1="44" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--sand)" stroke-width="2" stroke-dasharray="3 3"/>` : ""}
+<rect x="38" y="38" width="12" height="12" rx="2" fill="var(--sand)"/>
+<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r ? 7 : 5}" fill="var(--coral)"/>
+<path d="M${(x - 4).toFixed(1)} ${(y - 9).toFixed(1)} q-3 -4 0 -8 M${(x + 3).toFixed(1)} ${(y - 9).toFixed(1)} q-3 -4 0 -8" stroke="#fff" stroke-opacity=".7" fill="none" stroke-width="1.5"/>
+</svg>`;
+};
 const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน", B: "ทองแดง" };
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
@@ -237,7 +251,9 @@ const hsView = () => `
 <li><i>3</i><div>คุยกับ Hydrologist ที่ Heartman's Lab จะได้ข้อมูล Hot Spring Digger ใน PCC Lv2</div></li>
 <li><i>4</i><div>ดูตำแหน่งจุดขุดจาก Aid Request ในแผนที่ แล้วสร้าง Digger ด้วย PCC Lv2 เสียงบี๊บจะดังขึ้นเมื่อมาถูกทาง ขุดเสร็จแล้วกลับไปหา Hydrologist เพื่อรับรางวัล</div></li>
 </ol>
-<div class="wlist">${HS.map(([n, loc, fx, dug, rw, alt], i) => `<label class="wrow" for="hs${i}"><input type="checkbox" id="hs${i}" data-hs="${i}" ${st.hs.includes(i) ? "checked" : ""}><span><b>${esc(n)}</b>${dug ? "" : ` <b class="ton">มีอยู่แล้ว</b>`}<small>${esc(loc)}</small><em>ผล: ${esc(fx)}${rw !== "–" ? ` · รางวัล: ${esc(rw)}` : ""}</em>${alt ? `<small>อีกแหล่งระบุ: ${esc(alt)}</small>` : ""}</span></label>`).join("")}</div>
+<h3>ตำแหน่งบ่อน้ำร้อน</h3>
+<p>เข็มทิศแต่ละอันแสดงทิศของบ่อ (จุดสีแดง) เทียบกับสถานที่ใกล้ที่สุด (สี่เหลี่ยมสีทราย) ตามที่คู่มือบรรยายไว้ ไม่ใช่แผนที่ตามสเกล ถ้าต้องการตำแหน่งแม่นยำ เปิด <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่แบบโต้ตอบของ Wand</a> แล้วเลือกหมวด Hot Spring (มีหมุดครบ 9 จุด) หรือดูจากหมุด Aid Request ในแผนที่ของเกม</p>
+<div class="wlist">${HS.map(([n, loc, fx, dug, rw, alt], i) => `<label class="wrow whs" for="hs${i}"><input type="checkbox" id="hs${i}" data-hs="${i}" ${st.hs.includes(i) ? "checked" : ""}><span><b>${esc(n)}</b>${dug ? "" : ` <b class="ton">มีอยู่แล้ว</b>`}<small>${esc(loc)}</small><em>ผล: ${esc(fx)}${rw !== "–" ? ` · รางวัล: ${esc(rw)}` : ""}</em>${alt ? `<small>อีกแหล่งระบุ: ${esc(alt)}</small>` : ""}</span>${compass(POS[i])}</label>`).join("")}</div>
 <h3>ระบบของบ่อน้ำร้อน</h3>
 <ul class="wtips">
 <li><b>Spring Jump:</b> กด □ ในบ่อเพื่อเปิดแผนที่ แล้ววาร์ปไปบ่ออื่นที่ปลดล็อกแล้ว (ใช้ได้เฉพาะระหว่างบ่อ และพกสินค้าไปไม่ได้)</li>
