@@ -172,12 +172,40 @@ const HS = [
 ];
 // ทิศของบ่อเทียบกับจุดสังเกตที่ใกล้ที่สุด (ตามคำบรรยายของ GameRant) เรียงตาม HS — C = อยู่ภายในจุดสังเกต
 const POS = [["The Motherhood", "W"], ["Heartman's Lab", "C"], ["The Dowser", "NE"], ["Animal Shelter", "N"], ["The Lone Commander", "NE"], ["The Aeronautical Engineer", "N"], ["Eastern Environmental Observatory", "E"], ["BPAS", "N"], ["South Fort Knot (F6)", "N"]];
-const DIR = { N: ["เหนือ", -90], NE: ["ตะวันออกเฉียงเหนือ", -45], E: ["ตะวันออก", 0], W: ["ตะวันตก", 180], C: ["ภายใน", 0] };
+const DIR = { N: ["เหนือ", -90], NE: ["ตะวันออกเฉียงเหนือ", -45], E: ["ตะวันออก", 0], SE: ["ตะวันออกเฉียงใต้", 45], S: ["ใต้", 90], SW: ["ตะวันตกเฉียงใต้", 135], W: ["ตะวันตก", 180], NW: ["ตะวันตกเฉียงเหนือ", -135], C: ["ภายใน", 0] };
+// เหมือง: [ชื่อ, วัสดุ, ขนาด, ที่ตั้ง, ค่าใช้งาน Lv1, สายโมโนเรล, จุดสังเกต, ทิศ] — แหล่ง: PowerPyx, GameRant (เรียงตามลำดับที่ซ่อมได้ในเนื้อเรื่องของ PowerPyx)
+const MINES = [
+  ["Smoke Hill Mine", "Ceramics", "เล็ก", "เหนือ The Government's Base และตะวันออกของ Western Environmental Observatory · ซ่อมใน Sub Order 104", "800 CC → Ceramics 960", "", "The Government's Base", "N"],
+  ["Mine North of F1", "Special Alloys", "ใหญ่", "ชายฝั่งตะวันตก เหนือ West Fort Knot (F1) เล็กน้อย · ซ่อมใน Main Order 013", "2,000 CC → Special Alloys 4,800", "สายตะวันตก", "West Fort Knot (F1)", "N"],
+  ["Mine North of Tar Lake", "Ceramics", "ใหญ่", "ตะวันออกของ Northern Environmental Observatory · ซ่อมได้ช่วงเจอ The Dowser (MO 021)", "1,600 CC → Ceramics 3,200", "สายกลาง", "Northern Environmental Observatory", "E"],
+  ["Twin Valley Mine", "Chemicals", "เล็ก", "อยู่ในแคมป์ศัตรู ตามถนนไปทางตะวันออกจาก F2 South Distribution Center เลย Auto-Paver 03-04", "1,200 CC → Chemicals 720", "", "F2 South Distribution Center", "E"],
+  ["Mine Near F3 Crater", "Resins", "ใหญ่", "ฝั่งตะวันตกของคาบสมุทรยาว ทางตะวันตกของทะเลสาบปล่องภูเขาไฟริมชายฝั่งเหนือ", "1,000 CC → Resins 3,200", "สายตะวันตก", "F3 Crater", "W"],
+  ["Northeastern Mine", "Metals", "ใหญ่", "ขอบเหนือของโอเอซิสในทะเลทรายตะวันออกเฉียงเหนือ ตะวันตกเฉียงเหนือของ The Motherhood", "1,200 CC → Metals 4,800", "สายตะวันออก", "The Motherhood", "NW"],
+  ["Savanna Mine", "Special Alloys", "เล็ก", "เกาะเล็กฝั่งตะวันออก ระหว่างทะเลทรายเหนือกับภูเขาใต้ ใกล้ The Ghost Hunter และ East Fort Knot", "900 CC → Special Alloys 2,400", "", "The Ghost Hunter", "NE"],
+  ["Mine North of F6", "Resins", "ใหญ่", "ชายฝั่งตะวันออกเฉียงใต้ ตามโมโนเรลลงใต้จาก East Fort Knot หรือเดินลงใต้จาก The Tar Therapist", "1,000 CC → Resins 3,840 (ราคาที่ Lv2)", "สายตะวันออก", "The Tar Therapist", "S"],
+  ["South Edge Mine", "Metals", "เล็ก", "ใต้ Southern Environmental Observatory หรือตามถนนไปตะวันตกเฉียงใต้จาก South Fort Knot · มักได้ช่วงท้ายเกม", "600 CC → Metals 1,200", "", "Southern Environmental Observatory", "S"]
+];
+// ถนน: [รหัส, จำนวน Auto-Paver, เส้นทาง, หมายเหตุ] — แหล่ง: VideoGamer, GameRant
+const ROADS = [
+  ["AUS-HIGHWAY-01", "11", "จากขอบตะวันออกเฉียงใต้ของ West Fort Knot (F1) ไปทางตะวันออกถึง F5 East Distribution Center ใต้เทือกเขาหิมะ", "สร้างได้ตั้งแต่ขึ้นฝั่งออสเตรเลีย ยกเว้นช่วงปลายใกล้ F5 (Paver 01-09 และ 01-10) ที่ต้องรอปลายตอนที่ 8"],
+  ["AUS-HIGHWAY-02", "11", "จาก West Fort Knot ไปตะวันออกถึง Rainbow Valley ขึ้นเหนือผ่าน Animal Shelter แยกไป Northern Environmental Observatory และ F2 South Distribution Center", ""],
+  ["AUS-HIGHWAY-03", "14", "ถนนยาวที่สุด พาดผ่านครึ่งเหนือของทวีป จาก F2 South Distribution Center ผ่าน The Data Scientist และ Savanna Mine ไปถึง East Fort Knot (F4)", "VideoGamer บอกว่าผ่าน Heartman's Lab ส่วน GameRant บอกว่าผ่าน Twin Valley Mine"],
+  ["AUS-HIGHWAY-04", "5", "สายแยกจาก AUS-03 ใกล้ The Data Scientist (Paver 03-08) ขึ้นเหนือผ่าน The Pioneer ไปสุดที่ Northeastern Mine", ""],
+  ["AUS-HIGHWAY-05", "7 หรือ 12", "จาก East Fort Knot (F4) ลงไปตามชายฝั่งตะวันออกเฉียงใต้ถึง South Fort Knot (F6)", "VideoGamer นับได้ 7 ตัว GameRant นับได้ 12 ตัว"],
+  ["AUS-HIGHWAY-06", "6", "จาก South Fort Knot ไปทางตะวันตก แยกขึ้นเหนือไป Southern Environmental Observatory แล้วต่อไป F7 North Distribution Center", ""],
+  ["AUS-HIGHWAY-07", "3", "สายแยกจาก AUS-06 เลียบชายฝั่งไปตะวันตกเฉียงใต้ถึง Terminal Fort Knot (F8)", "สายที่มี Auto-Paver น้อยที่สุด"]
+];
+// โมโนเรล: [ชื่อสาย (PowerPyx), ชื่อในคู่มือ Steam, เหมืองบนเส้นทาง, หมายเหตุ]
+const RAILS = [
+  ["สายตะวันตก (West)", "Northwest Line", "Mine North of F1, Mine Near F3 Crater", "ง่ายที่สุด เพราะได้ซ่อมบางส่วนไปแล้วใน Main Order 013 · เหมาะกับถ้วย Rail Restorer"],
+  ["สายกลาง (Central)", "Trans-Crater Line", "Mine North of Tar Lake", ""],
+  ["สายตะวันออก (East)", "East Coast Line", "Northeastern Mine, Mine North of F6", ""]
+];
 const compass = ([lm, d]) => {
-  const [th, deg] = DIR[d], r = d === "C" ? 0 : 25, a = deg * Math.PI / 180, x = 44 + r * Math.cos(a), y = 44 + r * Math.sin(a);
+  const [th, deg] = DIR[d], r = d === "C" ? 0 : 22, a = deg * Math.PI / 180, x = 44 + r * Math.cos(a), y = 44 + r * Math.sin(a);
   return `<svg class="cmp" viewBox="0 0 88 88" role="img" aria-label="${esc(d === "C" ? "อยู่ภายใน " + lm : "อยู่ทิศ" + th + "ของ " + lm)}">
 <circle cx="44" cy="44" r="36" fill="var(--deep)" stroke="var(--line)" stroke-width="2"/>
-<path d="M44 4 l4 9 h-8z" fill="var(--mute)"/><text x="44" y="24" text-anchor="middle" font-size="10" fill="var(--mute)">N</text>
+<path d="M44 4 l4 9 h-8z" fill="var(--mute)"/><text x="53" y="13" font-size="10" fill="var(--mute)">N</text>
 ${r ? `<line x1="44" y1="44" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--sand)" stroke-width="2" stroke-dasharray="3 3"/>` : ""}
 <rect x="38" y="38" width="12" height="12" rx="2" fill="var(--sand)"/>
 <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r ? 7 : 5}" fill="var(--coral)"/>
@@ -188,11 +216,11 @@ const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน",
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [] } } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [] } } };
 let st = load(), view = "road", flt = "all";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
 const stars = i => +(st.fac[i] || 0);
-const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"]];
+const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"]];
 const sum = () => {
   const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
   const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length]];
@@ -264,9 +292,23 @@ const hsView = () => `
 </ul>
 <h3>แล้ว Memory Chip ล่ะ</h3>
 <p>Memory Chip เป็นของสะสมของ <b>ภาค 1</b> มีทั้งหมด 56 ชิ้น เก็บครบได้ถ้วย Fount of Knowledge ส่วนภาค 2 ไม่มีถ้วยรางวัลเกี่ยวกับ Memory Chip ในรายการ 55 ใบ และเรายังไม่พบคู่มือที่เชื่อถือได้ที่ยืนยันว่ามีของสะสมนี้ จึงยังไม่ใส่รายการตำแหน่งไว้ ของที่ต้องเก็บให้ครบในภาค 2 คือระดับการเชื่อมต่อ 5 ดาวของสถานที่ทั้ง 42 แห่ง</p>`;
+const chk = (k, i, title, badge, lines, cmp) => `<label class="wrow${cmp ? " whs" : ""}" for="${k}${i}"><input type="checkbox" id="${k}${i}" data-k="${k}" data-i="${i}" ${st[k].includes(i) ? "checked" : ""}><span><b>${esc(title)}</b>${badge ? ` <b class="ton">${esc(badge)}</b>` : ""}${lines.filter(Boolean).map(([c, t]) => `<${c}>${esc(t)}</${c}>`).join("")}</span>${cmp || ""}</label>`;
+const infView = () => `
+<p>โครงสร้างพื้นฐานทั้งหมดอยู่ใน<b>ออสเตรเลีย</b> (เม็กซิโกไม่มี) ใช้หลักเดียวกันคือ เทวัสดุลงไปจนครบ แล้วมันจะสร้างตัวเอง ผู้เล่นคนอื่นช่วยเทวัสดุได้เมื่อจุดนั้นอยู่ในเครือข่าย ตำแหน่งแม่นยำดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> (หมวด Mines, Auto-Pavers, Tracklayer)</p>
+<h3>เหมือง 9 แห่ง</h3>
+<p class="mute">ซ่อมแล้วเหมืองจะแลก Chiral Crystal (CC) เป็นวัสดุจำนวนมาก อัปเกรดเพิ่มได้อีก 2 ครั้งเพื่อให้ได้วัสดุมากขึ้นและทนขึ้น เหมืองจะเสื่อมจาก Timefall และภัยธรรมชาติ ซ่อมครบ 3 แห่งได้ถ้วย Dig, Dig, Dig! เข็มทิศบอกทิศของเหมืองเทียบกับจุดสังเกต</p>
+<div class="wlist">${MINES.map(([n, mat, size, loc, cost, line, lm, d], i) => chk("mn", i, n, `${mat} · ${size}`, [["small", loc], ["em", `ค่าใช้งาน: ${cost}${line ? ` · อยู่บนโมโนเรล${line}` : ""}`]], compass([lm, d]))).join("")}</div>
+<h3>ถนน Auto-Paver 7 สาย</h3>
+<p class="mute">Auto-Paver คือจุดเทวัสดุ (Chiral Crystal, Metals, Ceramics) ครบแล้วถนนช่วงนั้นสร้างทันที เจอแล้วจะถูกปักบนแผนที่ถาวร สิ่งก่อสร้างที่ขวางแนวถนนจะถูกรื้อ (ได้ไลก์ชดเชย) แถบกลางถนนทำให้รถไม่เสียแบต ถนนเสื่อมจากการใช้งานและ Timefall ซ่อมด้วยวัสดุชุดเดิม สร้างครบ 1 ช่วงได้ถ้วย Road Restorer · หลังเชื่อม East Fort Knot (F4) อัปเกรดถนนเป็น Lv2 ได้</p>
+<div class="wlist">${ROADS.map(([id, n, route, note], i) => chk("rd", i, id, `${n} Paver`, [["small", route], note && ["em", note]])).join("")}</div>
+<p class="mute">จำนวน Auto-Paver รวมแต่ละแหล่งไม่ตรงกัน (53 หรือ 57) แผนที่ Wand นับได้ 57 จุด</p>
+<h3>โมโนเรล 3 สาย</h3>
+<p class="mute">ซ่อมด้วย Tracklayer (เสาดำสูงมีไฟสีฟ้าบนยอด มองเห็นได้จากไกล) ทั้งแผนที่มี 33 ต้น เทวัสดุ Chiral Crystal, Resins และ Special Alloys ลงไปจนครบ รางช่วงนั้นจะซ่อมตัวเอง Tracklayer จะไม่ขึ้นบนแผนที่จนกว่าจะเจอ ลองหาตามขอบแผนที่ และเมื่อเจอต้นหนึ่งมักเห็นต้นถัดไปอยู่ไกล ๆ ซ่อมครบ 1 สายได้ถ้วย Rail Restorer ซึ่งต้องซ่อมเหมืองบนเส้นทางด้วย</p>
+<div class="wlist">${RAILS.map(([n, alt, mines, note], i) => chk("ml", i, n, alt, [["small", `เหมืองบนเส้นทาง: ${mines}`], note && ["em", note]])).join("")}</div>
+<p class="mute">PowerPyx เรียกสายเป็น ตะวันตก กลาง ตะวันออก ส่วนคู่มือบน Steam เรียก Northwest, Trans-Crater และ East Coast การจับคู่ชื่อนี้อนุมานจากเหมืองที่สายผ่าน ยังไม่มีแหล่งยืนยัน และยังไม่มีคู่มือที่บอกตำแหน่ง Tracklayer ทีละต้นที่เราเข้าถึงได้</p>`;
 const draw = () => {
   $("wtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
-  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : trView();
+  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : trView();
   sum();
 };
 $("wtabs").innerHTML = VIEWS.map(([k, l]) => `<button type="button" role="tab" data-v="${k}" aria-selected="false">${l}</button>`).join("");
@@ -275,6 +317,7 @@ $("wpane").addEventListener("change", e => {
   const t = e.target;
   if (t.dataset.mo) { const n = +t.dataset.mo; st = { ...st, mo: t.checked ? [...st.mo, n] : st.mo.filter(x => x !== n) } }
   if (t.dataset.tr) { const n = +t.dataset.tr; st = { ...st, tr: t.checked ? [...st.tr, n] : st.tr.filter(x => x !== n) } }
+  if (t.dataset.k) { const k = t.dataset.k, n = +t.dataset.i; st = { ...st, [k]: t.checked ? [...st[k], n] : st[k].filter(x => x !== n) } }
   if (t.dataset.hs) { const n = +t.dataset.hs; st = { ...st, hs: t.checked ? [...st.hs, n] : st.hs.filter(x => x !== n) } }
   save(); sum();
 });
@@ -287,7 +330,7 @@ $("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p 
 let armed = false;
 $("wreset").addEventListener("click", () => {
   if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
-  armed = false; st = { mo: [], fac: {}, tr: [], hs: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
 });
 draw();
 }
