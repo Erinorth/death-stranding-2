@@ -185,16 +185,20 @@ const MINES = [
   ["Mine North of F6", "Resins", "ใหญ่", "ชายฝั่งตะวันออกเฉียงใต้ ตามโมโนเรลลงใต้จาก East Fort Knot หรือเดินลงใต้จาก The Tar Therapist", "1,000 CC → Resins 3,840 (ราคาที่ Lv2)", " East Coast", "The Tar Therapist", "S"],
   ["South Edge Mine", "Metals", "เล็ก", "ใต้ Southern Environmental Observatory หรือตามถนนไปตะวันตกเฉียงใต้จาก South Fort Knot · มักได้ช่วงท้ายเกม", "600 CC → Metals 1,200", "", "Southern Environmental Observatory", "S"]
 ];
-// ถนน: [รหัส, จำนวน Auto-Paver, เส้นทาง, หมายเหตุ] — แหล่ง: VideoGamer, GameRant
+// ถนน: [เลขสาย, จำนวน Auto-Paver, ต้นทาง, ผ่าน, ปลายทาง] — รหัสและจำนวนจากรายการของ Wand (57 จุด) เส้นทางจาก VideoGamer และ GameRant
 const ROADS = [
-  ["AUS-HIGHWAY-01", "11", "จากขอบตะวันออกเฉียงใต้ของ West Fort Knot (F1) ไปทางตะวันออกถึง F5 East Distribution Center ใต้เทือกเขาหิมะ", "สร้างได้ตั้งแต่ขึ้นฝั่งออสเตรเลีย ยกเว้นช่วงปลายใกล้ F5 (Paver 01-09 และ 01-10) ที่ต้องรอปลายตอนที่ 8"],
-  ["AUS-HIGHWAY-02", "11", "จาก West Fort Knot ไปตะวันออกถึง Rainbow Valley ขึ้นเหนือผ่าน Animal Shelter แยกไป Northern Environmental Observatory และ F2 South Distribution Center", ""],
-  ["AUS-HIGHWAY-03", "14", "ถนนยาวที่สุด พาดผ่านครึ่งเหนือของทวีป จาก F2 South Distribution Center ผ่าน The Data Scientist และ Savanna Mine ไปถึง East Fort Knot (F4)", "VideoGamer บอกว่าผ่าน Heartman's Lab ส่วน GameRant บอกว่าผ่าน Twin Valley Mine"],
-  ["AUS-HIGHWAY-04", "5", "สายแยกจาก AUS-03 ใกล้ The Data Scientist (Paver 03-08) ขึ้นเหนือผ่าน The Pioneer ไปสุดที่ Northeastern Mine", ""],
-  ["AUS-HIGHWAY-05", "7 หรือ 12", "จาก East Fort Knot (F4) ลงไปตามชายฝั่งตะวันออกเฉียงใต้ถึง South Fort Knot (F6)", "VideoGamer นับได้ 7 ตัว GameRant นับได้ 12 ตัว"],
-  ["AUS-HIGHWAY-06", "6", "จาก South Fort Knot ไปทางตะวันตก แยกขึ้นเหนือไป Southern Environmental Observatory แล้วต่อไป F7 North Distribution Center", ""],
-  ["AUS-HIGHWAY-07", "3", "สายแยกจาก AUS-06 เลียบชายฝั่งไปตะวันตกเฉียงใต้ถึง Terminal Fort Knot (F8)", "สายที่มี Auto-Paver น้อยที่สุด"]
+  ["01", 11, "West Fort Knot (F1) ขอบตะวันออกเฉียงใต้", "", "F5 East Distribution Center (ใต้เทือกเขาหิมะ)"],
+  ["02", 11, "West Fort Knot (F1) มุมตะวันออกเฉียงเหนือ", "Rainbow Valley, Animal Shelter และแยกไป Northern Environmental Observatory", "F2 South Distribution Center"],
+  ["03", 14, "F2 South Distribution Center", "Twin Valley Mine, The Data Scientist, Savanna Mine", "East Fort Knot (F4)"],
+  ["04", 5, "จุดแยกที่ Paver 03-08 ใกล้ The Data Scientist", "The Pioneer", "Northeastern Mine"],
+  ["05", 7, "East Fort Knot (F4)", "ชายฝั่งตะวันออกเฉียงใต้", "South Fort Knot (F6)"],
+  ["06", 6, "South Fort Knot (F6)", "Southern Environmental Observatory", "F7 North Distribution Center"],
+  ["07", 3, "สายแยกจาก AUS-06", "ชายฝั่งตะวันตกเฉียงใต้", "Terminal Fort Knot (F8)"]
 ];
+// Paver ที่คู่มือระบุตำแหน่งหรือเงื่อนไขไว้
+const PNOTE = { "01-09": "ช่วงตะวันตกของ F5 ปลดล็อกปลายตอนที่ 8", "01-10": "ช่วงตะวันตกของ F5 ปลดล็อกปลายตอนที่ 8", "03-04": "Twin Valley Mine อยู่ถัดจากจุดนี้", "03-08": "ใกล้ The Data Scientist จุดแยกไป AUS‑04" };
+const apCodes = ([h, n]) => Array.from({ length: n }, (_, k) => `${h}-${String(k + 1).padStart(2, "0")}`);
+const AP_ALL = ROADS.flatMap(apCodes);
 // โมโนเรล: [ชื่อสาย, ชื่อไทย, สถานี [ชื่อ, รหัสช่วงถัดไป, จำนวน Tracklayer], หมายเหตุ]
 // แหล่ง: คู่มือ Steam "100% Completion Milestones Guide" — Tracklayer เรียงตามช่วงระหว่างสถานี
 const RAILS = [
@@ -219,14 +223,14 @@ const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน",
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [] } } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [] } } };
 let st = load(), view = "road", flt = "all";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
 const stars = i => +(st.fac[i] || 0);
 const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"]];
 const sum = () => {
   const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
-  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length]];
+  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length]];
   $("wsum").innerHTML = items.map(([l, n, t]) => `<div><small>${l}</small><strong>${n}<span>/${t}</span></strong><span class="wb"><i style="width:${n / t * 100}%"></i></span></div>`).join("");
 };
 const chipBar = list => `<div class="wchips">${list.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === flt}">${l}</button>`).join("")}</div>`;
@@ -303,8 +307,8 @@ const infView = () => `
 <div class="wlist">${MINES.map(([n, mat, size, loc, cost, line, lm, d], i) => chk("mn", i, n, `${mat} · ${size}`, [["small", loc], ["em", `ค่าใช้งาน: ${cost}${line ? ` · อยู่บนโมโนเรลสาย${line}` : ""}`]], compass([lm, d]))).join("")}</div>
 <h3>ถนน Auto-Paver 7 สาย</h3>
 <p class="mute">Auto-Paver คือจุดเทวัสดุ (Chiral Crystal, Metals, Ceramics) ครบแล้วถนนช่วงนั้นสร้างทันที เจอแล้วจะถูกปักบนแผนที่ถาวร สิ่งก่อสร้างที่ขวางแนวถนนจะถูกรื้อ (ได้ไลก์ชดเชย) แถบกลางถนนทำให้รถไม่เสียแบต ถนนเสื่อมจากการใช้งานและ Timefall ซ่อมด้วยวัสดุชุดเดิม สร้างครบ 1 ช่วงได้ถ้วย Road Restorer · หลังเชื่อม East Fort Knot (F4) อัปเกรดถนนเป็น Lv2 ได้</p>
-<div class="wlist">${ROADS.map(([id, n, route, note], i) => chk("rd", i, id, `${n} Paver`, [["small", route], note && ["em", note]])).join("")}</div>
-<p class="mute">จำนวน Auto-Paver รวมแต่ละแหล่งไม่ตรงกัน (53 หรือ 57) แผนที่ Wand นับได้ 57 จุด</p>
+<p class="mute">ทั้งหมด ${AP_ALL.length} จุด รหัสบนเครื่อง (เช่น AUS-HIGHWAY-03-08) ตรงกับในแผนผัง หมายเลขเรียงตามแนวถนนจากต้นทางไปปลายทาง จุดที่มีข้อความกำกับคือจุดที่คู่มือระบุตำแหน่งไว้ ส่วนจุดอื่นดูตำแหน่งแม่นยำได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Auto-Pavers</p>
+<div class="rails">${ROADS.map(r => { const [h, n, from, via, to] = r, codes = apCodes(r), done = codes.filter(c => st.ap.includes(c)).length; return `<article class="rail${done === n ? " full" : ""}" data-road="${h}"><div class="wh"><h3>AUS-HIGHWAY-${h}</h3><span class="wreg">สร้างแล้ว <b data-rc>${done}</b>/${n}</span></div>${via ? `<p>ผ่าน ${esc(via)}</p>` : ""}<ol class="rl"><li class="rs"><b>${esc(from)}</b></li><li class="rg"><div>${codes.map(c => `<label class="tl${PNOTE[c] ? " tln" : ""}" for="ap-${c}"><input type="checkbox" id="ap-${c}" data-ap="${c}" ${st.ap.includes(c) ? "checked" : ""}><span>${c}${PNOTE[c] ? `<small>${esc(PNOTE[c])}</small>` : ""}</span></label>`).join("")}</div></li><li class="rs"><b>${esc(to)}</b></li></ol></article>` }).join("")}</div>
 <h3>โมโนเรล 3 สาย</h3>
 <p class="mute">ซ่อมด้วย Tracklayer (เสาดำสูงมีไฟสีฟ้าบนยอด มองเห็นได้จากไกล) ทั้งแผนที่มี 33 ต้น เทวัสดุ Chiral Crystal, Resins และ Special Alloys ลงไปจนครบ รางช่วงนั้นจะซ่อมตัวเอง Tracklayer จะไม่ขึ้นบนแผนที่จนกว่าจะเจอ ลองหาตามขอบแผนที่ และเมื่อเจอต้นหนึ่งมักเห็นต้นถัดไปอยู่ไกล ๆ ซ่อมครบ 1 สายได้ถ้วย Rail Restorer ซึ่งต้องซ่อมเหมืองบนเส้นทางด้วย</p>
 <p class="mute">แผนผังด้านล่างเรียงสถานีตามแนวราง Tracklayer แต่ละต้นอยู่ในช่วงระหว่างสถานีสองแห่งที่ขนาบอยู่ รหัสบนเสา (เช่น AUS-RAIL-NW02-03) ตรงกับในแผนผัง กดที่รหัสเพื่อติ๊กว่าซ่อมแล้ว ตำแหน่งแม่นยำของแต่ละต้นดูจาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Tracklayer</p>
@@ -326,6 +330,11 @@ $("wpane").addEventListener("change", e => {
     const r = RAILS.find(x => tlCodes(x).includes(c)), codes = tlCodes(r), done = codes.filter(x => st.tl.includes(x)).length, art = t.closest(".rail");
     art.querySelector("[data-rc]").textContent = done; art.classList.toggle("full", done === codes.length);
   }
+  if (t.dataset.ap) {
+    const c = t.dataset.ap; st = { ...st, ap: t.checked ? [...st.ap, c] : st.ap.filter(x => x !== c) };
+    const art = t.closest(".rail"), r = ROADS.find(x => x[0] === art.dataset.road), done = apCodes(r).filter(x => st.ap.includes(x)).length;
+    art.querySelector("[data-rc]").textContent = done; art.classList.toggle("full", done === r[1]);
+  }
   if (t.dataset.k) { const k = t.dataset.k, n = +t.dataset.i; st = { ...st, [k]: t.checked ? [...st[k], n] : st[k].filter(x => x !== n) } }
   if (t.dataset.hs) { const n = +t.dataset.hs; st = { ...st, hs: t.checked ? [...st.hs, n] : st.hs.filter(x => x !== n) } }
   save(); sum();
@@ -339,7 +348,7 @@ $("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p 
 let armed = false;
 $("wreset").addEventListener("click", () => {
   if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
-  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
 });
 draw();
 }
