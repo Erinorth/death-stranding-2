@@ -257,6 +257,7 @@ const CR = [
   [88, "Safe House", "สร้างบ้านพักริมถนน", "พอร์เตอร์ในพื้นที่", "ตะวันออกของเทอร์มินัล The Data Scientist", "The Data Scientist", "E"]
 ];
 const AID = window.AID || [];
+const SUBS = window.SUBS || [];
 const ATY = { R: "ตามหาของ", S: "สร้าง", E: "กำจัดศัตรู" };
 // ตอนของภารกิจหลัก — จากชื่อหมุดภารกิจในเช็กลิสต์ Order ของ Wand (ฝั่งออสเตรเลีย)
 // MO 1–7 อยู่ในเม็กซิโกก่อนตอนที่ 3 · MO 27 อยู่ระหว่าง MO 26 กับ 28 ที่เป็นตอนที่ 7 ทั้งคู่ · MO 31, 45 และ 47–49 ยังไม่มีแหล่งยืนยัน
@@ -294,16 +295,16 @@ const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน",
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [], cr: Array.isArray(s.cr) ? s.cr : [], ar: Array.isArray(s.ar) ? s.ar : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [] } } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [], cr: Array.isArray(s.cr) ? s.cr : [], ar: Array.isArray(s.ar) ? s.ar : [], so: Array.isArray(s.so) ? s.so : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [] } } };
 let st = load(), view = "road", flt = "all";
 // ย้ายติ๊กงานก่อสร้างแบบเดิม (เก็บเป็นลำดับใน CR) ไปเก็บเป็นเลข Aid Request
 if (st.cr.length && !st.ar.length) st = { ...st, ar: st.cr.map(i => CR[i] && CR[i][0]).filter(Boolean) };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
 const stars = i => +(st.fac[i] || 0);
-const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"], ["ar", "Aid Request 88"]];
+const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"], ["ar", "Aid Request 88"], ["so", "Sub Order 25"]];
 const sum = () => {
   const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
-  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N], ["Dock", st.dk.filter(n => n >= 1 && n <= DK_N).length, DK_N], ["Aid Request", st.ar.filter(n => n >= 1 && n <= AID.length).length, AID.length], ["งานก่อสร้าง", CR.filter(c => st.ar.includes(c[0])).length, CR.length]];
+  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N], ["Dock", st.dk.filter(n => n >= 1 && n <= DK_N).length, DK_N], ["Aid Request", st.ar.filter(n => n >= 1 && n <= AID.length).length, AID.length], ["งานก่อสร้าง", CR.filter(c => st.ar.includes(c[0])).length, CR.length], ["Sub Order", st.so.filter(n => SUBS.some(x => x[0] === n)).length, SUBS.length]];
   $("wsum").innerHTML = items.map(([l, n, t]) => `<div><small>${l}</small><strong>${n}<span>/${t}</span></strong><span class="wb"><i style="width:${n / t * 100}%"></i></span></div>`).join("");
 };
 const chipBar = list => `<div class="wchips">${list.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === flt}">${l}</button>`).join("")}</div>`;
@@ -417,9 +418,22 @@ const arView = () => {
     `<input type="search" id="wq" value="${esc(q)}" placeholder="ค้นหาคำขอ ผู้ขอ หรือสถานที่" aria-label="ค้นหา Aid Request">` +
     `<p class="mute">แสดง ${rows.length} จาก ${AID.length} รายการ</p><div class="wlist">${list || `<p class="empty">ไม่พบคำขอที่ตรงกับเงื่อนไข</p>`}</div>`;
 };
+const soView = () => {
+  const rows = SUBS.filter(([no]) => flt === "all" || (flt === "left" && !st.so.includes(no)) || String(SUBS.find(x => x[0] === no)[2]) === flt);
+  let last = 0;
+  const list = rows.map(([no, th, ep, from, to, dest, steps, note, rw]) => {
+    const head = ep !== last ? `<h3 class="wph">ตอนที่ ${ep}</h3>` : "";
+    last = ep;
+    const loc = LOC[dest], cmp = loc && loc[1] ? compass([loc[1], loc[2]]) : "";
+    return head + chk("so", no, `SO ${no} ${th}`, "", [["small", `รับที่: ${from} · ส่งให้: ${to}`], loc && ["small", `ที่ตั้งปลายทาง: ${loc[0]}`], ["small", `วิธีทำ: ${steps}`], note && ["em", note], ["em", `รางวัล: ${rw}`]], cmp);
+  }).join("");
+  return `<p class="mute">Sub Order 25 รายการ (เลข 100–124) ทั้งหมดอยู่ในออสเตรเลีย หลายรายการเป็นทางเชื่อม Prepper ทางเลือกเข้าเครือข่าย และบางรายการให้ถ้วยรางวัล เข็มทิศบอกทิศของปลายทางเทียบกับจุดสังเกต แผนที่ Wand มีหมุด Sub Order 40 จุดเพราะบางรายการมีหลายจุด (SO 124 มี 7 จุด) ดูตำแหน่งแม่นยำได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Sub Order</p>` +
+    chipBar([["all", "ทั้งหมด"], ["left", "ยังไม่ทำ"], ["3", "ตอนที่ 3"], ["7", "ตอนที่ 7"], ["8", "ตอนที่ 8"], ["9", "ตอนที่ 9"]]) +
+    `<div class="wlist">${list || `<p class="empty">ทำครบทุกรายการแล้ว</p>`}</div>`;
+};
 const draw = () => {
   $("wtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
-  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : view === "ar" ? arView() : trView();
+  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : view === "ar" ? arView() : view === "so" ? soView() : trView();
   sum();
 };
 $("wtabs").innerHTML = VIEWS.map(([k, l]) => `<button type="button" role="tab" data-v="${k}" aria-selected="false">${l}</button>`).join("");
@@ -461,7 +475,7 @@ $("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p 
 let armed = false;
 $("wreset").addEventListener("click", () => {
   if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
-  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
 });
 draw();
 }
