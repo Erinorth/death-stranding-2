@@ -258,6 +258,16 @@ const CR = [
 ];
 const AID = window.AID || [];
 const ATY = { R: "ตามหาของ", S: "สร้าง", E: "กำจัดศัตรู" };
+// ตอนของภารกิจหลัก — จากชื่อหมุดภารกิจในเช็กลิสต์ Order ของ Wand (ฝั่งออสเตรเลีย)
+// MO 1–7 อยู่ในเม็กซิโกก่อนตอนที่ 3 · MO 27 อยู่ระหว่าง MO 26 กับ 28 ที่เป็นตอนที่ 7 ทั้งคู่ · MO 31, 45 และ 47–49 ยังไม่มีแหล่งยืนยัน
+const MO_EP = (() => {
+  const m = {};
+  const set = (a, b, ep) => { for (let n = a; n <= b; n++) m[n] = ep };
+  set(1, 7, "1–2"); set(8, 14, "3"); set(15, 16, "4"); set(17, 17, "5"); set(18, 23, "6"); set(24, 30, "7"); set(32, 37, "8"); set(38, 43, "9"); set(44, 44, "10"); set(46, 46, "12");
+  return m;
+})();
+// ปลายทางของภารกิจหลักที่ตรงกับสถานที่ในรายการที่ตั้ง (LOC) หรือชื่อสถานที่ที่ไม่มีข้อมูลที่ตั้ง
+const MO_DEST = { 9: "The Government's Base", 10: "Western Environmental Observatory", 11: "The Musician", 12: "West Fort Knot (F1)", 13: "West Fort Knot (F1)", 14: "Rainbow Valley", 15: "Animal Shelter", 16: "Northern Environmental Observatory", 19: "F2 South Distribution Center", 20: "West Fort Knot (F1)", 21: "The Dowser", 23: "Heartman's Lab", 24: "The Pizza Chef", 25: "The Data Scientist", 30: "East Fort Knot (F4)", 32: "The Chronobiologist", 33: "The Metagenomicist", 34: "F5 East Distribution Center", 36: "The Adventurer", 37: "The Adventurer", 38: "Eastern Environmental Observatory", 41: "South Fort Knot (F6)", 43: "Southern Environmental Observatory", 44: "F7 North Distribution Center", 46: "F8 Terminal Fort Knot" };
 const PB_N = 20; // จำนวน Post Box ตามเช็กลิสต์ของ Wand
 const DK_N = 29; // จำนวน Dock ของ DHV Magellan ในออสเตรเลีย ตามเช็กลิสต์ของ Wand
 // โมโนเรล: [ชื่อสาย, ชื่อไทย, สถานี [ชื่อ, รหัสช่วงถัดไป, จำนวน Tracklayer], หมายเหตุ]
@@ -319,11 +329,12 @@ const road = () => `
 <li>ประตู The Motherhood จะถามวันเกิดที่กรอกตอนเริ่มเกม ลืมก็ดูได้ใน Corpus</li>
 </ul>`;
 const moView = () => {
-  let h = `<p class="mute">ชื่อภารกิจบางข้อบอกใบ้เนื้อเรื่อง ชื่อภาษาอังกฤษตรงกับในเกม</p><div class="wlist">`;
+  let h = `<p class="mute">ชื่อภารกิจบางข้อบอกใบ้เนื้อเรื่อง ชื่อภาษาอังกฤษตรงกับในเกม ป้ายตอนมาจากหมุดภารกิจบนแผนที่ Wand (ภารกิจที่ไม่มีป้าย ยังไม่มีแหล่งยืนยันว่าอยู่ตอนไหน) ภารกิจที่ส่งของไปสถานที่ที่รู้ที่ตั้ง จะมีที่ตั้งและเข็มทิศบอกทิศของปลายทางเทียบกับจุดสังเกต ตำแหน่งหมุดภารกิจแม่นยำ 50 จุดดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Order</p><div class="wlist">`;
   MO.forEach(([n, th, en, tip]) => {
     const ph = PHASES.find(p => p[0] === n);
     if (ph) h += `<h3 class="wph">${esc(ph[1])}</h3>`;
-    h += `<label class="wrow" for="mo${n}"><input type="checkbox" id="mo${n}" data-mo="${n}" ${st.mo.includes(n) ? "checked" : ""}><span><b>MO ${String(n).padStart(2, "0")}</b> ${esc(th)}<small>${esc(en)}</small>${tip ? `<em>${esc(tip)}</em>` : ""}</span></label>`;
+    const ep = MO_EP[n], dest = MO_DEST[n], loc = dest && LOC[dest], cmp = loc && loc[1] ? compass([loc[1], loc[2]]) : "";
+    h += `<label class="wrow${cmp ? " whs" : ""}" for="mo${n}"><input type="checkbox" id="mo${n}" data-mo="${n}" ${st.mo.includes(n) ? "checked" : ""}><span><b>MO ${String(n).padStart(2, "0")}</b> ${esc(th)}${ep ? ` <b class="ton">ตอนที่ ${ep}</b>` : ""}<small>${esc(en)}</small>${dest ? `<small><b>ปลายทาง:</b> ${esc(dest)}${loc ? ` · ${esc(loc[0])}` : ""}</small>` : ""}${tip ? `<em>${esc(tip)}</em>` : ""}</span>${cmp}</label>`;
   });
   return h + `</div>`;
 };
