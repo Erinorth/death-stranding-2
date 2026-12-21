@@ -140,8 +140,8 @@ const TR = [
   ["Dig, Dig, Dig!", "B", "ฟื้นฟูเหมือง 3 แห่ง", 0],
   ["Rail Restorer", "B", "ซ่อมโมโนเรลครบ 1 สาย", 0],
   ["Emergency Worker", "B", "ซ่อมสิ่งก่อสร้างฉุกเฉิน 1 ครั้ง (ไอคอนค้อนสีเหลือง)", 0],
-  ["Spring into Life", "B", "ขุดบ่อน้ำร้อนด้วย Hot Spring Digger (หลังเชื่อม The Motherhood ตอนที่ 7)", 0],
-  ["Written in the Stars", "B", "แช่บ่อน้ำร้อนตอนกลางคืนท้องฟ้าโปร่ง แล้วเลือก \"Look at the Stars\"", 0],
+  ["Spring into Life", "B", "ขุดบ่อน้ำร้อนบ่อแรกด้วย Hot Spring Digger (ได้จาก Hydrologist ที่ Heartman's Lab) ดูแท็บของสะสม", 0],
+  ["Written in the Stars", "B", "แช่บ่อน้ำร้อนตอนกลางคืนท้องฟ้าโปร่ง แล้วเลือก \"Look at the Stars\" (กด L1 ค้างแล้วมองฟ้า)", 0],
   ["Porters Make the World Go Round", "B", "แลกของกับพอร์เตอร์ NPC (เจอได้หลัง MO 012)", 0],
   ["A Private Show!", "B", "เปิดเพลง \"Horizon Dreamer\" ในห้องบน Magellan แล้วรับชมการแสดงของดอลล์แมน", 0],
   ["So YOU'RE the Pizza Chef!", "B", "รู้ความจริงของ The Pizza Chef (ตอนที่ 7)", 0],
@@ -157,18 +157,31 @@ const TR = [
   ["Heavy Lifter", "B", "ส่งสินค้าสะสม 2 ตัน (2,000 กก.)", 0],
   ["Long-Distance Lugger", "B", "เดินทางสะสม 80 กม.", 0]
 ];
+// บ่อน้ำร้อน: [ชื่อ, ที่ตั้ง, ผล, ต้องขุด, รางวัลจาก Hydrologist, แหล่งที่ระบุต่างกัน]
+// แหล่ง: GameRant และ Beebom (ทั้งสองแหล่งบอกตำแหน่งต่างกันบางบ่อ)
+const HS = [
+  ["Miracle Spring", "ด้านนอก The Motherhood (ทางตะวันตก)", "ฟื้นพลังชีวิตและสแตมินา", 0, "–", "Beebom บอกว่าไม่มีผลพิเศษ"],
+  ["Heartman's Spring", "ในอาคารสีขาวของ Heartman's Lab", "เพิ่มสแตมินา", 0, "ข้อมูล Hot Spring Digger (PCC Lv2)", ""],
+  ["Chiral Spring", "ทางตะวันออกของเหมืองใกล้ F3 Crater (ตะวันออกเฉียงเหนือของ The Dowser)", "เพิ่มน้ำหนักบรรทุก", 1, "Chiral Tea (เพิ่มสแตมินา)", "Beebom: บนสันเขาระหว่าง The Dowser กับ Heartman's Lab"],
+  ["Healing Spring", "ทางเหนือของ Animal Shelter", "ฟื้นพลังชีวิตและสแตมินา", 1, "Apples (ฟื้นตัวเร็วขึ้น)", "Beebom: ตะวันตกเฉียงเหนือ ริมหน้าผา และฟื้นแค่สแตมินา"],
+  ["Digestive Spring", "ตะวันออกเฉียงเหนือของ The Lone Commander บนหน้าผาเหนือ Tar Lake", "เพิ่มผลของเครื่องดื่มและ Cryptobiote", 1, "Tangerines", ""],
+  ["Metallic Spring", "ทางเหนือของ The Aeronautical Engineer", "ซ่อมกล่องสินค้าที่วางไว้ในบ่อ", 1, "Yuzu (ทนหนาว)", "Beebom: ที่ราบบนภูเขา ตะวันตกเฉียงใต้ของ The Chronobiologist"],
+  ["Clairvoyant Spring", "บนภูเขาทางตะวันออกของ Eastern Environmental Observatory", "มองเห็นสิ่งของรอบตัวได้ง่ายขึ้น", 1, "Ludens Ducks", ""],
+  ["Recharging Spring", "ทางเหนือของ BPAS (ตะวันออกเฉียงเหนือของ The Adventurer)", "ชาร์จแบตเตอรี่ของแซม", 1, "Eucalyptus Leaves (สแตมินาฟื้นเร็วขึ้น)", ""],
+  ["Tar Spring", "ทางเหนือของ South Fort Knot (F6)", "BT ตรวจจับแซมได้ยากขึ้น", 1, "Sweet Flag Leaves", "Beebom: ทางใต้ของ The Tar Therapist"]
+];
 const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน", B: "ทองแดง" };
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [] } } catch (e) { return { mo: [], fac: {}, tr: [] } } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [] } } };
 let st = load(), view = "road", flt = "all";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
 const stars = i => +(st.fac[i] || 0);
-const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"]];
+const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"]];
 const sum = () => {
   const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
-  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length]];
+  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length]];
   $("wsum").innerHTML = items.map(([l, n, t]) => `<div><small>${l}</small><strong>${n}<span>/${t}</span></strong><span class="wb"><i style="width:${n / t * 100}%"></i></span></div>`).join("");
 };
 const chipBar = list => `<div class="wchips">${list.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === flt}">${l}</button>`).join("")}</div>`;
@@ -216,9 +229,28 @@ const trView = () => {
   return chipBar([["all", "ทั้งหมด"], ["left", "ยังไม่ได้"], ["G", "ทอง"], ["S", "เงิน"], ["B", "ทองแดง"]]) +
     `<div class="wlist">${rows.map(([[name, tier, how, on], i]) => `<label class="wrow" for="tr${i}"><input type="checkbox" id="tr${i}" data-tr="${i}" ${st.tr.includes(i) ? "checked" : ""}><span><b class="t${tier}">${TIER[tier]}</b> ${esc(name)}${on ? ` <b class="ton">ออนไลน์</b>` : ""}<small>${esc(how)}</small></span></label>`).join("")}</div>`;
 };
+const hsView = () => `
+<h3>ปลดล็อกการขุดบ่อน้ำร้อน</h3>
+<ol class="acts wroad">
+<li><i>1</i><div>เชื่อม The Motherhood (MO 026) แล้วแช่ Miracle Spring ที่อยู่ด้านนอก</div></li>
+<li><i>2</i><div>ในบ่อ กด □ ค้างอีกครั้งแล้วเลือก “Put Bucket on Head” เพื่อวาร์ปไปบ่อที่ Heartman's Lab (เชื่อมแล้วตั้งแต่ MO 023)</div></li>
+<li><i>3</i><div>คุยกับ Hydrologist ที่ Heartman's Lab จะได้ข้อมูล Hot Spring Digger ใน PCC Lv2</div></li>
+<li><i>4</i><div>ดูตำแหน่งจุดขุดจาก Aid Request ในแผนที่ แล้วสร้าง Digger ด้วย PCC Lv2 เสียงบี๊บจะดังขึ้นเมื่อมาถูกทาง ขุดเสร็จแล้วกลับไปหา Hydrologist เพื่อรับรางวัล</div></li>
+</ol>
+<div class="wlist">${HS.map(([n, loc, fx, dug, rw, alt], i) => `<label class="wrow" for="hs${i}"><input type="checkbox" id="hs${i}" data-hs="${i}" ${st.hs.includes(i) ? "checked" : ""}><span><b>${esc(n)}</b>${dug ? "" : ` <b class="ton">มีอยู่แล้ว</b>`}<small>${esc(loc)}</small><em>ผล: ${esc(fx)}${rw !== "–" ? ` · รางวัล: ${esc(rw)}` : ""}</em>${alt ? `<small>อีกแหล่งระบุ: ${esc(alt)}</small>` : ""}</span></label>`).join("")}</div>
+<h3>ระบบของบ่อน้ำร้อน</h3>
+<ul class="wtips">
+<li><b>Spring Jump:</b> กด □ ในบ่อเพื่อเปิดแผนที่ แล้ววาร์ปไปบ่ออื่นที่ปลดล็อกแล้ว (ใช้ได้เฉพาะระหว่างบ่อ และพกสินค้าไปไม่ได้)</li>
+<li><b>ถ้วย Written in the Stars:</b> แช่บ่อตอนกลางคืนที่ฟ้าโปร่ง (ถ้ามีเมฆ ให้นอนข้ามคืน) กด L1 ค้างเพื่อเข้ามุมมองบุคคลที่หนึ่งแล้วมองท้องฟ้า แต่ละบ่อมีกลุ่มดาวของตัวเอง</li>
+<li><b>ถ้วย Spring into Life:</b> ขุดบ่อแรกด้วย Hot Spring Digger</li>
+<li>แช่บ่อหลัง 2 ทุ่มตามเวลาในเกม ดอลล์แมนจะร้องเพลง “Ii Yu Da Na”</li>
+<li>บ่อทั้ง 9 แห่งอยู่ในออสเตรเลีย และขุดในพื้นที่หิมะตรงกลางแผนที่ไม่ได้</li>
+</ul>
+<h3>แล้ว Memory Chip ล่ะ</h3>
+<p>Memory Chip เป็นของสะสมของ <b>ภาค 1</b> มีทั้งหมด 56 ชิ้น เก็บครบได้ถ้วย Fount of Knowledge ส่วนภาค 2 ไม่มีถ้วยรางวัลเกี่ยวกับ Memory Chip ในรายการ 55 ใบ และเรายังไม่พบคู่มือที่เชื่อถือได้ที่ยืนยันว่ามีของสะสมนี้ จึงยังไม่ใส่รายการตำแหน่งไว้ ของที่ต้องเก็บให้ครบในภาค 2 คือระดับการเชื่อมต่อ 5 ดาวของสถานที่ทั้ง 42 แห่ง</p>`;
 const draw = () => {
   $("wtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
-  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : trView();
+  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : trView();
   sum();
 };
 $("wtabs").innerHTML = VIEWS.map(([k, l]) => `<button type="button" role="tab" data-v="${k}" aria-selected="false">${l}</button>`).join("");
@@ -227,6 +259,7 @@ $("wpane").addEventListener("change", e => {
   const t = e.target;
   if (t.dataset.mo) { const n = +t.dataset.mo; st = { ...st, mo: t.checked ? [...st.mo, n] : st.mo.filter(x => x !== n) } }
   if (t.dataset.tr) { const n = +t.dataset.tr; st = { ...st, tr: t.checked ? [...st.tr, n] : st.tr.filter(x => x !== n) } }
+  if (t.dataset.hs) { const n = +t.dataset.hs; st = { ...st, hs: t.checked ? [...st.hs, n] : st.hs.filter(x => x !== n) } }
   save(); sum();
 });
 $("wpane").addEventListener("click", e => {
@@ -238,7 +271,7 @@ $("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p 
 let armed = false;
 $("wreset").addEventListener("click", () => {
   if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
-  armed = false; st = { mo: [], fac: {}, tr: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+  armed = false; st = { mo: [], fac: {}, tr: [], hs: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
 });
 draw();
 }
