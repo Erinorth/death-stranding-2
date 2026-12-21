@@ -63,7 +63,7 @@ window.GEAR = {
     ["Combat Boots", "รองเท้า", "F2 South Distribution Center ระดับ 1", "ทนทานที่สุดตาม Game8 เหมาะเป็นรองเท้าหลักสำหรับส่งของระยะไกล"],
     ["Sneaking Boots", "รองเท้า", "The Data Scientist ระดับ 1", "เหมาะกับสายลอบเร้น"],
     ["Absolute Boots", "รองเท้า", "F5 East Distribution Center ระดับ 2", "ทนทานและเตะได้แรงขึ้น"],
-    ["Pizza Chef's Boots", "รองเท้า", "The Pizza Chef ระดับ 5", ""],
+    ["Pizza Chef's Boots", "รองเท้า", "The Pizza Chef ระดับ 5", "ได้พร้อมชุด Pizza Chef's Suit เมื่อเชื่อมต่อ The Pizza Chef ครบ 5 ดาว"],
     ["Battle Skeleton Lv1–3", "โครงเสริม", "Western Environmental Observatory ระดับ 1 / 3 / 4", "สายต่อสู้และป้องกันตัว ใช้ช่องเอวทั้งสองฝั่ง แบกได้ราว 100 กก. ที่ Lv3 แต่บูสต์ได้ไม่คล่อง"],
     ["Boost Skeleton Lv1–3", "โครงเสริม", "The Dowser ระดับ 1 / 3 / 4", "เน้นความเร็วและความคล่องตัว คู่มือหลายแหล่งจัดเป็นตัวที่ดีที่สุด (แต่ละแหล่งบอกน้ำหนักบรรทุกเสริมไม่ตรงกัน)"],
     ["Bokka Skeleton Lv1–3", "โครงเสริม", "East Fort Knot (F4) ระดับ 1 / 2 / 3", "เน้นแบกของหนักและเดินพื้นขรุขระ เพิ่มน้ำหนักบรรทุกได้มากที่สุด"],
