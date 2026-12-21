@@ -214,7 +214,24 @@ const LOC = {
   "South Fort Knot (F6)": ["ชายฝั่งตะวันออกเฉียงใต้ ทางใต้ของ Mine North of F6 ปลายทาง AUS-05 ต้นทาง AUS-06 และปลายทางโมโนเรลสาย East Coast", "Mine North of F6", "S"],
   "Southern Environmental Observatory": ["ทางเหนือของ South Edge Mine ถนน AUS-06 มีทางแยกขึ้นมาที่นี่", "South Edge Mine", "N"],
   "F7 North Distribution Center": ["ปลายทางของถนน AUS-06", null, null],
-  "F8 Terminal Fort Knot": ["ปลายทางของถนน AUS-07 ที่เลียบชายฝั่งตะวันตกเฉียงใต้ และสถานีต้นทางโมโนเรลสาย Trans-Crater", null, null]
+  "F8 Terminal Fort Knot": ["ปลายทางของถนน AUS-07 ที่เลียบชายฝั่งตะวันตกเฉียงใต้ และสถานีต้นทางโมโนเรลสาย Trans-Crater", null, null],
+  // Prepper (รายชื่อจาก Wand 23 แห่ง) — ใส่เฉพาะแห่งที่คู่มือบรรยายความสัมพันธ์กับจุดอื่นไว้
+  "The Government's Base": ["ทางใต้ของ Smoke Hill Mine เป็นสถานที่แรกที่เชื่อมหลังข้ามมาออสเตรเลีย (MO 009)", "Smoke Hill Mine", "S"],
+  "The Lone Commander": ["ใกล้ Tar Lake ทางตะวันตกเฉียงใต้ของ Digestive Spring ที่อยู่บนหน้าผาเหนือทะเลสาบ", "Digestive Spring", "SW"],
+  "Rainbow Valley": ["ถนน AUS-02 วิ่งจาก West Fort Knot ไปทางตะวันออกถึงที่นี่ ก่อนขึ้นเหนือผ่าน Animal Shelter", null, null],
+  "Animal Shelter": ["ทางใต้ของ Healing Spring (Beebom ว่าบ่ออยู่ตะวันตกเฉียงเหนือ) ถนน AUS-02 ผ่านใกล้ ๆ", "Healing Spring", "S"],
+  "The Inventor": ["บนเกาะใกล้ชายฝั่ง เดินข้ามทาร์สีเหลือง หรือกระโดดลงจากโมโนเรลไปถึงได้", null, null],
+  "The Dowser": ["ทางตะวันตกเฉียงใต้ของ Chiral Spring (ตาม GameRant)", "Chiral Spring", "SW"],
+  "The Architect": ["ใกล้ Twin Valley Mine ซึ่งอยู่ในแคมป์ศัตรูทางตะวันออกของ F2 South Distribution Center", null, null],
+  "The Data Scientist": ["ริมถนน AUS-03 ใกล้ Paver 03-08 จุดแยกไป AUS-04 จิงโจ้เผือกอยู่ทางเหนือของที่นี่", null, null],
+  "The Pioneer": ["ริมถนน AUS-04 ระหว่าง The Data Scientist กับ Northeastern Mine", null, null],
+  "The Chronobiologist": ["ทางตะวันออกเฉียงเหนือของ Metallic Spring (ตาม Beebom)", "Metallic Spring", "NE"],
+  "The Ghost Hunter": ["ทางตะวันตกเฉียงใต้ของ Savanna Mine", "Savanna Mine", "SW"],
+  "The Adventurer": ["เขตภูเขาหิมะ ทางตะวันตกเฉียงใต้ของ Recharging Spring", "Recharging Spring", "SW"],
+  "The Aeronautical Engineer": ["บนยอดเขา ทางใต้ของ Metallic Spring (ตาม GameRant)", "Metallic Spring", "S"],
+  "The Tar Therapist": ["ทางเหนือของ Mine North of F6 (Beebom ว่า Tar Spring อยู่ทางใต้ของที่นี่)", "Mine North of F6", "N"],
+  "BPAS": ["ล้อมด้วยภูเขา ทางใต้ของ Recharging Spring", "Recharging Spring", "S"],
+  "Mr. Impossible": ["ทางใต้ของ Tar Lake ของที่ต้องส่งให้อยู่ตามหน้าผารอบทะเลสาบ", "Tar Lake", "S"]
 };
 const PB_N = 20; // จำนวน Post Box ตามเช็กลิสต์ของ Wand
 const DK_N = 29; // จำนวน Dock ของ DHV Magellan ในออสเตรเลีย ตามเช็กลิสต์ของ Wand
@@ -288,7 +305,7 @@ const facView = () => {
   const rows = FAC.map((f, i) => [f, i]).filter(([f, i]) => (flt === "all" || (flt === "opt" && f[4]) || (flt === "left" && stars(i) < 5) || f[1] === flt) && (!q || f.join(" ").toLowerCase().includes(q.toLowerCase())));
   return chipBar([["all", "ทั้งหมด"], ["เม็กซิโก", "เม็กซิโก"], ["ออสเตรเลีย", "ออสเตรเลีย"], ["opt", "ทางเลือก"], ["left", "ยังไม่ถึง 5 ดาว"]]) +
     `<input type="search" id="wq" value="${esc(q)}" placeholder="ค้นหาสถานที่หรือรางวัล" aria-label="ค้นหาสถานที่">` +
-    `<p class="mute">สถานที่หลัก 13 แห่งในออสเตรเลียมีข้อมูลที่ตั้งเทียบกับเหมือง บ่อน้ำร้อน ถนน และโมโนเรลรอบตัว เข็มทิศบอกทิศของสถานที่เทียบกับจุดสังเกต รายชื่อ Facility ของ Wand ยังมี F8 Delivery Depot อีกแห่งซึ่งไม่มีในรายการ 42 แห่งนี้ และยังไม่มีคู่มือบรรยายที่ตั้ง</p><div class="wfac">${rows.length ? rows.map(([[name, reg, how, rw, opt], i]) => `<article><div class="wh"><h3>${esc(name)}</h3><span class="wreg">${esc(reg)}${opt ? " · ทางเลือก" : ""}</span></div><p>${esc(how)}</p>${LOC[name] ? `<div class="floc"><span><b>ที่ตั้ง:</b> ${esc(LOC[name][0])}</span>${LOC[name][1] ? compass([LOC[name][1], LOC[name][2]]) : ""}</div>` : ""}
+    `<p class="mute">สถานที่ในออสเตรเลีย 29 แห่ง (Facility หลัก 13 และ Prepper 16) มีข้อมูลที่ตั้งเทียบกับเหมือง บ่อน้ำร้อน ถนน และโมโนเรลรอบตัว รวบรวมจากคู่มือหลายแหล่ง เข็มทิศบอกทิศของสถานที่เทียบกับจุดสังเกต ไม่บอกระยะ Prepper อีก 7 แห่ง (Rainy’s Shelter, The Fisherman, The Mechanic, The Metagenomicist, The Musician, The Phantom Smith, The Pizza Chef) และ F8 Delivery Depot ยังไม่มีคู่มือที่บรรยายที่ตั้ง ดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a></p><div class="wfac">${rows.length ? rows.map(([[name, reg, how, rw, opt], i]) => `<article><div class="wh"><h3>${esc(name)}</h3><span class="wreg">${esc(reg)}${opt ? " · ทางเลือก" : ""}</span></div><p>${esc(how)}</p>${LOC[name] ? `<div class="floc"><span><b>ที่ตั้ง:</b> ${esc(LOC[name][0])}</span>${LOC[name][1] ? compass([LOC[name][1], LOC[name][2]]) : ""}</div>` : ""}
 <div class="wstar" role="group" aria-label="ระดับการเชื่อมต่อ ${esc(name)}">${[0, 1, 2, 3, 4, 5].map(s => `<button type="button" data-fac="${i}" data-s="${s}" aria-pressed="${stars(i) === s}" aria-label="${s === 0 ? "ยังไม่เชื่อม" : s + " ดาว"}">${s === 0 ? "–" : s}</button>`).join("")}</div>
 <details><summary>รางวัลแต่ละระดับ</summary><ol>${rw.map((r, k) => `<li class="${stars(i) > k ? "got" : ""}">${esc(r)}</li>`).join("")}</ol></details></article>`).join("") : `<p class="empty">ไม่พบสถานที่ที่ตรงกับเงื่อนไข</p>`}</div>`;
 };
