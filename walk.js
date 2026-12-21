@@ -233,6 +233,29 @@ const LOC = {
   "BPAS": ["ล้อมด้วยภูเขา ทางใต้ของ Recharging Spring", "Recharging Spring", "S"],
   "Mr. Impossible": ["ทางใต้ของ Tar Lake ของที่ต้องส่งให้อยู่ตามหน้าผารอบทะเลสาบ", "Tar Lake", "S"]
 };
+// Construction Request ในออสเตรเลีย 19 จุด — แหล่ง: คู่มือ Steam "100% Completion Milestones Guide" (Aid Request ประเภท Structure)
+// [เลขในคู่มือ, สิ่งก่อสร้าง, คำขอ, ผู้ขอ, ที่ตั้ง, จุดสังเกต, ทิศจากจุดสังเกต]
+const CR = [
+  [13, "Generator", "สร้างเครื่องปั่นไฟไว้ป้องกันตัว", "Western Environmental Observatory", "ใกล้หอสังเกตการณ์ เดินลงใต้ไปไม่กี่ก้าว", "Western Environmental Observatory", "S"],
+  [16, "Climbing Anchor", "ปักเสาสมอปีนเขา", "The Lone Commander", "ตะวันออกของ The Government's Base บนหน้าผาเล็ก ๆ", "The Government's Base", "E"],
+  [20, "Bridge", "สร้างสะพานให้พอร์เตอร์ด้วยกัน", "West Fort Knot (F1)", "ตะวันออกของ West Fort Knot ใกล้มาก", "West Fort Knot (F1)", "E"],
+  [30, "Timefall Shelter", "สร้างที่หลบฝนให้สัตว์ป่า", "Animal Shelter", "ตะวันออกของ Animal Shelter ใต้หน้าผา", "Animal Shelter", "E"],
+  [34, "Watchtower", "สร้างหอสังเกตการณ์ไว้เฝ้าระวัง", "Northern Environmental Observatory", "ทางตะวันตกของฐานศัตรูที่อยู่ใกล้หอสังเกตการณ์", null, null],
+  [36, "Chiral Bridge", "สร้างสะพานไครัล", "The Architect", "ตะวันออกเฉียงใต้ของ The Architect บนทะเลสาบ", "The Architect", "SE"],
+  [41, "Zip-Line", "สร้างซิปไลน์ในจุดที่ปลอดภัย", "The Dowser", "ตะวันออกเฉียงใต้ของ The Dowser", "The Dowser", "SE"],
+  [44, "Hot Spring Digger", "อยากเห็นเครื่องขุดบ่อน้ำร้อน", "Heartman's Lab", "ตะวันออกเฉียงใต้ของ The Dowser", "The Dowser", "SE"],
+  [46, "Ladder", "วางบันได", "The Motherhood", "ใกล้ทางเข้าเทอร์มินัล ฝั่งซ้าย", "The Motherhood", "C"],
+  [49, "Ladder", "สร้างบันไดให้หน่อยแล้วจะมีเรื่องดี ๆ เปโกะ!", "The Data Scientist", "ตะวันตกของเทอร์มินัล ห่างไปไม่กี่ก้าว ข้างต้นไม้", "The Data Scientist", "W"],
+  [50, "Jump Ramp", "สร้างทางลาดกระโดดเพิ่ม เพื่อรถคันโปรด", "The Mechanic", "ตะวันออกของเกาะ Savanna ทางใต้ของ The Mechanic", "The Mechanic", "S"],
+  [56, "Safe House", "สร้างบ้านพัก", "The Metagenomicist", "ตะวันออกของ The Metagenomicist ใกล้เทอร์มินัล", "The Metagenomicist", "E"],
+  [75, "Cargo Catapult", "สร้างเครื่องยิงสินค้าให้พอร์เตอร์ใช้", "F7 North Distribution Center", "ทางใต้ของศูนย์", "F7 North Distribution Center", "S"],
+  [81, "Bridge", "สร้างสะพานข้ามแม่น้ำ", "พอร์เตอร์ในพื้นที่", "ทางใต้ของ Mine North of F1", "Mine North of F1", "S"],
+  [83, "Timefall Shelter", "สร้างที่หลบฝนเผื่อฝนตกกะทันหัน", "พอร์เตอร์ในพื้นที่", "ตะวันออกของ The Inventor", "The Inventor", "E"],
+  [84, "Bridge", "สร้างสะพานข้ามแม่น้ำ", "พอร์เตอร์ในพื้นที่", "ตะวันตกเฉียงเหนือของ East Fort Knot (F4)", "East Fort Knot (F4)", "NW"],
+  [85, "Timefall Shelter", "สร้างที่หลบฝนเผื่อฝนตกกะทันหัน", "พอร์เตอร์ในพื้นที่", "ทางเหนือของ South Fort Knot (F6)", "South Fort Knot (F6)", "N"],
+  [87, "Safe House", "สร้างบ้านพักกันหิมะ Timefall", "พอร์เตอร์ในพื้นที่", "ทางใต้ของ Eastern Environmental Observatory", "Eastern Environmental Observatory", "S"],
+  [88, "Safe House", "สร้างบ้านพักริมถนน", "พอร์เตอร์ในพื้นที่", "ตะวันออกของเทอร์มินัล The Data Scientist", "The Data Scientist", "E"]
+];
 const PB_N = 20; // จำนวน Post Box ตามเช็กลิสต์ของ Wand
 const DK_N = 29; // จำนวน Dock ของ DHV Magellan ในออสเตรเลีย ตามเช็กลิสต์ของ Wand
 // โมโนเรล: [ชื่อสาย, ชื่อไทย, สถานี [ชื่อ, รหัสช่วงถัดไป, จำนวน Tracklayer], หมายเหตุ]
@@ -259,14 +282,14 @@ const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน",
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [] } } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [], cr: Array.isArray(s.cr) ? s.cr : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [] } } };
 let st = load(), view = "road", flt = "all";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
 const stars = i => +(st.fac[i] || 0);
 const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"]];
 const sum = () => {
   const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
-  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N], ["Dock", st.dk.filter(n => n >= 1 && n <= DK_N).length, DK_N]];
+  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N], ["Dock", st.dk.filter(n => n >= 1 && n <= DK_N).length, DK_N], ["งานก่อสร้าง", st.cr.filter(i => i < CR.length).length, CR.length]];
   $("wsum").innerHTML = items.map(([l, n, t]) => `<div><small>${l}</small><strong>${n}<span>/${t}</span></strong><span class="wb"><i style="width:${n / t * 100}%"></i></span></div>`).join("");
 };
 const chipBar = list => `<div class="wchips">${list.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === flt}">${l}</button>`).join("")}</div>`;
@@ -350,6 +373,9 @@ const infView = () => `
 <p class="mute">แผนผังด้านล่างเรียงสถานีตามแนวราง Tracklayer แต่ละต้นอยู่ในช่วงระหว่างสถานีสองแห่งที่ขนาบอยู่ รหัสบนเสา (เช่น AUS-RAIL-NW02-03) ตรงกับในแผนผัง กดที่รหัสเพื่อติ๊กว่าซ่อมแล้ว ตำแหน่งแม่นยำของแต่ละต้นดูจาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Tracklayer</p>
 <div class="rails">${RAILS.map(r => { const [en, th, sts, note] = r, codes = tlCodes(r), done = codes.filter(c => st.tl.includes(c)).length; return `<article class="rail${done === codes.length ? " full" : ""}"><div class="wh"><h3>${esc(en)}</h3><span class="wreg">${esc(th)} · ซ่อมแล้ว <b data-rc="${esc(en)}">${done}</b>/${codes.length}</span></div>${note ? `<p>${esc(note)}</p>` : ""}<ol class="rl">${sts.map(([name, seg, n], j) => `<li class="rs"><b>${esc(name)}</b></li>${seg ? `<li class="rg"><small>ช่วง ${seg}: ${esc(name)} → ${esc(sts[j + 1][0])}</small><div>${Array.from({ length: n }, (_, k) => { const c = `AUS-RAIL-${seg}-0${k + 1}`; return `<label class="tl" for="tl-${c}"><input type="checkbox" id="tl-${c}" data-tl="${c}" ${st.tl.includes(c) ? "checked" : ""}><span>${seg}-0${k + 1}</span></label>` }).join("")}</div></li>` : ""}`).join("")}</ol></article>` }).join("")}</div>
 <p class="mute">ทั้ง 3 สายรวมกันมี Tracklayer ${TL_ALL.length} ต้น ซ่อมครบทุกสายเป็นหนึ่งใน Milestone ของการเก็บ 100%</p>
+<h3>Construction Request 19 จุด</h3>
+<p class="mute">คำขอให้สร้างสิ่งก่อสร้าง (Aid Request ประเภท Structure) ในออสเตรเลีย จุดที่ต้องสร้างจะขึ้นบนแผนที่เมื่อรับคำขอ สร้างด้วย PCC ตามชนิดที่ขอ ทำ Aid Request ครบทั้งหมดเป็นหนึ่งใน Milestone ของการเก็บ 100% เข็มทิศบอกทิศของจุดก่อสร้างเทียบกับจุดสังเกต</p>
+<div class="wlist">${CR.map(([no, type, req, from, loc, lm, d], i) => chk("cr", i, type, "", [["small", `ผู้ขอ: ${from}`], ["small", `ที่ตั้ง: ${loc}`], ["em", `“${req}” · คำขอที่ ${no} ในคู่มือ`]], lm ? compass([lm, d]) : "")).join("")}</div>
 <h3>MULE Post Box 20 ตู้</h3>
 <p class="mute">ตู้ไปรษณีย์ของ MULE ที่กระจายอยู่ทั่วออสเตรเลีย เป็นแหล่งวัสดุเสริมอีกทาง ยังไม่มีคู่มือที่บรรยายตำแหน่งรายตู้เป็นข้อความ ใช้ตัวติดตามนี้นับว่าเจอแล้วกี่ตู้ ส่วนตำแหน่งดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Post Box หรือ <a href="https://mapmaster.io/games/death-stranding-2-on-the-beach/guides/Postbox">MapMaster</a> หมายเลขตู้ด้านล่างเป็นแค่ลำดับสำหรับติ๊กนับ ไม่ได้ตรงกับในเกม</p>
 <article class="rail${st.pb.length >= PB_N ? " full" : ""}" id="pbx"><div class="wh"><h3>Post Box</h3><span class="wreg">เจอแล้ว <b data-rc>${st.pb.filter(n => n >= 1 && n <= PB_N).length}</b>/${PB_N}</span></div><div class="pbg">${Array.from({ length: PB_N }, (_, k) => k + 1).map(n => `<label class="tl" for="pb-${n}"><input type="checkbox" id="pb-${n}" data-pb="${n}" ${st.pb.includes(n) ? "checked" : ""}><span>ตู้ ${n}</span></label>`).join("")}</div></article>
@@ -406,7 +432,7 @@ $("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p 
 let armed = false;
 $("wreset").addEventListener("click", () => {
   if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
-  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
 });
 draw();
 }
