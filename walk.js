@@ -126,7 +126,7 @@ const TR = [
   ["Master Builder", "B", "สร้างครบ 18 แบบ (ดูตารางในคลังข้อมูล แท็บสิ่งก่อสร้าง) ของที่สร้างจากเทอร์มินัล (บันได เสาสมอ Guidepost กับดักไฟฟ้า) ต้องนำไปวางในโลกด้วยจึงจะนับ เช็กได้ใน Structure Records", 0],
   ["Starting Point", "B", "เชื่อมสถานที่ด้วย Q-pid ครั้งแรก", 0],
   ["Keep on Connecting", "S", "เชื่อมสถานที่ครบทั้ง 42 แห่ง", 0],
-  ["Connecting Hearts and Minds", "G", "ระดับการเชื่อมต่อ 5 ดาวครบทั้ง 42 แห่ง", 0],
+  ["Connecting Hearts and Minds", "G", "ระดับการเชื่อมต่อ 5 ดาวครบทั้ง 42 แห่ง ทำเป็นอันรองสุดท้าย หลังจบเนื้อเรื่องและ Sub Order ทั้งหมด (Sub Order เป็นเงื่อนไขปลดล็อกหลายสถานที่) ใช้แท็บ Search ในเมนู Orders หางานที่ส่งไปยังสถานที่ที่ยังไม่เต็ม และใส่ APAS “Faster Order Preparation” ให้ Standard Order กลับมาเร็วขึ้น", 0],
   ["Self-Improvement", "B", "เปิดใช้ APAS Enhancement", 0],
   ["It's Like That", "B", "กดไลก์สิ่งก่อสร้าง (แตะทัชแพดฝั่งขวาใกล้สิ่งก่อสร้าง)", 0],
   ["A Life Well Liked", "B", "ได้ไลก์จากการทำภารกิจรวม 2,400 ขึ้นไป", 0],
@@ -152,7 +152,7 @@ const TR = [
   ["The Real Story of the Ghost Hunter", "B", "หลังจบเกม เปิด Drawbridge Q-pid แล้วลองส่งของให้ The Ghost Hunter", 0],
   ["BT's Best Friend", "B", "จับ BT ใหญ่ด้วย EX Capture Grenade (หลัง MO 033)", 0],
   ["Conqueror of the Golden CC", "B", "ปราบหนูไครัลสีทองที่ปนอยู่ในฝูง เข้าใกล้แล้วมันจะหายไป ต้องยิงจากระยะไกล ลองหาฝูงใกล้ Animal Shelter หรือ South Edge Mine (สุ่มเกิด)", 0],
-  ["A Premier Porter", "S", "Porter Grade 40 ขึ้นไปครบทั้ง 5 สาย", 1],
+  ["A Premier Porter", "S", "Porter Grade 40 ขึ้นไปครบทั้ง 5 สาย ทำเป็นถ้วยสุดท้าย · Porter: ส่งของหนักและใหญ่ · Combat: สู้ Ghost Mech, BT หรือยึดแคมป์ศัตรู · Stealth: เก็บของในเขตศัตรูโดยไม่ถูกเห็น ใช้อาวุธ SL ตัดสายสะดือ BT แฮ็กตู้ MULE แบบเงียบ · Servicemanship: ตอบ Aid Request คืนสินค้าตกหล่น ช่วยซ่อมสิ่งก่อสร้าง · Bridge Link: สร้างและอัปเกรดถนน สิ่งก่อสร้างของผู้เล่นอื่น ป้ายช่วยเหลือ บริจาคของเข้าตู้ร่วม (เล่นออฟไลน์ก็ทำได้ด้วยการเทวัสดุให้ถนนและเหมือง)", 1],
   ["Compulsive Cargo Carrier", "B", "ส่งสินค้าสะสม 500 ชิ้น", 0],
   ["Heavy Lifter", "B", "ส่งสินค้าสะสม 2 ตัน (2,000 กก.)", 0],
   ["Long-Distance Lugger", "B", "เดินทางสะสม 80 กม.", 0]
