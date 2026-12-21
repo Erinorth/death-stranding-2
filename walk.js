@@ -257,6 +257,9 @@ const CR = [
   [88, "Safe House", "สร้างบ้านพักริมถนน", "พอร์เตอร์ในพื้นที่", "ตะวันออกของเทอร์มินัล The Data Scientist", "The Data Scientist", "E"]
 ];
 const AID = window.AID || [];
+const MAIN = window.MAIN || [], STD = window.STD || [];
+const MX = ["Ciudad Nudo del Norte (C1)", "Villa Libre", "C1 South Distribution Center", "Former Geophysics Research Lab", "The Bokka", "The Artist"];
+const TAGTH = { "Breakable Cargo": "ของแตกง่าย", "Express": "ส่งด่วน", "Hazardous": "อันตราย", "Extremely Hazardous": "อันตรายมาก", "Elimination": "กำจัดศัตรู", "Chilled": "แช่เย็น", "Extremely Chilled": "เย็นจัด", "Keep Flat": "ถือให้ตรง", "Do Not Submerge": "ห้ามจุ่มน้ำ", "Vog Warning": "หมอกควันภูเขาไฟ" };
 // Completion Milestones 18 ข้อ — แหล่ง: คู่มือ Steam "100% Completion Milestones Guide"
 const ANIMALS = [["Wombat", "วอมแบต"], ["Koala", "โคอาลา"], ["Emu", "อีมู"], ["Lyrebird", "นกไลเออร์เบิร์ด"], ["Platypus", "ตุ่นปากเป็ด"], ["Tasmanian Devil", "แทสเมเนียนเดวิล"], ["Kangaroo", "จิงโจ้"], ["Echidna", "อีคิดนา"], ["Quokka", "ควอกกา"], ["Bilby", "บิลบี้"], ["Dog Mech", "หุ่นหมา Mech (ได้จาก SO 108)"]];
 const BIOTES = ["Cryptobiote", "Electrobiote", "Chlorobiote", "Chronobiote", "Necrobiote"];
@@ -267,7 +270,7 @@ const MS = [
   ["Species of Animal Rescued", "ช่วยสัตว์ครบทุกสายพันธุ์แล้วส่ง Animal Shelter: สัตว์ป่า 10 ชนิดกับหุ่นหมา Mech ใส่ Quokka (Animal Shelter ระดับ 4) หรือชุด Rescue Suit (The Adventurer ระดับ 4) แล้วสัตว์จะไม่หนี", () => [st.an.filter(i => i < ANIMALS.length).length, ANIMALS.length], "an"],
   ["Biote Species Eaten", "กิน Biote ครบทุกชนิดอย่างน้อยชนิดละครั้ง", () => [st.bi.filter(i => i < BIOTES.length).length, BIOTES.length], "bi"],
   ["APAS Enhancements Developed", "ได้ APAS Enhancement ครบ 48 อย่าง จากการเพิ่ม Porter Grade ทุกสายและระดับการเชื่อมต่อ รายชื่อทั้งหมดอยู่ในคลังข้อมูล แท็บ APAS", null],
-  ["Number of Max Rank Evaluations", "ทำ Standard Order ทั้ง 400 งานให้ได้แรงก์สูงสุด (Story: S, Casual: Legend, Normal: Legend of Legends, Brutal: Legend of Legends of Legends) ระวัง: ถ้าเพิ่มระดับความยากกลางเกมแล้วทำงานในระดับใหม่ ต้องทำทุกงานใหม่ที่ระดับนั้น", null],
+  ["Number of Max Rank Evaluations", "ทำ Standard Order ทั้ง 400 งานให้ได้แรงก์สูงสุด (Story: S, Casual: Legend, Normal: Legend of Legends, Brutal: Legend of Legends of Legends) ระวัง: ถ้าเพิ่มระดับความยากกลางเกมแล้วทำงานในระดับใหม่ ต้องทำทุกงานใหม่ที่ระดับนั้น ติ๊กได้ในแท็บ Standard Order", () => [st.sd.filter(n => STD.some(x => x[0] === n)).length, STD.length]],
   ["Offline Aid Requests Completed", "ทำ Aid Request จาก NPC ครบ 88 รายการ", () => [st.ar.filter(n => n >= 1 && n <= AID.length).length, AID.length]],
   ["Drills Completed at the Firing Range", "เล่น VR Training ครบ 22 โปรแกรมอย่างน้อยครั้งละหนึ่ง (ไม่ต้องได้ S) เข้าได้บน DHV Magellan หรือจากห้องส่วนตัวตอนดูอาวุธ", null],
   ["Nightmares Completed", "เล่น Trapped in a Strange Realm ครบ 3 ด่าน (ฉากของนีลในตอน Conflagration, Deluge และ Quake) ผ่าน VR Training หลังเชื่อม Heartman's Lab", null],
@@ -289,6 +292,7 @@ const MO_EP = (() => {
   const m = {};
   const set = (a, b, ep) => { for (let n = a; n <= b; n++) m[n] = ep };
   set(1, 7, "1–2"); set(8, 14, "3"); set(15, 16, "4"); set(17, 17, "5"); set(18, 23, "6"); set(24, 30, "7"); set(32, 37, "8"); set(38, 43, "9"); set(44, 44, "10"); set(46, 46, "12");
+  MAIN.forEach(([n, ep]) => { m[n] = String(ep) });
   return m;
 })();
 // ปลายทางของภารกิจหลักที่ตรงกับสถานที่ในรายการที่ตั้ง (LOC) หรือชื่อสถานที่ที่ไม่มีข้อมูลที่ตั้ง
@@ -319,16 +323,16 @@ const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน",
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [], cr: Array.isArray(s.cr) ? s.cr : [], ar: Array.isArray(s.ar) ? s.ar : [], so: Array.isArray(s.so) ? s.so : [], an: Array.isArray(s.an) ? s.an : [], bi: Array.isArray(s.bi) ? s.bi : [], ms: Array.isArray(s.ms) ? s.ms : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [], an: [], bi: [], ms: [] } } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [], cr: Array.isArray(s.cr) ? s.cr : [], ar: Array.isArray(s.ar) ? s.ar : [], so: Array.isArray(s.so) ? s.so : [], an: Array.isArray(s.an) ? s.an : [], bi: Array.isArray(s.bi) ? s.bi : [], ms: Array.isArray(s.ms) ? s.ms : [], sd: Array.isArray(s.sd) ? s.sd : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [], an: [], bi: [], ms: [], sd: [] } } };
 let st = load(), view = "road", flt = "all";
 // ย้ายติ๊กงานก่อสร้างแบบเดิม (เก็บเป็นลำดับใน CR) ไปเก็บเป็นเลข Aid Request
 if (st.cr.length && !st.ar.length) st = { ...st, ar: st.cr.map(i => CR[i] && CR[i][0]).filter(Boolean) };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
 const stars = i => +(st.fac[i] || 0);
-const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"], ["ar", "Aid Request 88"], ["so", "Sub Order 25"], ["ms", "Milestones 18"]];
+const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"], ["ar", "Aid Request 88"], ["so", "Sub Order 25"], ["ms", "Milestones 18"], ["sd", "Standard Order 400"]];
 const sum = () => {
   const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
-  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N], ["Dock", st.dk.filter(n => n >= 1 && n <= DK_N).length, DK_N], ["Aid Request", st.ar.filter(n => n >= 1 && n <= AID.length).length, AID.length], ["งานก่อสร้าง", CR.filter(c => st.ar.includes(c[0])).length, CR.length], ["Sub Order", st.so.filter(n => SUBS.some(x => x[0] === n)).length, SUBS.length]];
+  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N], ["Dock", st.dk.filter(n => n >= 1 && n <= DK_N).length, DK_N], ["Aid Request", st.ar.filter(n => n >= 1 && n <= AID.length).length, AID.length], ["งานก่อสร้าง", CR.filter(c => st.ar.includes(c[0])).length, CR.length], ["Sub Order", st.so.filter(n => SUBS.some(x => x[0] === n)).length, SUBS.length], ["Standard Order", st.sd.filter(n => STD.some(x => x[0] === n)).length, STD.length]];
   $("wsum").innerHTML = items.map(([l, n, t]) => `<div><small>${l}</small><strong>${n}<span>/${t}</span></strong><span class="wb"><i style="width:${n / t * 100}%"></i></span></div>`).join("");
 };
 const chipBar = list => `<div class="wchips">${list.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === flt}">${l}</button>`).join("")}</div>`;
@@ -354,12 +358,12 @@ const road = () => `
 <li>ประตู The Motherhood จะถามวันเกิดที่กรอกตอนเริ่มเกม ลืมก็ดูได้ใน Corpus</li>
 </ul>`;
 const moView = () => {
-  let h = `<p class="mute">ชื่อภารกิจบางข้อบอกใบ้เนื้อเรื่อง ชื่อภาษาอังกฤษตรงกับในเกม ป้ายตอนมาจากหมุดภารกิจบนแผนที่ Wand (ภารกิจที่ไม่มีป้าย ยังไม่มีแหล่งยืนยันว่าอยู่ตอนไหน) ภารกิจที่ส่งของไปสถานที่ที่รู้ที่ตั้ง จะมีที่ตั้งและเข็มทิศบอกทิศของปลายทางเทียบกับจุดสังเกต ตำแหน่งหมุดภารกิจแม่นยำ 50 จุดดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Order</p><div class="wlist">`;
+  let h = `<p class="mute">ชื่อภารกิจบางข้อบอกใบ้เนื้อเรื่อง ชื่อภาษาอังกฤษตรงกับในเกม ตอน เส้นทาง และขนาดสินค้ามาจากคู่มือ Steam “Full Order List” ภารกิจที่ส่งของไปสถานที่ที่รู้ที่ตั้ง จะมีที่ตั้งและเข็มทิศบอกทิศของปลายทางเทียบกับจุดสังเกต ตำแหน่งหมุดภารกิจแม่นยำ 50 จุดดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Order</p><div class="wlist">`;
   MO.forEach(([n, th, en, tip]) => {
     const ph = PHASES.find(p => p[0] === n);
     if (ph) h += `<h3 class="wph">${esc(ph[1])}</h3>`;
-    const ep = MO_EP[n], dest = MO_DEST[n], loc = dest && LOC[dest], cmp = loc && loc[1] ? compass([loc[1], loc[2]]) : "";
-    h += `<label class="wrow${cmp ? " whs" : ""}" for="mo${n}"><input type="checkbox" id="mo${n}" data-mo="${n}" ${st.mo.includes(n) ? "checked" : ""}><span><b>MO ${String(n).padStart(2, "0")}</b> ${esc(th)}${ep ? ` <b class="ton">ตอนที่ ${ep}</b>` : ""}<small>${esc(en)}</small>${dest ? `<small><b>ปลายทาง:</b> ${esc(dest)}${loc ? ` · ${esc(loc[0])}` : ""}</small>` : ""}${tip ? `<em>${esc(tip)}</em>` : ""}</span>${cmp}</label>`;
+    const mr = MAIN.find(x => x[0] === n), ep = MO_EP[n], dest = MO_DEST[n] || (mr && LOC[mr[3]] ? mr[3] : null), loc = dest && LOC[dest], cmp = loc && loc[1] ? compass([loc[1], loc[2]]) : "";
+    h += `<label class="wrow${cmp ? " whs" : ""}" for="mo${n}"><input type="checkbox" id="mo${n}" data-mo="${n}" ${st.mo.includes(n) ? "checked" : ""}><span><b>MO ${String(n).padStart(2, "0")}</b> ${esc(th)}${ep ? ` <b class="ton">ตอนที่ ${ep}</b>` : ""}<small>${esc(en)}</small>${mr ? `<small><b>เส้นทาง:</b> ${esc(mr[2])} → ${esc(mr[3])}${mr[4] !== "None" ? ` · สินค้า ${esc(mr[4])}` : ""}</small>` : ""}${loc ? `<small><b>ที่ตั้งปลายทาง:</b> ${esc(loc[0])}</small>` : ""}${tip ? `<em>${esc(tip)}</em>` : ""}</span>${cmp}</label>`;
   });
   return h + `</div>`;
 };
@@ -468,9 +472,24 @@ const msView = () => {
     return `<div class="wrow msr${ok ? " done" : ""}">${pr ? box : `<label for="ms${i}" class="msl">${box}</label>`}${head}${subs ? `<div class="pbg msub">${subs}</div>` : ""}</div>`;
   }).join("")}</div>`;
 };
+const sdView = () => {
+  const q = (($("wq") || {}).value || "").trim().toLowerCase();
+  const rows = STD.filter(([no, t, tags, from, to]) => (flt === "all" || (flt === "left" && !st.sd.includes(no)) || (flt === "mx" && MX.includes(from)) || (flt === "au" && !MX.includes(from)) || tags.includes(flt)) && (!q || [t, from, to].join(" ").toLowerCase().includes(q)));
+  let last = "";
+  const list = rows.map(([no, t, tags, from, to, cargo]) => {
+    const head = from !== last ? `<h3 class="wph">${esc(from)}</h3>` : "";
+    last = from;
+    return head + chk("sd", no, `${no}. ${t}`, tags.map(x => TAGTH[x] || x).join(" · "), [["small", `ปลายทาง: ${to}${cargo !== "None" ? ` · สินค้า ${cargo}` : ""}`]]);
+  }).join("");
+  const done = st.sd.filter(n => STD.some(x => x[0] === n)).length;
+  return `<p class="mute">Standard Order ทั้ง 400 งาน (เลข 200–599) เริ่มรับได้ตั้งแต่ตอนที่ 3 ทำซ้ำได้หลังพักสั้น ๆ ชื่องานคงเป็นภาษาอังกฤษตามในเกมเพื่อให้ค้นหาตรงกัน จัดกลุ่มตามผู้ขอ Milestone ต้องได้แรงก์สูงสุดทุกงาน ติ๊กเมื่อได้แรงก์สูงสุดแล้ว (ทำไปแล้ว ${done}/400)</p>` +
+    chipBar([["all", "ทั้งหมด"], ["left", "ยังไม่ทำ"], ["mx", "เม็กซิโก"], ["au", "ออสเตรเลีย"], ...Object.entries(TAGTH)]) +
+    `<input type="search" id="wq" value="${esc(q)}" placeholder="ค้นหาชื่องาน ผู้ขอ หรือปลายทาง" aria-label="ค้นหา Standard Order">` +
+    `<p class="mute">แสดง ${rows.length} จาก ${STD.length} งาน</p><div class="wlist">${list || `<p class="empty">ไม่พบงานที่ตรงกับเงื่อนไข</p>`}</div>`;
+};
 const draw = () => {
   $("wtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
-  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : view === "ar" ? arView() : view === "so" ? soView() : view === "ms" ? msView() : trView();
+  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : view === "ar" ? arView() : view === "so" ? soView() : view === "ms" ? msView() : view === "sd" ? sdView() : trView();
   sum();
 };
 $("wtabs").innerHTML = VIEWS.map(([k, l]) => `<button type="button" role="tab" data-v="${k}" aria-selected="false">${l}</button>`).join("");
@@ -513,7 +532,7 @@ $("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p 
 let armed = false;
 $("wreset").addEventListener("click", () => {
   if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
-  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [], an: [], bi: [], ms: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [], an: [], bi: [], ms: [], sd: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
 });
 draw();
 }
