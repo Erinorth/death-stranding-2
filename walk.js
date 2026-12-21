@@ -199,6 +199,7 @@ const ROADS = [
 const PNOTE = { "01-09": "ช่วงตะวันตกของ F5 ปลดล็อกปลายตอนที่ 8", "01-10": "ช่วงตะวันตกของ F5 ปลดล็อกปลายตอนที่ 8", "03-04": "Twin Valley Mine อยู่ถัดจากจุดนี้", "03-08": "ใกล้ The Data Scientist จุดแยกไป AUS‑04" };
 const apCodes = ([h, n]) => Array.from({ length: n }, (_, k) => `${h}-${String(k + 1).padStart(2, "0")}`);
 const AP_ALL = ROADS.flatMap(apCodes);
+const PB_N = 20; // จำนวน Post Box ตามเช็กลิสต์ของ Wand
 // โมโนเรล: [ชื่อสาย, ชื่อไทย, สถานี [ชื่อ, รหัสช่วงถัดไป, จำนวน Tracklayer], หมายเหตุ]
 // แหล่ง: คู่มือ Steam "100% Completion Milestones Guide" — Tracklayer เรียงตามช่วงระหว่างสถานี
 const RAILS = [
@@ -223,14 +224,14 @@ const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน",
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [] } } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [] } } };
 let st = load(), view = "road", flt = "all";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
 const stars = i => +(st.fac[i] || 0);
 const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"]];
 const sum = () => {
   const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
-  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length]];
+  const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N]];
   $("wsum").innerHTML = items.map(([l, n, t]) => `<div><small>${l}</small><strong>${n}<span>/${t}</span></strong><span class="wb"><i style="width:${n / t * 100}%"></i></span></div>`).join("");
 };
 const chipBar = list => `<div class="wchips">${list.map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === flt}">${l}</button>`).join("")}</div>`;
@@ -313,7 +314,10 @@ const infView = () => `
 <p class="mute">ซ่อมด้วย Tracklayer (เสาดำสูงมีไฟสีฟ้าบนยอด มองเห็นได้จากไกล) ทั้งแผนที่มี 33 ต้น เทวัสดุ Chiral Crystal, Resins และ Special Alloys ลงไปจนครบ รางช่วงนั้นจะซ่อมตัวเอง Tracklayer จะไม่ขึ้นบนแผนที่จนกว่าจะเจอ ลองหาตามขอบแผนที่ และเมื่อเจอต้นหนึ่งมักเห็นต้นถัดไปอยู่ไกล ๆ ซ่อมครบ 1 สายได้ถ้วย Rail Restorer ซึ่งต้องซ่อมเหมืองบนเส้นทางด้วย</p>
 <p class="mute">แผนผังด้านล่างเรียงสถานีตามแนวราง Tracklayer แต่ละต้นอยู่ในช่วงระหว่างสถานีสองแห่งที่ขนาบอยู่ รหัสบนเสา (เช่น AUS-RAIL-NW02-03) ตรงกับในแผนผัง กดที่รหัสเพื่อติ๊กว่าซ่อมแล้ว ตำแหน่งแม่นยำของแต่ละต้นดูจาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Tracklayer</p>
 <div class="rails">${RAILS.map(r => { const [en, th, sts, note] = r, codes = tlCodes(r), done = codes.filter(c => st.tl.includes(c)).length; return `<article class="rail${done === codes.length ? " full" : ""}"><div class="wh"><h3>${esc(en)}</h3><span class="wreg">${esc(th)} · ซ่อมแล้ว <b data-rc="${esc(en)}">${done}</b>/${codes.length}</span></div>${note ? `<p>${esc(note)}</p>` : ""}<ol class="rl">${sts.map(([name, seg, n], j) => `<li class="rs"><b>${esc(name)}</b></li>${seg ? `<li class="rg"><small>ช่วง ${seg}: ${esc(name)} → ${esc(sts[j + 1][0])}</small><div>${Array.from({ length: n }, (_, k) => { const c = `AUS-RAIL-${seg}-0${k + 1}`; return `<label class="tl" for="tl-${c}"><input type="checkbox" id="tl-${c}" data-tl="${c}" ${st.tl.includes(c) ? "checked" : ""}><span>${seg}-0${k + 1}</span></label>` }).join("")}</div></li>` : ""}`).join("")}</ol></article>` }).join("")}</div>
-<p class="mute">ทั้ง 3 สายรวมกันมี Tracklayer ${TL_ALL.length} ต้น ซ่อมครบทุกสายเป็นหนึ่งใน Milestone ของการเก็บ 100%</p>`;
+<p class="mute">ทั้ง 3 สายรวมกันมี Tracklayer ${TL_ALL.length} ต้น ซ่อมครบทุกสายเป็นหนึ่งใน Milestone ของการเก็บ 100%</p>
+<h3>MULE Post Box 20 ตู้</h3>
+<p class="mute">ตู้ไปรษณีย์ของ MULE ที่กระจายอยู่ทั่วออสเตรเลีย เป็นแหล่งวัสดุเสริมอีกทาง ยังไม่มีคู่มือที่บรรยายตำแหน่งรายตู้เป็นข้อความ ใช้ตัวติดตามนี้นับว่าเจอแล้วกี่ตู้ ส่วนตำแหน่งดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Post Box หรือ <a href="https://mapmaster.io/games/death-stranding-2-on-the-beach/guides/Postbox">MapMaster</a> หมายเลขตู้ด้านล่างเป็นแค่ลำดับสำหรับติ๊กนับ ไม่ได้ตรงกับในเกม</p>
+<article class="rail${st.pb.length >= PB_N ? " full" : ""}" id="pbx"><div class="wh"><h3>Post Box</h3><span class="wreg">เจอแล้ว <b data-rc>${st.pb.filter(n => n >= 1 && n <= PB_N).length}</b>/${PB_N}</span></div><div class="pbg">${Array.from({ length: PB_N }, (_, k) => k + 1).map(n => `<label class="tl" for="pb-${n}"><input type="checkbox" id="pb-${n}" data-pb="${n}" ${st.pb.includes(n) ? "checked" : ""}><span>ตู้ ${n}</span></label>`).join("")}</div></article>`;
 const draw = () => {
   $("wtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
   $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : trView();
@@ -329,6 +333,11 @@ $("wpane").addEventListener("change", e => {
     const c = t.dataset.tl; st = { ...st, tl: t.checked ? [...st.tl, c] : st.tl.filter(x => x !== c) };
     const r = RAILS.find(x => tlCodes(x).includes(c)), codes = tlCodes(r), done = codes.filter(x => st.tl.includes(x)).length, art = t.closest(".rail");
     art.querySelector("[data-rc]").textContent = done; art.classList.toggle("full", done === codes.length);
+  }
+  if (t.dataset.pb) {
+    const n = +t.dataset.pb; st = { ...st, pb: t.checked ? [...st.pb, n] : st.pb.filter(x => x !== n) };
+    const done = st.pb.filter(x => x >= 1 && x <= PB_N).length, art = $("pbx");
+    art.querySelector("[data-rc]").textContent = done; art.classList.toggle("full", done === PB_N);
   }
   if (t.dataset.ap) {
     const c = t.dataset.ap; st = { ...st, ap: t.checked ? [...st.ap, c] : st.ap.filter(x => x !== c) };
@@ -348,7 +357,7 @@ $("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p 
 let armed = false;
 $("wreset").addEventListener("click", () => {
   if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
-  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
 });
 draw();
 }
