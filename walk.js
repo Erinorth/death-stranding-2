@@ -258,6 +258,47 @@ const CR = [
 ];
 const AID = window.AID || [];
 const MAIN = window.MAIN || [], STD = window.STD || [];
+// พื้นที่ BT แคมป์ศัตรู จุดน่าสนใจ และพื้นที่อันตราย — ชื่อจากเช็กลิสต์ของ Wand (เม็กซิโกและออสเตรเลีย)
+// ข้อมูลเสริมจาก Aid Request (คู่มือ Steam) และ Standard Order (Full Order List)
+// BT: [id, ประเทศ, ชื่อ, คำบรรยาย, จุดสังเกต, ทิศ]
+const BTA = [
+  [0, "MX", "BT Area Northeast of C1", "ตะวันออกเฉียงเหนือของ Ciudad Nudo del Norte (C1)", "Ciudad Nudo del Norte (C1)", "NE"],
+  [1, "MX", "BT Area South of C1", "ทางใต้ของ Ciudad Nudo del Norte (C1)", "Ciudad Nudo del Norte (C1)", "S"],
+  [2, "AU", "North of the Plate Gate", "ทางเหนือของ Plate Gate ฝั่งออสเตรเลีย", "Plate Gate", "N"],
+  [3, "AU", "Near the Government's Base: South", "ทางใต้ของ The Government's Base", "The Government's Base", "S"],
+  [4, "AU", "West of the Lone Commander", "ทางตะวันตกของ The Lone Commander", "The Lone Commander", "W"],
+  [5, "AU", "East of F1", "ตะวันออกของ West Fort Knot (F1)", "West Fort Knot (F1)", "E"],
+  [6, "AU", "Northwest of the Northern Environmental Observatory", "ตะวันตกเฉียงเหนือของหอสังเกตการณ์", "Northern Environmental Observatory", "NW"],
+  [7, "AU", "BT Area Northwest of the Pizza Chef", "ตะวันตกเฉียงเหนือของ The Pizza Chef", "The Pizza Chef", "NW"],
+  [8, "AU", "BT Area Southwest of the Pizza Chef", "ตะวันตกเฉียงใต้ของ The Pizza Chef · Standard Order ให้ปราบ BT ยักษ์ที่นี่", "The Pizza Chef", "SW"],
+  [9, "AU", "BT Area Weapons Factory", "โรงงานอาวุธ · เขต BT ใหญ่ใน SO 106", null, null],
+  [10, "AU", "Ghost Mech Factory", "โรงงาน Ghost Mech · ฉากของ MO 035 และ SO 122", null, null],
+  [11, "AU", "BT Area at the Ruins of F3", "ซากเมือง F3 ที่ F3 Crater", "F3 Crater", "C"],
+  [12, "AU", "Near the Chronobiologist: Southeast", "ตะวันออกเฉียงใต้ของ The Chronobiologist", "The Chronobiologist", "SE"],
+  [13, "AU", "South of the Metagenomicist", "ทางใต้ของ The Metagenomicist · Standard Order ให้ทำลาย BT ยักษ์ที่นี่", "The Metagenomicist", "S"],
+  [14, "AU", "North of the F5 East Distribution Center", "ทางเหนือของศูนย์ F5 · Standard Order ให้ปราบ BT ยักษ์ที่นี่", "F5 East Distribution Center", "N"],
+  [15, "AU", "BT Area Northwest of F4", "ตะวันตกเฉียงเหนือของ East Fort Knot (F4)", "East Fort Knot (F4)", "NW"],
+  [16, "AU", "North of F6", "ทางเหนือของ South Fort Knot (F6)", "South Fort Knot (F6)", "N"]
+];
+// แคมป์ศัตรู: [id, ประเทศ, ฝ่าย, ที่ตั้ง, แหล่งข้อมูล, จุดสังเกต, ทิศ]
+const CAMPS = [
+  [100, "MX", "Bandits", "ใกล้ Sam's Shelter", "Standard Order 201", null, null],
+  [101, "MX", "Bandits", "ตะวันออกเฉียงใต้ของ Villa Libre", "Aid Request 3, Standard Order 202–203", "Villa Libre", "SE"],
+  [102, "MX", "Bandits", "ใกล้ The Artist", "Standard Order", "The Artist", null],
+  [103, "MX", "Bandits", "ฐานโจรที่ชายแดนเก่า (Old Border)", "Standard Order “Seize the Bandit Base at the Old Border”", null, null],
+  [110, "AU", "Brigands", "ทางเหนือของ The Government's Base", "Aid Request 17", "The Government's Base", "N"],
+  [111, "AU", "Brigands", "ทางเหนือของ Western Environmental Observatory", "Aid Request 82", "Western Environmental Observatory", "N"],
+  [112, "AU", "Brigands", "ตะวันออกเฉียงใต้ของ West Fort Knot (F1)", "จุดน่าสนใจใน Wand", "West Fort Knot (F1)", "SE"],
+  [113, "AU", "Brigands", "ทางตะวันตกของ Northern Environmental Observatory", "Standard Order และ Aid Request 34", "Northern Environmental Observatory", "W"],
+  [114, "AU", "Bandits", "Twin Valley Mine", "Aid Request 42", null, null],
+  [120, "AU", "Armed Survivalists", "ทางตะวันออกของ F2 South Distribution Center (2 จุด)", "Wand", "F2 South Distribution Center", "E"],
+  [121, "AU", "Armed Survivalists", "ตะวันตกเฉียงใต้ของ The Motherhood (Standard Order ระบุว่าทางใต้)", "Wand, Standard Order", "The Motherhood", "SW"],
+  [122, "AU", "Armed Survivalists", "ตะวันออกเฉียงใต้ของ The Phantom Smith", "Wand, Aid Request 65 และ 80", "The Phantom Smith", "SE"],
+  [123, "AU", "Armed Survivalists", "ตะวันออกเฉียงเหนือของ The Pizza Chef ใกล้มาก", "Aid Request 86", "The Pizza Chef", "NE"]
+];
+// จุดน่าสนใจและพื้นที่อันตราย (ชื่อตามในเกม): [id, ประเทศ, ชื่อ]
+const POI = [["MX", "Border Bridges"], ["MX", "Frontier River/Upstream"], ["MX", "Old Crater"], ["MX", "Spider Hill"], ["AU", "AR Base Southeast of the Phantom Smith: Northern Area"], ["AU", "Armed Survivalist Base East"], ["AU", "Austral Ridge"], ["AU", "Brigand Base Southeast of F1: Southern Area"], ["AU", "Brigand Base Southeast of F1: Western Area"], ["AU", "Chiral Soil"], ["AU", "Cloudsea Valley"], ["AU", "F3 Crater (Cather Island)"], ["AU", "Ghost Mech Factory"], ["AU", "Great Falls"], ["AU", "Kunbarra Rocks"], ["AU", "North Edge Ridge"], ["AU", "Orange Coast"], ["AU", "Rainbow Valley Entrance"], ["AU", "Red Mist Cliffs: Western Area"], ["AU", "Ruins of West River Bridge"], ["AU", "South Glacial Coast"], ["AU", "Twin Valley Tunnel"], ["AU", "Weapons Factory: Eastern Area"], ["AU", "Western Environmental Observatory: Garbage Dump"]].map((x, i) => [200 + i, ...x]);
+const WARN = [["MX", "Great Canyon Creek"], ["AU", "Brigand Base Southeast of F1: Southwest Area"], ["AU", "Causeway Clay"], ["AU", "Central Highlands: Eastern Area"], ["AU", "Central Highlands: Northern Area"], ["AU", "Central Highlands: Southern Area"], ["AU", "Central Highlands: Southwestern Area"], ["AU", "Central Highlands: Western Area"], ["AU", "Cliffside River"], ["AU", "Firehawk's Valley"], ["AU", "Giant Tar Lake"], ["AU", "Gumtree Terrace"], ["AU", "Icy Mountain Trail"], ["AU", "North Edge Ridge: Southern Area"], ["AU", "North Edge River"], ["AU", "Northern Desert"], ["AU", "Northern Desert: Southern Area"], ["AU", "Northwest Coast"], ["AU", "Pillar Rocks"], ["AU", "Pincer Rivers"], ["AU", "Remains of the Scarlet River"], ["AU", "Scarlet Canyon"], ["AU", "South Edge River"], ["AU", "White River"]].map((x, i) => [300 + i, ...x]);
 const MX = ["Ciudad Nudo del Norte (C1)", "Villa Libre", "C1 South Distribution Center", "Former Geophysics Research Lab", "The Bokka", "The Artist"];
 const TAGTH = { "Breakable Cargo": "ของแตกง่าย", "Express": "ส่งด่วน", "Hazardous": "อันตราย", "Extremely Hazardous": "อันตรายมาก", "Elimination": "กำจัดศัตรู", "Chilled": "แช่เย็น", "Extremely Chilled": "เย็นจัด", "Keep Flat": "ถือให้ตรง", "Do Not Submerge": "ห้ามจุ่มน้ำ", "Vog Warning": "หมอกควันภูเขาไฟ" };
 // Completion Milestones 18 ข้อ — แหล่ง: คู่มือ Steam "100% Completion Milestones Guide"
@@ -323,13 +364,13 @@ const TIER = { P: "แพลทินัม", G: "ทอง", S: "เงิน",
 const KEY = "ds2-walk-v1";
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [], cr: Array.isArray(s.cr) ? s.cr : [], ar: Array.isArray(s.ar) ? s.ar : [], so: Array.isArray(s.so) ? s.so : [], an: Array.isArray(s.an) ? s.an : [], bi: Array.isArray(s.bi) ? s.bi : [], ms: Array.isArray(s.ms) ? s.ms : [], sd: Array.isArray(s.sd) ? s.sd : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [], an: [], bi: [], ms: [], sd: [] } } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY) || "{}"); return { mo: Array.isArray(s.mo) ? s.mo : [], fac: s.fac && typeof s.fac === "object" ? s.fac : {}, tr: Array.isArray(s.tr) ? s.tr : [], hs: Array.isArray(s.hs) ? s.hs : [], mn: Array.isArray(s.mn) ? s.mn : [], rd: Array.isArray(s.rd) ? s.rd : [], ml: Array.isArray(s.ml) ? s.ml : [], tl: Array.isArray(s.tl) ? s.tl : [], ap: Array.isArray(s.ap) ? s.ap : [], pb: Array.isArray(s.pb) ? s.pb : [], dk: Array.isArray(s.dk) ? s.dk : [], cr: Array.isArray(s.cr) ? s.cr : [], ar: Array.isArray(s.ar) ? s.ar : [], so: Array.isArray(s.so) ? s.so : [], an: Array.isArray(s.an) ? s.an : [], bi: Array.isArray(s.bi) ? s.bi : [], ms: Array.isArray(s.ms) ? s.ms : [], sd: Array.isArray(s.sd) ? s.sd : [], zn: Array.isArray(s.zn) ? s.zn : [] } } catch (e) { return { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [], an: [], bi: [], ms: [], sd: [], zn: [] } } };
 let st = load(), view = "road", flt = "all";
 // ย้ายติ๊กงานก่อสร้างแบบเดิม (เก็บเป็นลำดับใน CR) ไปเก็บเป็นเลข Aid Request
 if (st.cr.length && !st.ar.length) st = { ...st, ar: st.cr.map(i => CR[i] && CR[i][0]).filter(Boolean) };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)) } catch (e) { } };
 const stars = i => +(st.fac[i] || 0);
-const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"], ["ar", "Aid Request 88"], ["so", "Sub Order 25"], ["ms", "Milestones 18"], ["sd", "Standard Order 400"]];
+const VIEWS = [["road", "เส้นทาง 100%"], ["mo", "ภารกิจหลัก 49"], ["fac", "สถานที่ 42 แห่ง"], ["tr", "ถ้วยรางวัล 55"], ["hs", "ของสะสม: บ่อน้ำร้อน"], ["inf", "เหมือง ถนน โมโนเรล"], ["ar", "Aid Request 88"], ["so", "Sub Order 25"], ["ms", "Milestones 18"], ["sd", "Standard Order 400"], ["zn", "พื้นที่ BT และศัตรู"]];
 const sum = () => {
   const conn = FAC.filter((f, i) => stars(i) > 0).length, max = FAC.filter((f, i) => stars(i) === 5).length;
   const items = [["ภารกิจหลัก", st.mo.length, MO.length], ["เชื่อมสถานที่แล้ว", conn, FAC.length], ["5 ดาวแล้ว", max, FAC.length], ["ถ้วยรางวัล", st.tr.length, TR.length], ["บ่อน้ำร้อน", st.hs.length, HS.length], ["Tracklayer", st.tl.filter(c => TL_ALL.includes(c)).length, TL_ALL.length], ["Auto-Paver", st.ap.filter(c => AP_ALL.includes(c)).length, AP_ALL.length], ["Post Box", st.pb.filter(n => n >= 1 && n <= PB_N).length, PB_N], ["Dock", st.dk.filter(n => n >= 1 && n <= DK_N).length, DK_N], ["Aid Request", st.ar.filter(n => n >= 1 && n <= AID.length).length, AID.length], ["งานก่อสร้าง", CR.filter(c => st.ar.includes(c[0])).length, CR.length], ["Sub Order", st.so.filter(n => SUBS.some(x => x[0] === n)).length, SUBS.length], ["Standard Order", st.sd.filter(n => STD.some(x => x[0] === n)).length, STD.length]];
@@ -421,7 +462,7 @@ const infView = () => `
 <p class="mute">คำขอให้สร้างสิ่งก่อสร้าง (Aid Request ประเภท Structure) ในออสเตรเลีย จุดที่ต้องสร้างจะขึ้นบนแผนที่เมื่อรับคำขอ สร้างด้วย PCC ตามชนิดที่ขอ ทำ Aid Request ครบทั้งหมดเป็นหนึ่งใน Milestone ของการเก็บ 100% เข็มทิศบอกทิศของจุดก่อสร้างเทียบกับจุดสังเกต</p>
 <div class="wlist">${CR.map(([no, type, req, from, loc, lm, d]) => chk("ar", no, type, "", [["small", `ผู้ขอ: ${from}`], ["small", `ที่ตั้ง: ${loc}`], ["em", `“${req}” · คำขอที่ ${no} ในคู่มือ`]], lm ? compass([lm, d]) : "")).join("")}</div>
 <h3>MULE Post Box 20 ตู้</h3>
-<p class="mute">ตู้ไปรษณีย์ของ MULE ที่กระจายอยู่ทั่วออสเตรเลีย เป็นแหล่งวัสดุเสริมอีกทาง ยังไม่มีคู่มือที่บรรยายตำแหน่งรายตู้เป็นข้อความ ใช้ตัวติดตามนี้นับว่าเจอแล้วกี่ตู้ ส่วนตำแหน่งดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Post Box หรือ <a href="https://mapmaster.io/games/death-stranding-2-on-the-beach/guides/Postbox">MapMaster</a> หมายเลขตู้ด้านล่างเป็นแค่ลำดับสำหรับติ๊กนับ ไม่ได้ตรงกับในเกม</p>
+<p class="mute">ตู้ไปรษณีย์ของ MULE ที่กระจายอยู่ทั่วออสเตรเลีย เป็นแหล่งวัสดุเสริมอีกทาง ยังไม่มีคู่มือที่บรรยายตำแหน่งรายตู้เป็นข้อความ ใช้ตัวติดตามนี้นับว่าเจอแล้วกี่ตู้ ส่วนตำแหน่งดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Post Box หรือ <a href="https://mapmaster.io/games/death-stranding-2-on-the-beach/guides/Postbox">MapMaster</a> หมายเลขตู้ด้านล่างเป็นแค่ลำดับสำหรับติ๊กนับ ไม่ได้ตรงกับในเกม ตัวติดตามนี้นับเฉพาะออสเตรเลีย ส่วนเม็กซิโกมีอีก 9 ตู้ (MULE Postbox 7 และ Post Box 2) ตามเช็กลิสต์ของ Wand</p>
 <article class="rail${st.pb.length >= PB_N ? " full" : ""}" id="pbx"><div class="wh"><h3>Post Box</h3><span class="wreg">เจอแล้ว <b data-rc>${st.pb.filter(n => n >= 1 && n <= PB_N).length}</b>/${PB_N}</span></div><div class="pbg">${Array.from({ length: PB_N }, (_, k) => k + 1).map(n => `<label class="tl" for="pb-${n}"><input type="checkbox" id="pb-${n}" data-pb="${n}" ${st.pb.includes(n) ? "checked" : ""}><span>ตู้ ${n}</span></label>`).join("")}</div></article>
 <h3>ท่าจอดยาน DHV Magellan (Dock) 29 จุด</h3>
 <p class="mute">Dock คือจุดที่ยาน DHV Magellan แล่นไปจอดได้ตามกระแสทาร์ ใช้เป็นการเดินทางเร็ว ปลดล็อกหลัง Main Order 012 ที่ West Fort Knot (หลังบอส Mech ยักษ์) ไปได้เฉพาะสถานที่ที่ค้นพบแล้วและเชื่อมเข้าเครือข่ายไครัล บนแผนที่ใช้ไอคอนรูปยาน ต้องยืนอยู่บนยานหรือในโรงจอดข้างเทอร์มินัลตอนกดยืนยัน ไม่อย่างนั้นยานจะออกไปโดยไม่มีคุณ หรือจะเรียกยานมารับที่จุดที่ยืนอยู่ก็ได้</p>
@@ -430,7 +471,7 @@ const infView = () => `
 <li>บางช่วงของเนื้อเรื่องจะใช้ยานเดินทางไม่ได้ จนกว่าจะเล่นต่อไปถึงจุดหนึ่ง</li>
 <li>ไม่ใช่ทุกสถานที่ที่มีบ่อทาร์ให้ยานจอด แต่ส่วนใหญ่มี</li>
 </ul>
-<p class="mute">ยังไม่มีคู่มือที่บอกชื่อหรือตำแหน่ง Dock รายจุด เช็กลิสต์ของ Wand ตั้งชื่อทุกจุดว่า "Dock" เหมือนกันหมด หมายเลขด้านล่างเป็นแค่ลำดับสำหรับติ๊กนับ ตำแหน่งดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Dock</p>
+<p class="mute">ยังไม่มีคู่มือที่บอกชื่อหรือตำแหน่ง Dock รายจุด เช็กลิสต์ของ Wand ตั้งชื่อทุกจุดว่า "Dock" เหมือนกันหมด ตัวติดตามนี้นับเฉพาะออสเตรเลีย เม็กซิโกมีอีก 5 จุด หมายเลขด้านล่างเป็นแค่ลำดับสำหรับติ๊กนับ ตำแหน่งดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Dock</p>
 <article class="rail${st.dk.length >= DK_N ? " full" : ""}" id="dkx"><div class="wh"><h3>Dock</h3><span class="wreg">เจอแล้ว <b data-rc>${st.dk.filter(n => n >= 1 && n <= DK_N).length}</b>/${DK_N}</span></div><div class="pbg">${Array.from({ length: DK_N }, (_, k) => k + 1).map(n => `<label class="tl" for="dk-${n}"><input type="checkbox" id="dk-${n}" data-dk="${n}" ${st.dk.includes(n) ? "checked" : ""}><span>จุด ${n}</span></label>`).join("")}</div></article>`;
 const arView = () => {
   const q = (($("wq") || {}).value || "").trim().toLowerCase();
@@ -487,9 +528,27 @@ const sdView = () => {
     `<input type="search" id="wq" value="${esc(q)}" placeholder="ค้นหาชื่องาน ผู้ขอ หรือปลายทาง" aria-label="ค้นหา Standard Order">` +
     `<p class="mute">แสดง ${rows.length} จาก ${STD.length} งาน</p><div class="wlist">${list || `<p class="empty">ไม่พบงานที่ตรงกับเงื่อนไข</p>`}</div>`;
 };
+const znView = () => {
+  const cmpOf = (lm, d) => { const l = lm && (LOC[lm] || lm); return lm && d ? compass([lm, d]) : "" };
+  const reg = c => c === "MX" ? "เม็กซิโก" : "ออสเตรเลีย";
+  const pill = ([id, c, n]) => `<label class="tl" for="zn-${id}"><input type="checkbox" id="zn-${id}" data-k="zn" data-i="${id}" ${st.zn.includes(id) ? "checked" : ""}><span>${esc(n)}<small>${reg(c)}</small></span></label>`;
+  const cnt = arr => `${arr.filter(x => st.zn.includes(x[0])).length}/${arr.length}`;
+  return `<p class="mute">รวมพื้นที่ที่ต้องระวังและจุดสำรวจทั้งสองภูมิภาค ชื่อตามในเกมจากเช็กลิสต์ของ Wand บางรายการเพิ่มข้อมูลจาก Aid Request และ Standard Order เข็มทิศบอกทิศของพื้นที่เทียบกับจุดสังเกต ติ๊กเมื่อเคลียร์หรือค้นพบแล้ว ตำแหน่งแม่นยำดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a></p>
+<h3>พื้นที่ BT ${cnt(BTA)}</h3>
+<p class="mute">เขตที่มี BT และฝน Timefall ใช้ BB หรือ Odradek สแกนก่อนเข้า เลี่ยงได้ก็เลี่ยง หรือเตรียมกระสุนเลือด Blood Grenade และ EX Grenade ไว้ Wand นับในออสเตรเลีย 16 จุดและเม็กซิโก 3 จุด รายการนี้มีเฉพาะจุดที่ระบุชื่อ</p>
+<div class="wlist">${BTA.map(([id, c, n, desc, lm, d]) => chk("zn", id, n, reg(c), [["small", desc]], cmpOf(lm, d))).join("")}</div>
+<h3>แคมป์ศัตรู ${cnt(CAMPS)}</h3>
+<p class="mute">Bandits อยู่ในเม็กซิโก ส่วน Brigands และ Armed Survivalists อยู่ในออสเตรเลีย (ภาค 2 ไม่มี MULE แบบภาคแรก) Wand นับแคมป์ Bandits 3, Brigands 3 และ Armed Survivalists 4 จุด รายการนี้รวมแคมป์ที่คู่มืออื่นระบุไว้ด้วย บางจุดอาจเป็นแคมป์เดียวกัน</p>
+<div class="wlist">${CAMPS.map(([id, c, side, loc, src, lm, d]) => chk("zn", id, `${side}: ${loc}`, reg(c), [["small", `ข้อมูลจาก ${src}`]], cmpOf(lm, d))).join("")}</div>
+<h3>จุดน่าสนใจ ${cnt(POI)}</h3>
+<div class="pbg">${POI.map(pill).join("")}</div>
+<h3>พื้นที่อันตราย ${cnt(WARN)}</h3>
+<p class="mute">พื้นที่ที่มีภัยธรรมชาติหรือภูมิประเทศอันตราย เช่น แม่น้ำเชี่ยว ทะเลสาบทาร์ ทางเดินภูเขาน้ำแข็ง และทะเลทราย เตรียมอุปกรณ์ให้เหมาะก่อนเข้า</p>
+<div class="pbg">${WARN.map(pill).join("")}</div>`;
+};
 const draw = () => {
   $("wtabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
-  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : view === "ar" ? arView() : view === "so" ? soView() : view === "ms" ? msView() : view === "sd" ? sdView() : trView();
+  $("wpane").innerHTML = view === "road" ? road() : view === "mo" ? moView() : view === "fac" ? facView() : view === "hs" ? hsView() : view === "inf" ? infView() : view === "ar" ? arView() : view === "so" ? soView() : view === "ms" ? msView() : view === "sd" ? sdView() : view === "zn" ? znView() : trView();
   sum();
 };
 $("wtabs").innerHTML = VIEWS.map(([k, l]) => `<button type="button" role="tab" data-v="${k}" aria-selected="false">${l}</button>`).join("");
@@ -521,7 +580,7 @@ $("wpane").addEventListener("change", e => {
   if (t.dataset.k) { const k = t.dataset.k, n = +t.dataset.i; st = { ...st, [k]: t.checked ? [...st[k], n] : st[k].filter(x => x !== n) } }
   if (t.dataset.hs) { const n = +t.dataset.hs; st = { ...st, hs: t.checked ? [...st.hs, n] : st.hs.filter(x => x !== n) } }
   save(); sum();
-  if (view === "ms" && (t.dataset.k === "an" || t.dataset.k === "bi" || t.dataset.k === "ms")) { const y = scrollY; draw(); scrollTo(0, y); }
+  if ((view === "ms" && (t.dataset.k === "an" || t.dataset.k === "bi" || t.dataset.k === "ms")) || (view === "zn" && t.dataset.k === "zn")) { const y = scrollY; draw(); scrollTo(0, y); }
 });
 $("wpane").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -532,7 +591,7 @@ $("wpane").addEventListener("input", e => { if (e.target.id === "wq") { const p 
 let armed = false;
 $("wreset").addEventListener("click", () => {
   if (!armed) { armed = true; $("wreset").textContent = "กดอีกครั้งเพื่อยืนยันการล้าง"; setTimeout(() => { armed = false; $("wreset").textContent = "ล้างความคืบหน้า" }, 4000); return }
-  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [], an: [], bi: [], ms: [], sd: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
+  armed = false; st = { mo: [], fac: {}, tr: [], hs: [], mn: [], rd: [], ml: [], tl: [], ap: [], pb: [], dk: [], cr: [], ar: [], so: [], an: [], bi: [], ms: [], sd: [], zn: [] }; save(); $("wreset").textContent = "ล้างความคืบหน้า"; draw();
 });
 draw();
 }
