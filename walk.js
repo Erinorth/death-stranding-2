@@ -202,39 +202,46 @@ const AP_ALL = ROADS.flatMap(apCodes);
 // ที่ตั้งของ Facility หลัก 14 แห่งในออสเตรเลีย (รายชื่อจาก Wand) เทียบกับจุดสังเกต รวบรวมจากคู่มือเหมือง บ่อน้ำร้อน ถนน และโมโนเรล
 // [คำบรรยาย, จุดสังเกตสำหรับเข็มทิศ, ทิศของสถานที่เทียบกับจุดสังเกต] — จุดสังเกตเป็น null เมื่อคู่มือไม่ได้ระบุทิศ
 const LOC = {
-  "West Fort Knot (F1)": ["ชายฝั่งตะวันตก ทางใต้ของ Mine North of F1 จุดเริ่มถนน AUS-01 และ AUS-02 และสถานีต้นทางโมโนเรลสาย Northwest", "Mine North of F1", "S"],
-  "Western Environmental Observatory": ["ตะวันตกเฉียงใต้ของทวีป ทางตะวันตกของ Smoke Hill Mine (เหมืองนี้อยู่ทางเหนือของ The Government's Base)", "Smoke Hill Mine", "W"],
-  "Northern Environmental Observatory": ["ทางตะวันตกของ Mine North of Tar Lake ถนน AUS-02 มีทางแยกมาที่นี่", "Mine North of Tar Lake", "W"],
-  "F2 South Distribution Center": ["ปลายทางของถนน AUS-02 ต้นทางของ AUS-03 และเป็นสถานีของโมโนเรลสาย Northwest", null, null],
-  "Heartman's Lab": ["มี Heartman's Spring อยู่ในอาคารสีขาว และเป็นที่อยู่ของ Hydrologist", "Heartman's Spring", "C"],
-  "The Motherhood": ["ทะเลทรายตะวันออกเฉียงเหนือ ทางตะวันออกเฉียงใต้ของ Northeastern Mine มี Miracle Spring อยู่ด้านนอกฝั่งตะวันตก", "Northeastern Mine", "SE"],
-  "East Fort Knot (F4)": ["ทางตะวันออกเฉียงใต้ของ Savanna Mine ปลายทางถนน AUS-03 ต้นทาง AUS-05 และเป็นสถานีโมโนเรลสาย East Coast", "Savanna Mine", "SE"],
-  "F5 East Distribution Center": ["ใต้เทือกเขาหิมะ ปลายทางของถนน AUS-01 และเป็นสถานีโมโนเรลสาย Trans-Crater", null, null],
-  "Eastern Environmental Observatory": ["เขตภูเขา ทางตะวันตกของ Clairvoyant Spring", "Clairvoyant Spring", "W"],
-  "South Fort Knot (F6)": ["ชายฝั่งตะวันออกเฉียงใต้ ทางใต้ของ Mine North of F6 ปลายทาง AUS-05 ต้นทาง AUS-06 และปลายทางโมโนเรลสาย East Coast", "Mine North of F6", "S"],
-  "Southern Environmental Observatory": ["ทางเหนือของ South Edge Mine ถนน AUS-06 มีทางแยกขึ้นมาที่นี่", "South Edge Mine", "N"],
-  "F7 North Distribution Center": ["ปลายทางของถนน AUS-06", null, null],
-  "F8 Terminal Fort Knot": ["ปลายทางของถนน AUS-07 ที่เลียบชายฝั่งตะวันตกเฉียงใต้ และสถานีต้นทางโมโนเรลสาย Trans-Crater", null, null],
-  // Prepper (รายชื่อจาก Wand 23 แห่ง) — ใส่เฉพาะแห่งที่คู่มือบรรยายความสัมพันธ์กับจุดอื่นไว้
-  "The Government's Base": ["ทางใต้ของ Smoke Hill Mine เป็นสถานที่แรกที่เชื่อมหลังข้ามมาออสเตรเลีย (MO 009)", "Smoke Hill Mine", "S"],
-  "The Lone Commander": ["ตะวันออกเฉียงใต้ของ The Government's Base ใกล้ Tar Lake และทางตะวันตกเฉียงใต้ของ Digestive Spring ที่อยู่บนหน้าผาเหนือทะเลสาบ", "The Government's Base", "SE"],
-  "Rainbow Valley": ["ถนน AUS-02 วิ่งจาก West Fort Knot ไปทางตะวันออกถึงที่นี่ ก่อนขึ้นเหนือผ่าน Animal Shelter", null, null],
-  "Animal Shelter": ["ทางใต้ของ Healing Spring (Beebom ว่าบ่ออยู่ตะวันตกเฉียงเหนือ) ถนน AUS-02 ผ่านใกล้ ๆ", "Healing Spring", "S"],
-  "The Inventor": ["บนเกาะทางเหนือของ Mine North of F1 เดินข้ามทาร์สีเหลือง หรือกระโดดลงจากโมโนเรลไปถึงได้", "Mine North of F1", "N"],
-  "The Dowser": ["ทางตะวันตกเฉียงใต้ของ Chiral Spring (ตาม GameRant)", "Chiral Spring", "SW"],
-  "The Architect": ["ทางตะวันออกของ Northern Environmental Observatory ใกล้ Twin Valley Mine", "Northern Environmental Observatory", "E"],
-  "The Data Scientist": ["ริมถนน AUS-03 ใกล้ Paver 03-08 จุดแยกไป AUS-04 จิงโจ้เผือกอยู่ทางเหนือของที่นี่", null, null],
-  "The Pioneer": ["ทางตะวันตกของ The Motherhood ริมถนน AUS-04 ระหว่าง The Data Scientist กับ Northeastern Mine", "The Motherhood", "W"],
-  "The Chronobiologist": ["ทางตะวันออกเฉียงเหนือของ Metallic Spring (ตาม Beebom)", "Metallic Spring", "NE"],
-  "The Ghost Hunter": ["เชิงเขาทางตะวันออกเฉียงเหนือของ The Chronobiologist และทางตะวันตกเฉียงใต้ของ Savanna Mine", "The Chronobiologist", "NE"],
-  "The Adventurer": ["เขตภูเขาหิมะ ทางตะวันตกเฉียงใต้ของ Recharging Spring", "Recharging Spring", "SW"],
-  "The Aeronautical Engineer": ["บนยอดเขา ตะวันตกเฉียงเหนือของ Eastern Environmental Observatory และทางใต้ของ Metallic Spring (ตาม GameRant)", "Eastern Environmental Observatory", "NW"],
-  "The Tar Therapist": ["ทางเหนือของ Mine North of F6 (Beebom ว่า Tar Spring อยู่ทางใต้ของที่นี่)", "Mine North of F6", "N"],
-  "BPAS": ["ล้อมด้วยภูเขา ทางตะวันออกของ The Adventurer และทางใต้ของ Recharging Spring", "The Adventurer", "E"],
-  "Mr. Impossible": ["ทางตะวันออกของ The Lone Commander และทางใต้ของ Tar Lake ของที่ต้องส่งให้อยู่ตามหน้าผารอบทะเลสาบ", "The Lone Commander", "E"],
-  "The Fisherman": ["ทางตะวันออกของ Rainbow Valley บนขอบปล่องภูเขาไฟ", "Rainbow Valley", "E"],
+  // แหล่ง: GameRant (Every Prepper & Facility Location in Australia), คู่มือ Steam (100% Achievements Guide), คู่มือเหมือง บ่อน้ำร้อน ถนน และโมโนเรล
+  // [คำบรรยาย, จุดสังเกตสำหรับเข็มทิศ, ทิศของสถานที่เทียบกับจุดสังเกต] — จุดสังเกตเป็น null เมื่อไม่มีทิศที่ยืนยันได้
   "The Artist": ["เม็กซิโก ตะวันตกเฉียงเหนือของ C1 South Distribution Center", "C1 South Distribution Center", "NW"],
-  "The Bokka": ["เม็กซิโก ตะวันออกเฉียงใต้ของ Villa Libre และทางตะวันตกของ C1", "Villa Libre", "SE"]
+  "The Bokka": ["เม็กซิโก ตะวันออกเฉียงใต้ของ Villa Libre และทางตะวันตกของ C1", "Villa Libre", "SE"],
+  "The Government's Base": ["ทางตะวันออกเฉียงเหนือของ Plate Gate เล็กน้อย ในออสเตรเลียตะวันตกเฉียงใต้ และทางใต้ของ Smoke Hill Mine เป็นสถานที่แรกที่เชื่อมหลังข้ามมาออสเตรเลีย (MO 009)", "Plate Gate", "NE"],
+  "Western Environmental Observatory": ["ตะวันตกเฉียงใต้ของทวีป ทางตะวันตกของ Smoke Hill Mine (เหมืองนี้อยู่ทางเหนือของ The Government's Base)", "Smoke Hill Mine", "W"],
+  "The Lone Commander": ["ตะวันออกเฉียงใต้ของ The Government's Base ใกล้ Tar Lake และทางตะวันตกเฉียงใต้ของ Digestive Spring ที่อยู่บนหน้าผาเหนือทะเลสาบ", "The Government's Base", "SE"],
+  "The Musician": ["ขอบตะวันตกของปล่องภูเขาไฟขนาดใหญ่ ซึ่งอยู่ทางตะวันออกของเส้นทางช่วงแรกในออสเตรเลีย ไปถึงต่อจาก Western Environmental Observatory ใน MO 011", null, null],
+  "West Fort Knot (F1)": ["กลางชายฝั่งตะวันตกของออสเตรเลีย ทางใต้ของ Mine North of F1 จุดเริ่มถนน AUS-01 และ AUS-02 และสถานีต้นทางโมโนเรลสาย Northwest", "Mine North of F1", "S"],
+  "The Inventor": ["บนเกาะเล็กนอกชายฝั่งตะวันตก ทางเหนือของ Mine North of F1 เดินข้ามทาร์สีเหลือง หรือกระโดดลงจากโมโนเรลไปถึงได้ สินค้าตกหล่นอยู่บนหาดทางเหนือของเกาะ", "Mine North of F1", "N"],
+  "Rainbow Valley": ["ตามแม่น้ำไปทางตะวันออกเฉียงเหนือจาก West Fort Knot เข้าเขตหุบเขาไม่นานก็ถึง ถนน AUS-02 วิ่งผ่าน", "West Fort Knot (F1)", "NE"],
+  "Rainy's Shelter": ["ฝั่งตรงข้ามแม่น้ำจาก Rainbow Valley เรนนี่จะส่งข้อความ SSS มาบอกว่ามีคนอยู่ในที่พักเดิมของเธอ", null, null],
+  "Animal Shelter": ["ทางเหนือของ Rainbow Valley ใกล้สุดหุบเขาก่อนออกสู่ที่ราบหินสีดำ และทางใต้ของ Healing Spring ถนน AUS-02 ผ่านใกล้ ๆ", "Rainbow Valley", "N"],
+  "Northern Environmental Observatory": ["ทางตะวันตกของ Mine North of Tar Lake ถนน AUS-02 มีทางแยกมาที่นี่", "Mine North of Tar Lake", "W"],
+  "F2 South Distribution Center": ["ทางตะวันตกของ Northern Environmental Observatory เล็กน้อย ปลายทางถนน AUS-02 ต้นทาง AUS-03 และเป็นสถานีของโมโนเรลสาย Northwest", "Northern Environmental Observatory", "W"],
+  "The Dowser": ["ริมชายฝั่งมุมตะวันตกเฉียงเหนือของออสเตรเลีย ทางตะวันตกเฉียงใต้ของ Chiral Spring", "Chiral Spring", "SW"],
+  "The Architect": ["ตะวันออกเฉียงเหนือของ Northern Environmental Observatory บนเนินใหญ่ใกล้น้ำตก ใกล้ Twin Valley Mine (คู่มือ Steam ว่าทางตะวันออก)", "Northern Environmental Observatory", "NE"],
+  "Heartman's Lab": ["บนเนินริมชายฝั่งเหนือ มองเห็นขอบตะวันตกของเขตทะเลทราย มี Heartman's Spring อยู่ในอาคารสีขาว และเป็นที่อยู่ของ Hydrologist", "Heartman's Spring", "C"],
+  "The Pizza Chef": ["ทางใต้ของ Heartman's Lab ฝั่งตรงข้ามของแคมป์ศัตรูขนาดใหญ่", "Heartman's Lab", "S"],
+  "The Data Scientist": ["ริมถนน AUS-03 ใกล้ Paver 03-08 จุดแยกไป AUS-04 เป็นจุดสุดท้ายก่อนเข้าทะเลทรายทางตะวันออกเฉียงเหนือ จิงโจ้เผือกอยู่ทางตะวันตกเฉียงเหนือของที่นี่", null, null],
+  "The Motherhood": ["กลางพื้นที่สีเขียวใจกลางทะเลทราย ทางตะวันออกเฉียงใต้ของ Northeastern Mine มี Miracle Spring อยู่ด้านนอกฝั่งตะวันตก", "Northeastern Mine", "SE"],
+  "The Pioneer": ["ขอบตะวันตกเฉียงเหนือของเขตทะเลทราย ทางตะวันตกของ The Motherhood ริมถนน AUS-04 ที่ไป Northeastern Mine", "The Motherhood", "W"],
+  "The Mechanic": ["ขอบตะวันออกของเขตทะเลทราย ทางเหนือของจุดสร้าง Jump Ramp ที่อยู่ตะวันออกของเกาะ Savanna (Aid Request 50)", null, null],
+  "East Fort Knot (F4)": ["ทางตะวันออกเฉียงใต้ของ Savanna Mine ปลายทางถนน AUS-03 ต้นทาง AUS-05 และเป็นสถานีโมโนเรลสาย East Coast จากที่นี่เส้นทางเข้าสู่เทือกเขา", "Savanna Mine", "SE"],
+  "The Chronobiologist": ["ขอบตะวันตกเฉียงเหนือของเทือกเขา ตะวันออกเฉียงใต้ของ The Pizza Chef ทางใต้ของ The Data Scientist และตะวันตกเฉียงใต้ของ The Ghost Hunter", "The Data Scientist", "S"],
+  "The Ghost Hunter": ["เชิงเขาทางตะวันออกเฉียงเหนือของ The Chronobiologist และทางตะวันตกเฉียงใต้ของ Savanna Mine", "The Chronobiologist", "NE"],
+  "The Metagenomicist": ["บนขอบตะวันออกเฉียงเหนือของปล่องภูเขาไฟ ฝั่งตะวันตกของเทือกเขา เดินลงใต้จาก The Architect ผ่าน Mine North of Tar Lake จะเจอก่อนลงไปทะเลสาบ", "Mine North of Tar Lake", "S"],
+  "The Fisherman": ["ริมฝั่งเหนือของ Tar Lake ฝั่งตะวันตกของเทือกเขา ตะวันตกเฉียงใต้ของ The Metagenomicist เล็กน้อย (คู่มือ Steam ว่าทางตะวันออกของ Rainbow Valley บนขอบปล่องภูเขาไฟ)", "The Metagenomicist", "SW"],
+  "F5 East Distribution Center": ["บนขอบตะวันออกเฉียงใต้ของปล่องภูเขาไฟ ตรงกับเชิงเขาฝั่งตะวันตกเฉียงใต้ ใต้เทือกเขาหิมะ ปลายทางของถนน AUS-01 และเป็นสถานีโมโนเรลสาย Trans-Crater", null, null],
+  "The Adventurer": ["ขอบใต้สุดของเทือกเขาหิมะ ทางตะวันตกเฉียงใต้ของ Recharging Spring", "Recharging Spring", "SW"],
+  "Eastern Environmental Observatory": ["ใต้ยอดเขากลางเทือกเขาเล็กน้อย ฝั่งเหนือ และทางตะวันตกของ Clairvoyant Spring", "Clairvoyant Spring", "W"],
+  "The Phantom Smith": ["ทางตะวันออกของ Eastern Environmental Observatory ลงเนินไปเล็กน้อย เป็นจุดแรกของช่วงที่สองในเทือกเขา", "Eastern Environmental Observatory", "E"],
+  "The Aeronautical Engineer": ["บนยอดเขาที่ไปถึงยาก ตะวันตกเฉียงเหนือของ Eastern Environmental Observatory ไม่ไกล ควรสร้าง Zip-Line ต่อจากหอสังเกตการณ์ และทางใต้ของ Metallic Spring (ตาม GameRant)", "Eastern Environmental Observatory", "NW"],
+  "South Fort Knot (F6)": ["เชิงเขามุมตะวันออกเฉียงใต้ของเทือกเขา ชายฝั่งตะวันออกเฉียงใต้ ทางใต้ของ Mine North of F6 ปลายทาง AUS-05 ต้นทาง AUS-06 และปลายทางโมโนเรลสาย East Coast", "Mine North of F6", "S"],
+  "The Tar Therapist": ["ซ่อนอยู่ในกองหินที่เชิงเขาฝั่งตะวันออก เดินลงใต้จาก East Fort Knot จะเจอก่อนถึง Mine North of F6 (Beebom ว่า Tar Spring อยู่ทางใต้ของที่นี่)", "Mine North of F6", "N"],
+  "Southern Environmental Observatory": ["ตะวันตกเฉียงใต้ของ South Fort Knot (F6) และทางเหนือของ South Edge Mine ถนน AUS-06 มีทางแยกขึ้นมาที่นี่", "South Fort Knot (F6)", "SW"],
+  "F7 North Distribution Center": ["อยู่ทางใต้ของทวีปแม้ชื่อจะเป็น North ทางตะวันตกเฉียงเหนือของ Southern Environmental Observatory ปลายทางของถนน AUS-06", "Southern Environmental Observatory", "NW"],
+  "BPAS": ["ในเทือกเขา ตะวันตกเฉียงใต้ของ F7 North Distribution Center (คู่มือ Steam ว่าทางตะวันออกของ The Adventurer) สินค้าตกหล่นของ BPAS อยู่ริมชายฝั่งใต้ใกล้น้ำแข็งลอย", "F7 North Distribution Center", "SW"],
+  "Mr. Impossible": ["บนหน้าผาหินทางตะวันตกของโรงงานอาวุธแห่งที่สองใกล้ทะเลสาบทาร์ (คู่มือ Steam ว่าทางตะวันออกของ The Lone Commander) สินค้าตกหล่นเริ่มต้นอยู่ชายฝั่งใต้รอบน้ำแข็งลอย", null, null],
+  "F8 Terminal Fort Knot": ["ปลายใต้สุดของแผนที่ ปลายทางของถนน AUS-07 ที่เลียบชายฝั่งตะวันตกเฉียงใต้ และสถานีต้นทางโมโนเรลสาย Trans-Crater ต้องทำ Sub Order ของ The Ghost Hunter ให้ครบเพื่อเข้าที่นี่ได้หลังจบเกม", null, null]
 };
 // Construction Request ในออสเตรเลีย 19 จุด — แหล่ง: คู่มือ Steam "100% Completion Milestones Guide" (Aid Request ประเภท Structure)
 // [เลขในคู่มือ, สิ่งก่อสร้าง, คำขอ, ผู้ขอ, ที่ตั้ง, จุดสังเกต, ทิศจากจุดสังเกต]
@@ -424,7 +431,7 @@ const facView = () => {
   const rows = FAC.map((f, i) => [f, i]).filter(([f, i]) => (flt === "all" || (flt === "opt" && f[4]) || (flt === "left" && stars(i) < 5) || f[1] === flt) && (!q || f.join(" ").toLowerCase().includes(q.toLowerCase())));
   return chipBar([["all", "ทั้งหมด"], ["เม็กซิโก", "เม็กซิโก"], ["ออสเตรเลีย", "ออสเตรเลีย"], ["opt", "ทางเลือก"], ["left", "ยังไม่ถึง 5 ดาว"]]) +
     `<input type="search" id="wq" value="${esc(q)}" placeholder="ค้นหาสถานที่หรือรางวัล" aria-label="ค้นหาสถานที่">` +
-    `<p class="mute">สถานที่ 32 แห่งมีข้อมูลที่ตั้งเทียบกับสถานที่ เหมือง บ่อน้ำร้อน ถนน และโมโนเรลรอบตัว รวบรวมจากคู่มือหลายแหล่ง เข็มทิศบอกทิศของสถานที่เทียบกับจุดสังเกต ไม่บอกระยะ อีก 6 แห่ง (Rainy’s Shelter, The Mechanic, The Metagenomicist, The Musician, The Phantom Smith, The Pizza Chef) และ F8 Delivery Depot ยังไม่มีคู่มือที่บรรยายที่ตั้ง ดูได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a></p><div class="wfac">${rows.length ? rows.map(([[name, reg, how, rw, opt], i]) => `<article><div class="wh"><h3>${esc(name)}</h3><span class="wreg">${esc(reg)}${opt ? " · ทางเลือก" : ""}</span></div><p>${esc(how)}</p>${LOC[name] ? `<div class="floc"><span><b>ที่ตั้ง:</b> ${esc(LOC[name][0])}</span>${LOC[name][1] ? compass([LOC[name][1], LOC[name][2]]) : ""}</div>` : ""}
+    `<p class="mute">สถานที่ 38 จาก 42 แห่งมีข้อมูลที่ตั้ง (อีก 4 แห่งในเม็กซิโก คือ Ciudad Nudo del Norte, Villa Libre, C1 South Distribution Center และ Former Geophysics Research Lab เป็นจุดบนเส้นทางหลักที่ภารกิจพาไปเอง) รวบรวมจาก GameRant คู่มือ Steam และคู่มือเหมือง บ่อน้ำร้อน ถนน และโมโนเรล เข็มทิศบอกทิศของสถานที่เทียบกับจุดสังเกต ไม่บอกระยะ จุดที่แหล่งข้อมูลระบุไม่ตรงกันจะเขียนไว้ในวงเล็บ ส่วน F8 Delivery Depot ที่อยู่ในรายชื่อของ Wand ไม่มีแหล่งใดอธิบาย น่าจะเป็นส่วนรับส่งของของ Terminal Fort Knot (ยังไม่ยืนยัน) ดูตำแหน่งแม่นยำได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a></p><div class="wfac">${rows.length ? rows.map(([[name, reg, how, rw, opt], i]) => `<article><div class="wh"><h3>${esc(name)}</h3><span class="wreg">${esc(reg)}${opt ? " · ทางเลือก" : ""}</span></div><p>${esc(how)}</p>${LOC[name] ? `<div class="floc"><span><b>ที่ตั้ง:</b> ${esc(LOC[name][0])}</span>${LOC[name][1] ? compass([LOC[name][1], LOC[name][2]]) : ""}</div>` : ""}
 <div class="wstar" role="group" aria-label="ระดับการเชื่อมต่อ ${esc(name)}">${[0, 1, 2, 3, 4, 5].map(s => `<button type="button" data-fac="${i}" data-s="${s}" aria-pressed="${stars(i) === s}" aria-label="${s === 0 ? "ยังไม่เชื่อม" : s + " ดาว"}">${s === 0 ? "–" : s}</button>`).join("")}</div>
 <details><summary>รางวัลแต่ละระดับ</summary><ol>${rw.map((r, k) => `<li class="${stars(i) > k ? "got" : ""}">${esc(r)}</li>`).join("")}</ol></details></article>`).join("") : `<p class="empty">ไม่พบสถานที่ที่ตรงกับเงื่อนไข</p>`}</div>`;
 };
