@@ -293,7 +293,7 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 
 <section class="band" id="cast"><div class="wrap">
 <h2>ตัวละครหลักและนักแสดง</h2>
-<p class="mute">นักแสดงหลายคนทั้งให้เสียงและจับการเคลื่อนไหวใบหน้า ค้นหาด้วยชื่อตัวละครหรือชื่อนักแสดงได้</p>
+<p class="mute">นักแสดงหลายคนทั้งให้เสียงและจับการเคลื่อนไหวใบหน้า บางตัวละครใช้รูปลักษณ์ของคนหนึ่งและเสียงของอีกคน ค้นหาด้วยชื่อตัวละครหรือชื่อนักแสดงได้ (รายชื่อตรวจกับ Wikipedia)</p>
 <div class="tools">
 <input type="search" id="q" placeholder="ค้นหา เช่น Fragile หรือ Elle Fanning" aria-label="ค้นหาตัวละคร">
 <div id="fl" style="display:flex;flex-wrap:wrap;gap:8px"></div>
@@ -444,15 +444,21 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 const C=[
 {n:"Sam Porter Bridges",th:"แซม",a:"Norman Reedus",g:"drawbridge",c:"#e3b47c",d:"พอร์เตอร์ระดับตำนาน ผู้เชื่อมอเมริกาในภาคแรก กลับมาลุยงานส่งของข้ามทวีป"},
 {n:"Fragile",th:"เฟรไจล์",a:"Léa Seydoux",g:"drawbridge",c:"#e3b47c",d:"ผู้ก่อตั้ง Drawbridge และผู้ชักชวนแซมกลับมาทำงาน"},
-{n:"Tomorrow",th:"ทูมอร์โรว์",a:"Elle Fanning",g:"drawbridge",c:"#e3b47c",d:"หญิงสาวปริศนาผู้มีพลังพิเศษ ตัวละครใหม่ที่เป็นกุญแจของเรื่อง"},
-{n:"Rainy",th:"เรนนี่",a:"Shioli Kutsuna",g:"drawbridge",c:"#e3b47c",d:"สมาชิกทีมที่ผูกพันกับฝนไทม์ฟอล"},
-{n:"Tarman",th:"ทาร์แมน",a:"George Miller (รูปลักษณ์) · Marty Rhone (การแสดง)",g:"drawbridge",c:"#e3b47c",d:"กัปตันเรือ DHV Magellan ผู้นำทางบนทะเลทาร์"},
-{n:"Dollman",th:"ดอลล์แมน",a:"Fatih Akin (รูปลักษณ์)",g:"drawbridge",c:"#e3b47c",d:"ตุ๊กตาพูดได้ห้อยเอวแซม ขว้างออกไปสอดแนมพื้นที่ได้"},
+{n:"Tomorrow",th:"ทูมอร์โรว์",a:"Elle Fanning",g:"drawbridge",c:"#e3b47c",d:"หญิงสาวความจำเสื่อมที่ถูกพบในดักแด้ มีพลังเกี่ยวกับทาร์ ตัวละครใหม่ที่เป็นกุญแจของเรื่อง"},
+{n:"Rainy",th:"เรนนี่",a:"Shioli Kutsuna",g:"drawbridge",c:"#e3b47c",d:"สมาชิก Drawbridge ที่ช่วยเหลือแซม ผูกพันกับฝนไทม์ฟอล"},
+{n:"Tarman",th:"ทาร์แมน",a:"George Miller (รูปลักษณ์) · Marty Rhone (เสียง)",g:"drawbridge",c:"#e3b47c",d:"กัปตันเรือ DHV Magellan ผู้นำทางบนทะเลทาร์"},
+{n:"Dollman",th:"ดอลล์แมน",a:"Fatih Akin (รูปลักษณ์) · Jonathan Roumie (เสียง)",g:"drawbridge",c:"#e3b47c",d:"ตุ๊กตาพูดได้ห้อยเอวแซม ขว้างออกไปสอดแนมพื้นที่ได้"},
 {n:"Die-Hardman",th:"ได-ฮาร์ดแมน",a:"Tommie Earl Jenkins (รับบท Charlie ด้วย)",g:"drawbridge",c:"#e3b47c",d:"อดีตผู้อำนวยการ Bridges ตัวละครเดิมจากภาคแรก"},
 {n:"The Doctor",th:"เดอะ ด็อกเตอร์",a:"Debra Wilson",g:"drawbridge",c:"#e3b47c",d:"แพทย์ประจำฐาน Motherhood"},
-{n:"Neil Vana",th:"นีล วานา",a:"Luca Marinelli",g:"foe",c:"#ff5a45",d:"ทหารลึกลับที่ปรากฏขัดขวางเส้นทางของแซม"},
-{n:"Higgs Monaghan",th:"ฮิกส์",a:"Troy Baker",g:"foe",c:"#ff5a45",d:"ตัวร้ายจากภาคแรกที่หวนกลับมาพร้อมแผนใหม่"},
-{n:"Lou",th:"ลู",a:"BB",g:"drawbridge",c:"#7fe0d0",d:"เด็กที่แซมรับเลี้ยงต่อจากภาคแรก แรงผลักดันของการเดินทางครั้งนี้"}
+{n:"Neil Vana",th:"นีล วานา",a:"Luca Marinelli",g:"foe",c:"#ff5a45",d:"ทหารปริศนาที่แซมต้องต่อสู้ด้วยในฝนทาร์ซ้ำแล้วซ้ำอีก"},
+{n:"Higgs Monaghan",th:"ฮิกส์",a:"Troy Baker",g:"foe",c:"#ff5a45",d:"ตัวร้ายหลักจากภาคแรกที่หวนกลับมา คราวนี้นำกองทัพ Ghost Mech"},
+{n:"Lou",th:"ลู",a:"ไม่มีการระบุผู้รับบท",g:"drawbridge",c:"#7fe0d0",d:"เด็กที่แซมรับเลี้ยงต่อจากภาคแรก แรงผลักดันของการเดินทางครั้งนี้"},
+{n:"The President",th:"ประธานาธิบดี",a:"Alastair Duncan",g:"drawbridge",c:"#e3b47c",d:"ผู้นำบริษัท APAC ผู้ดูแลระบบส่งของ APAS ร่วมทางบนยาน DHV Magellan"},
+{n:"Lucy",th:"ลูซี่",a:"Alissa Jung",g:"drawbridge",c:"#7fe0d0",d:"ภรรยาผู้ล่วงลับของแซม นักจิตบำบัดที่เคยช่วยรักษาอาการกลัวการถูกสัมผัสของเขา"},
+{n:"Amelie",th:"อะเมลี",a:"Lindsay Wagner",g:"foe",c:"#ff5a45",d:"น้องสาวบุญธรรมของแซมจากภาคแรก ผู้ถูกกำหนดให้เป็น Extinction Entity"},
+{n:"Heartman",th:"ฮาร์ตแมน",a:"Nicolas Winding Refn (รูปลักษณ์) · Darren Jacobs (เสียง)",g:"drawbridge",c:"#e3b47c",d:"นักวิจัยจากภาคแรกที่หัวใจหยุดเต้นทุกช่วงสั้น ๆ กลับมาร่วมภารกิจ"},
+{n:"Deadman",th:"เดดแมน",a:"Guillermo del Toro (รูปลักษณ์) · Jesse Corti (เสียง)",g:"drawbridge",c:"#e3b47c",d:"แพทย์และนักวิจัยจากภาคแรก ทิ้งบันทึกเสียงไว้ให้แซม"},
+{n:"The Data Scientist",th:"เดอะ ดาต้า ไซแอนทิสต์",a:"Usada Pekora (รับเชิญ)",g:"drawbridge",c:"#7fe0d0",d:"Prepper ในออสเตรเลีย คาเมโอของ VTuber จาก Hololive พูดลงท้ายว่า “เปโกะ”"}
 ];
 const F=[["all","ทั้งหมด"],["drawbridge","ฝ่ายแซม"],["foe","ฝ่ายตรงข้าม"]];
 const S=[
