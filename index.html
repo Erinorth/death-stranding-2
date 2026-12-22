@@ -392,6 +392,8 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 <li><a href="https://gamingbolt.com/how-death-stranding-2-on-the-beach-ends-and-potentially-sets-up-death-stranding-3">GamingBolt: ตอนจบภาค 2</a></li>
 <li><a href="https://www.gameinformer.com/preview/2025/05/08/how-death-stranding-2s-interactive-encyclopedia-helps-players-make-sense-of-the">Game Informer: สารานุกรม Corpus</a></li>
 <li><a href="https://gamingbolt.com/death-stranding-2-on-the-beach-guide-how-to-unlock-all-63-weapons">GamingBolt: อาวุธทั้งหมด</a></li>
+<li><a href="https://game8.co/games/Death-Stranding-2-On-the-Beach/archives/531435">Game8: รายชื่ออาวุธทั้งหมด</a></li>
+<li><a href="https://game8.co/games/Death-Stranding-2-On-the-Beach/archives/531785">Game8: อาวุธที่ดีที่สุด</a></li>
 <li><a href="https://gamingbolt.com/death-stranding-2-on-the-beach-guide-how-to-unlock-all-equipment-and-cosmetics">GamingBolt: อุปกรณ์ทั้งหมด</a></li>
 <li><a href="https://game8.co/games/Death-Stranding-2-On-the-Beach/archives/532922">Game8: รองเท้า</a></li>
 <li><a href="https://deltiasgaming.com/death-stranding-2-how-to-get-absolute-boots/">Deltia's Gaming: Absolute Boots</a></li>
@@ -554,7 +556,7 @@ $("tools3").hidden=!tools;$("cnt").hidden=!tools;
 let h="",n=0,all=0;
 if(tab==="weapons"){
 const r=W.weapons.filter(w=>(chip==="all"||w[2].includes(chip))&&hit(w,q));n=r.length;all=W.weapons.length;
-h=tbl(["อาวุธ","ประเภท","ปลดล็อกจาก","ใช้ทำอะไร"],r.map(([a,b,t,u,d])=>[`${esc(a)}<br>${[...t].map(k=>`<span class="tg ${k}">${TAG[k]}</span>`).join("")}`,esc(b),esc(u),esc(d)]));
+h=`<p class="mute">ข้อมูลหลักจาก GamingBolt ตรวจไขว้กับ PowerPyx และ Game8 แล้ว ระดับคือระดับการเชื่อมต่อ (ดาว) ของสถานที่ คุณสมบัติต่อต้าน BT/มนุษย์/หุ่นกลแต่ละแหล่งจัดต่างกันบ้าง เช่น Game8 ระบุว่า Assault Rifle Lv2 และปืน LW หลายแบบใช้กับ BT และหุ่นกลได้ด้วย</p>`+tbl(["อาวุธ","ประเภท","ปลดล็อกจาก","ใช้ทำอะไร"],r.map(([a,b,t,u,d])=>[`${esc(a)}<br>${[...t].map(k=>`<span class="tg ${k}">${TAG[k]}</span>`).join("")}`,esc(b),esc(u),esc(d)]));
 }else if(tab==="equip"){
 const r=W.equip.filter(w=>(chip==="all"||w[1]===chip)&&hit(w,q));n=r.length;all=W.equip.length;
 h=tbl(["อุปกรณ์","ประเภท","ปลดล็อกจาก","ใช้ทำอะไร"],r.map(x=>x.map(esc)));
