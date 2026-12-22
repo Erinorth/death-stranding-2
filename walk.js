@@ -471,6 +471,22 @@ const infView = () => `
 <h3>เหมือง 9 แห่ง</h3>
 <p class="mute">ซ่อมแล้วเหมืองจะแลก Chiral Crystal (CC) เป็นวัสดุจำนวนมาก อัปเกรดเพิ่มได้อีก 2 ครั้งเพื่อให้ได้วัสดุมากขึ้นและทนขึ้น เหมืองจะเสื่อมจาก Timefall และภัยธรรมชาติ ซ่อมครบ 3 แห่งได้ถ้วย Dig, Dig, Dig! เข็มทิศบอกทิศของเหมืองเทียบกับจุดสังเกต</p>
 <div class="wlist">${MINES.map(([n, mat, size, loc, cost, line, lm, d], i) => chk("mn", i, n, `${mat} · ${size}`, [["small", loc], ["em", `ค่าใช้งาน: ${cost}${line ? ` · อยู่บนโมโนเรลสาย${line}` : ""}`]], compass([lm, d]))).join("")}</div>
+<h3>วัสดุที่ต้องใช้</h3>
+<p class="mute">แต่ละจุดใช้วัสดุไม่เท่ากัน ขึ้นกับความยาวของช่วงถนนหรือราง และจะลดลงถ้าผู้เล่นคนอื่นเทวัสดุไว้ให้แล้ว ยังไม่มีคู่มือที่เผยแพร่ตารางรายจุดเป็นข้อความ ตัวเลขด้านล่างเป็นช่วงและตัวอย่างที่ยืนยันได้ จำนวนรายจุดของ Auto-Paver ดูได้ที่เทอร์มินัลในเกม หรือคลิกหมุด Auto-Paver บน <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> (หมุด Tracklayer ไม่มีจำนวนวัสดุ)</p>
+<div class="wlist">
+<div class="wrow" style="grid-template-columns:minmax(0,1fr);cursor:default"><span><b>Auto-Paver (สร้างถนน Lv1)</b><small>ใช้ Chiral Crystal, Metals และ Ceramics</small><small>ช่วงแรก ๆ ราว Metals 200 · Ceramics 200 · Chiral Crystal 300 (Gameranx)</small><small>ตัวอย่าง AUS-HIGHWAY-03-08: Chiral Crystal 1,200 · Metals 2,600 · Ceramics 3,200 (หมุดบน Wand)</small><small>จุดใหญ่ส่วนมากราว Chiral Crystal 2,000 · Metals 6,000 · Ceramics 6,400 (DualShockers จากการเล่นของผู้เขียน)</small></span></div>
+<div class="wrow" style="grid-template-columns:minmax(0,1fr);cursor:default"><span><b>อัปเกรดถนนเป็น Lv2</b><small>ปลดล็อกที่ East Fort Knot (F4) ระดับ 2 เทที่ Auto-Paver เดิม ใช้ Chiral Crystal, Chemicals และ Ceramics ได้หลังคากัน Timefall และวิ่งเร็วขึ้นเล็กน้อย ยังไม่มีแหล่งที่บอกจำนวน</small></span></div>
+<div class="wrow" style="grid-template-columns:minmax(0,1fr);cursor:default"><span><b>Tracklayer (ซ่อมโมโนเรล)</b><small>ใช้ Chiral Crystal, Resins และ Special Alloys</small><small>ต้นที่ใช้น้อย ราว Chiral Crystal 40 · Resins 40 · Special Alloys 120</small><small>ต้นที่ใช้มาก ราว Chiral Crystal 400 · Resins 640 · Special Alloys 720 (GameRant)</small></span></div>
+<div class="wrow" style="grid-template-columns:minmax(0,1fr);cursor:default"><span><b>รวมทั้งหมด</b><small>ผู้เล่นที่สร้างถนนและโมโนเรลครบทุกสายใช้ Chiral Crystal รวมราว 20,000–30,000 และใช้เวลาเล่นราว 60 ชั่วโมง (บล็อก Splatoonブキ研究所 บน note.com)</small></span></div>
+</div>
+<ul class="wtips">
+<li><b>Ceramics หายากที่สุด:</b> แหล่งหลักคือ Mine North of Tar Lake ควรซ่อมโมโนเรลสาย Trans-Crater ไปที่นั่นก่อน หรือใช้ Smoke Hill Mine</li>
+<li><b>Chemicals (สำหรับถนน Lv2):</b> มีเหมืองเดียวคือ Twin Valley Mine ในแคมป์ศัตรูระหว่าง F2 กับ The Data Scientist ต้องเคลียร์แคมป์และใช้ Special Alloys ซ่อม อัปเกรดสุดแล้วแลกได้ 1:1 หรือรับจากสถานที่ระดับ 4 ดาวขึ้นไป</li>
+<li><b>Metals และ Special Alloys:</b> หลายสถานที่แจกให้ ถ้าขาด Metals ใช้ Northeastern Mine หรือ South Edge Mine ส่วน Special Alloys ใช้ Mine North of F1 หรือ Savanna Mine</li>
+<li><b>Chiral Crystal:</b> เก็บจากบ่อทาร์ เหมือง และปราบ BT ใส่ APAS “Super Chiralium Extraction” (BPAS) และ “Chiral Crystal Yield Boost” (The Metagenomicist) ส่วน Climbing Power Gloves ช่วยดูดคริสตัลรอบตัวตอนขับรถ</li>
+<li><b>ขนวัสดุ:</b> สถานที่ระดับ 4 ดาวขึ้นไปแจกวัสดุมากขึ้น ใช้ตู้ส่วนตัวบน DHV Magellan (เก็บได้ถึง 500 ชิ้น) ขนวัสดุจากเม็กซิโกมาออสเตรเลีย และใช้รถกระบะบรรทุก Resins กับ Special Alloys ไปเทที่ Tracklayer</li>
+<li><b>ลำดับที่แนะนำ:</b> เชื่อมทุกสถานที่ด้วย Q-pid ก่อน (จุดก่อสร้างนอกเครือข่ายรับวัสดุจากสถานที่ไม่ได้) ดันสถานที่ให้ถึง 4 ดาว สร้างถนนสายหลักจากตะวันตกไปเหนือและตะวันออก ต่อด้วยโมโนเรลไป Tar Lake แล้วจึงทำโมโนเรลและถนนที่เหลือ</li>
+</ul>
 <h3>ถนน Auto-Paver 7 สาย</h3>
 <p class="mute">Auto-Paver คือจุดเทวัสดุ (Chiral Crystal, Metals, Ceramics) ครบแล้วถนนช่วงนั้นสร้างทันที เจอแล้วจะถูกปักบนแผนที่ถาวร สิ่งก่อสร้างที่ขวางแนวถนนจะถูกรื้อ (ได้ไลก์ชดเชย) แถบกลางถนนทำให้รถไม่เสียแบต ถนนเสื่อมจากการใช้งานและ Timefall ซ่อมด้วยวัสดุชุดเดิม สร้างครบ 1 ช่วงได้ถ้วย Road Restorer · หลังเชื่อม East Fort Knot (F4) อัปเกรดถนนเป็น Lv2 ได้</p>
 <p class="mute">ทั้งหมด ${AP_ALL.length} จุด รหัสบนเครื่อง (เช่น AUS-HIGHWAY-03-08) ตรงกับในแผนผัง หมายเลขเรียงตามแนวถนนจากต้นทางไปปลายทาง จุดที่มีข้อความกำกับคือจุดที่คู่มือระบุตำแหน่งไว้ ส่วนจุดอื่นดูตำแหน่งแม่นยำได้จาก <a href="https://wand.com/en/maps/death-stranding-2-on-the-beach/austrailia">แผนที่ Wand</a> หมวด Auto-Pavers</p>
