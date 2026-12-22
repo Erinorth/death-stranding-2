@@ -126,6 +126,20 @@ window.GEAR = {
     ["Electric Trap", "กับดักไฟฟ้า", "เทอร์มินัล · Metals 40, Special Alloys 40", "The Architect ระดับ 2"],
     ["ป้าย (Sign)", "ป้ายข้อความหรือ Aid Request ให้ผู้เล่นอื่น", "เมนู Interact", "–"]
   ],
+  // ค่าอัปเกรดสิ่งก่อสร้าง — แหล่ง: คู่มือ Steam "Materials Costs for Structures, Repairs and Backpack Equipment"
+  // [ชื่อ, Bandwidth, ระดับ 1, ระดับ 2, ระดับ 3] — แต่ละระดับเป็นข้อความวัสดุที่ต้องเติม ("–" = ไม่ต้องใช้วัสดุ)
+  structCost: [
+    ["Postbox", 200, "–", "Metals 200", "Metals 600"],
+    ["Watchtower", 250, "–", "Chiral Crystal 32, Metals 400", "Chiral Crystal 150, Metals 800"],
+    ["Bridge", 1000, "Metals 800", "Chiral Crystal 96, Metals 1,600", "Chiral Crystal 500, Metals 2,800"],
+    ["Generator", 350, "–", "Metals 400", "Chiral Crystal 100, Metals 400"],
+    ["Timefall Shelter", 750, "–", "Chiral Crystal 32, Metals 400", "Chiral Crystal 300, Metals 1,200"],
+    ["Safe House", 2500, "Chiral Crystal 300, Special Alloys 2,400", "Chiral Crystal 500, Special Alloys 4,560", "Chiral Crystal 1,000, Special Alloys 6,840"],
+    ["Zip-Line", 500, "–", "Chemicals 240, Special Alloys 480", "Chiral Crystal 300, Chemicals 1,440, Special Alloys 1,440"],
+    ["Cargo Catapult", 1100, "–", "Resins 320, Chemicals 240", "Resins 960, Chemicals 720"],
+    ["Chiral Bridge", 350, "–", "Chiral Crystal 720, Special Alloys 120", "Chiral Crystal 1,440, Resins 240, Special Alloys 240"],
+    ["Jump Ramp", 550, "–", "Chiral Crystal 480, Special Alloys 240", "Chiral Crystal 960, Resins 480, Special Alloys 480"]
+  ],
   // APAS: [ชื่อกริด, วิธีเพิ่มเกรด]
   grids: [
     ["Porter", "ส่งของสำเร็จ ยิ่งแบกหนักยิ่งได้มาก"],
