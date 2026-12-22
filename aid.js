@@ -98,7 +98,7 @@ window.AID = [
 window.SUBS = [
   [100, "ส่งปืนไรเฟิลแบบถอดชิ้นส่วนให้ The Lone Commander", 3, "The Government's Base", "The Lone Commander", "The Lone Commander", "ปราบโจรที่ยึด Western Environmental Observatory แล้วนำปืนไปส่ง", "รับได้หลัง MO 009 · ของแตกง่าย", "230 ไลก์"],
   [101, "กู้ของที่ระลึกจากเขต BT", 3, "The Lone Commander", "The Lone Commander", "The Lone Commander", "เก็บของที่ระลึกในเขต BT แล้วนำไปส่ง", "", "300 ไลก์ · เชื่อม The Lone Commander · Tranq Sniper Rifle และ Smoke Grenade"],
-  [102, "กู้อุปกรณ์ลาดตระเวนของโจรทั้งหมด", 3, "The Government's Base", "Old Oz (The Government's Base)", "The Government's Base", "เก็บอุปกรณ์ลาดตระเวนให้ครบ แล้วส่งที่ The Government's Base", "", "240 ไลก์"],
+  [102, "กู้อุปกรณ์ลาดตระเวนของโจรทั้งหมด", 3, "The Lone Commander", "Old Oz (The Government's Base)", "The Government's Base", "เก็บอุปกรณ์ลาดตระเวนให้ครบ แล้วส่งที่ The Government's Base", "", "240 ไลก์"],
   [103, "กู้แผ่นเสียงสะสมที่ถูกขโมย", 3, "The Musician", "Gen Hoshino (The Musician)", "The Musician", "หาแผ่นเสียงตามหน้าผา", "รับได้หลัง MO 011 · ของแตกง่าย", "240 ไลก์ · เพลง Polytope"],
   [104, "ซ่อม Smoke Hill Mine", 3, "Western Environmental Observatory", "Peter Gates (Western Environmental Observatory)", "Western Environmental Observatory", "เท Special Alloys 480 ที่ Smoke Hill Mine แล้วรายงานที่เทอร์มินัลของหอสังเกตการณ์", "", "1,500 ไลก์จาก APAC · 240 ไลก์ · เหมืองใช้งานได้"],
   [105, "ส่งพิซซ่าเปปเปอโรนีร้อน ๆ ให้ The Architect", 7, "The Pizza Chef", "The Architect", "The Architect", "ส่งพิซซ่า แล้วเชื่อมพื้นที่เข้าเครือข่าย", "ส่งด่วนและต้องถือให้ตรง ยิ่งเร็วยิ่งได้คะแนนดี อย่าพักในห้องหรือปล่อยเวลาผ่าน", "230 ไลก์ (เพิ่มถ้าส่งใน 5 นาทีและเสียหายไม่เกิน 5%) · ปลดล็อก Chiral Bridge"],
