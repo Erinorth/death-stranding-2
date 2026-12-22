@@ -393,6 +393,9 @@ footer ul{padding-left:18px;margin:8px 0 16px}
 <li><a href="https://www.gameinformer.com/preview/2025/05/08/how-death-stranding-2s-interactive-encyclopedia-helps-players-make-sense-of-the">Game Informer: สารานุกรม Corpus</a></li>
 <li><a href="https://gamingbolt.com/death-stranding-2-on-the-beach-guide-how-to-unlock-all-63-weapons">GamingBolt: อาวุธทั้งหมด</a></li>
 <li><a href="https://game8.co/games/Death-Stranding-2-On-the-Beach/archives/531435">Game8: รายชื่ออาวุธทั้งหมด</a></li>
+<li><a href="https://game8.co/games/Death-Stranding-2-On-the-Beach/archives/531538">Game8: ส่วนเสริมเป้ทั้งหมด</a></li>
+<li><a href="https://game8.co/games/Death-Stranding-2-On-the-Beach/archives/531457">Game8: Skeleton ทั้งหมด</a></li>
+<li><a href="https://game8.co/games/Death-Stranding-2-On-the-Beach/archives/531458">Game8: เครื่องมือ</a></li>
 <li><a href="https://game8.co/games/Death-Stranding-2-On-the-Beach/archives/531785">Game8: อาวุธที่ดีที่สุด</a></li>
 <li><a href="https://gamingbolt.com/death-stranding-2-on-the-beach-guide-how-to-unlock-all-equipment-and-cosmetics">GamingBolt: อุปกรณ์ทั้งหมด</a></li>
 <li><a href="https://game8.co/games/Death-Stranding-2-On-the-Beach/archives/532922">Game8: รองเท้า</a></li>
@@ -559,7 +562,7 @@ const r=W.weapons.filter(w=>(chip==="all"||w[2].includes(chip))&&hit(w,q));n=r.l
 h=`<p class="mute">ข้อมูลหลักจาก GamingBolt ตรวจไขว้กับ PowerPyx และ Game8 แล้ว ระดับคือระดับการเชื่อมต่อ (ดาว) ของสถานที่ คุณสมบัติต่อต้าน BT/มนุษย์/หุ่นกลแต่ละแหล่งจัดต่างกันบ้าง เช่น Game8 ระบุว่า Assault Rifle Lv2 และปืน LW หลายแบบใช้กับ BT และหุ่นกลได้ด้วย</p>`+tbl(["อาวุธ","ประเภท","ปลดล็อกจาก","ใช้ทำอะไร"],r.map(([a,b,t,u,d])=>[`${esc(a)}<br>${[...t].map(k=>`<span class="tg ${k}">${TAG[k]}</span>`).join("")}`,esc(b),esc(u),esc(d)]));
 }else if(tab==="equip"){
 const r=W.equip.filter(w=>(chip==="all"||w[1]===chip)&&hit(w,q));n=r.length;all=W.equip.length;
-h=tbl(["อุปกรณ์","ประเภท","ปลดล็อกจาก","ใช้ทำอะไร"],r.map(x=>x.map(esc)));
+h=`<p class="mute">ข้อมูลหลักจาก GamingBolt ตรวจไขว้กับ PowerPyx และ Game8 แล้ว ระดับคือระดับการเชื่อมต่อ (ดาว) ของสถานที่ จุดที่แหล่งข้อมูลบอกต่างกันเขียนไว้ในวงเล็บ</p>`+tbl(["อุปกรณ์","ประเภท","ปลดล็อกจาก","ใช้ทำอะไร"],r.map(x=>x.map(esc)));
 }else if(tab==="vehicles"){
 const v=W.vehicles.filter(w=>hit(w,q)),p=W.parts.filter(w=>hit(w,q));n=v.length+p.length;all=W.vehicles.length+W.parts.length;
 h=`<p>ยานพาหนะจะปลดล็อกช่วงท้ายตอนที่ 1 สร้างได้ที่โรงรถ (Garage) ของสถานที่ แล้วซ่อมหรือชาร์จได้ที่นั่น</p>`+tbl(["ยานพาหนะ","ปลดล็อก","วัสดุที่ใช้สร้าง","จุดเด่น"],v.map(x=>x.map(esc)))+`<h3>ชิ้นส่วนเสริมของรถ</h3>`+tbl(["ชิ้นส่วน","ใช้กับ","ปลดล็อกจาก","วัสดุ"],p.map(x=>x.map(esc)));
